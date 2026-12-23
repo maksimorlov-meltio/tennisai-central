@@ -144,9 +144,13 @@ function formatPlural(template: string, vars: Vars): string {
 }
 
 function interpolate(template: string, vars: Vars): string {
-  return template.replace(/\{(\w+)\}/g, (_m, name: string) =>
-    name in vars ? formatNumber(vars[name]) : `{${name}}`,
-  );
+  // Only a NUMBER is formatted. A string is already the words to show, even
+  // when it looks numeric: the season "2026" must not become "2,026".
+  return template.replace(/\{(\w+)\}/g, (_m, name: string) => {
+    if (!(name in vars)) return `{${name}}`;
+    const value = vars[name];
+    return typeof value === "number" ? formatNumber(value) : String(value);
+  });
 }
 
 /** Locale-aware number formatting (handles thresholds via Intl). */

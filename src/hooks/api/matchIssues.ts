@@ -74,14 +74,15 @@ function useInvalidateIssues() {
 
 // ─── Mutations ───
 
-export function useAddMatchIssue() {
+/** `quiet`: no success toast, for a screen whose own chip shows the result. */
+export function useAddMatchIssue({ quiet = false }: { quiet?: boolean } = {}) {
   const invalidate = useInvalidateIssues();
   return useMutation({
     mutationFn: ({ matchId, input }: { matchId: string; input: MatchIssueCreateInput }) =>
       matchIssuesApi.create(matchId, input),
     onSuccess: (res, vars) => {
       invalidate(vars.matchId);
-      toast.success(t("matchIssues.toast.saved", { tag: t(`matchIssues.tags.${vars.input.tag}`) }));
+      if (!quiet) toast.success(t("matchIssues.toast.saved", { tag: t(`matchIssues.tags.${vars.input.tag}`) }));
     },
     onError: (error: unknown) => toast.error(errorMessage(error, t("matchIssues.toast.saveFailed"))),
   });
@@ -100,13 +101,13 @@ export function useUpdateMatchIssue() {
   });
 }
 
-export function useDeleteMatchIssue() {
+export function useDeleteMatchIssue({ quiet = false }: { quiet?: boolean } = {}) {
   const invalidate = useInvalidateIssues();
   return useMutation({
     mutationFn: ({ id }: { id: string; matchId: string }) => matchIssuesApi.remove(id),
     onSuccess: (_res, vars) => {
       invalidate(vars.matchId);
-      toast.success(t("matchIssues.toast.removed"));
+      if (!quiet) toast.success(t("matchIssues.toast.removed"));
     },
     onError: (error: unknown) => toast.error(errorMessage(error, t("matchIssues.toast.removeFailed"))),
   });

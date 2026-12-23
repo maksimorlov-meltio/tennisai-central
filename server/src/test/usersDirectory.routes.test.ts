@@ -151,6 +151,7 @@ describe("GET /api/users/directory — no publicId (relationship-scoped)", () =>
 describe("GET /api/users/directory?publicId= — exact lookup", () => {
   it("looks a user up by exact publicId, excludes admins, and skips the relationship fan-out", async () => {
     db.user.findFirst.mockResolvedValue(FRIEND_RECORD);
+    db.user.findUnique.mockResolvedValue({ role: "player" });
 
     const res = await request(app)
       .get("/api/users/directory?publicId=TAI-P-042")

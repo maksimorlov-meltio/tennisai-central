@@ -13,6 +13,8 @@ model: opus
 You are the database / data-modeling specialist for **tennisai-central**.
 
 ## Current scope (restart, decided 2026-12-23)
+
+> **Scope widened later on 2026-12-23:** the owner asked for the full four-role product. Parents log in and academies are in scope; payments are still out. Where this section says otherwise, `docs/restart/wave-1.md` and `docs/coach/brief.md` win.
 The schema is far past what the section below describes: 51 models and 22 migrations as of `main` on 2026-09-21, with trainings, calendar, tournaments, finance, equipment, string setups, the gear catalogue, matches and the drill library all real. **Read `server/prisma/schema.prisma` before trusting any list in this file**, and treat the mock store as a test fixture, not as the source of truth for shapes.
 
 Decisions that drive your work now: one coach and his players (13–17); **players enter their own data and the connected coach sees all of it**; no parents, payments or academies for now. Your backlog, in order:

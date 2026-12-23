@@ -22,12 +22,15 @@ function row(over: Partial<TrainingRow> = {}): TrainingRow {
     startDate: new Date("2026-07-01T09:00:00.000Z"),
     endDate: new Date("2026-07-01T10:30:00.000Z"),
     review: { rating: 4, workedOn: "Cross-court depth", nextSteps: "Add movement" },
-    playerSessionFeedback: {
-      feeling: "good",
-      energyLevel: 3,
-      tags: ["Good pace", "Learned a lot"],
-      note: "Backhand felt better",
-    },
+    checkIns: [
+      {
+        player: 0,
+        feeling: "good",
+        energyLevel: 3,
+        tags: ["Good pace", "Learned a lot"],
+        note: "Backhand felt better",
+      },
+    ],
     ...over,
   };
 }
@@ -42,10 +45,15 @@ describe("buildEvidence", () => {
       coachRating: 4,
       workedOn: "Cross-court depth",
       nextSteps: "Add movement",
-      playerFeeling: "good",
-      playerEnergy: 3,
-      playerTags: ["Good pace", "Learned a lot"],
-      playerNote: "Backhand felt better",
+      playerCheckIns: [
+        {
+          player: "Player 1",
+          feeling: "good",
+          energy: 3,
+          tags: ["Good pace", "Learned a lot"],
+          note: "Backhand felt better",
+        },
+      ],
     });
     expect(e.reviewedCount).toBe(1);
     expect(e.feedbackCount).toBe(1);
@@ -65,14 +73,14 @@ describe("buildEvidence", () => {
   it("survives Json columns that are null, malformed, or the wrong type", () => {
     const e = buildEvidence(
       [
-        row({ review: null, playerSessionFeedback: null }),
-        row({ review: "not an object" as unknown, playerSessionFeedback: 42 as unknown }),
-        row({ review: { rating: "four" }, playerSessionFeedback: { tags: "nope" } }),
+        row({ review: null, checkIns: [] }),
+        row({ review: "not an object" as unknown, checkIns: [] }),
+        row({ review: { rating: "four" }, checkIns: [] }),
       ],
       1,
     );
     expect(e.sessions).toHaveLength(3);
-    expect(e.sessions.every((s) => Array.isArray(s.playerTags))).toBe(true);
+    expect(e.sessions.every((s) => Array.isArray(s.playerCheckIns))).toBe(true);
     expect(e.sessions[1].coachRating).toBeNull();
     expect(e.sessions[2].coachRating).toBeNull(); // "four" is not a number
     expect(e.reviewedCount).toBe(0);

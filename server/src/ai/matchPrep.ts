@@ -15,7 +15,7 @@ import type { ConditionsPhysics } from "../conditions/physics";
 import type { WeatherReading } from "../conditions/weather";
 import { buildEvidence, type TrainingRow } from "./trainingAdvice";
 
-export const PROMPT_VERSION = "match-prep/1";
+export const PROMPT_VERSION = "match-prep/2";
 
 export const matchPrepSchema = z.object({
   conditionsSummary: z.string().min(1).max(800),

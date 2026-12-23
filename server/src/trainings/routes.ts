@@ -1,13 +1,15 @@
 import { Router } from "express";
 import { z } from "zod";
-import type { Prisma, Training, TrainingParticipant, TrainingBlock } from "@prisma/client";
+import { Prisma, type Training, type TrainingParticipant, type TrainingBlock } from "@prisma/client";
 import { prisma } from "../db";
 import { asyncHandler, requireAuth, ok, HttpError, type AuthedRequest } from "../http";
 import { requireRole, assertCanActOnPlayer } from "../authz";
+import { actableMemberIds } from "../teams/members";
 import { assertLibraryDrillsUsable } from "../trainingPlans/routes";
 import { createNotification } from "../notifications/routes";
 import { calendarLink, clashSuffix, findClashes } from "../calendar/clashes";
 import { expandWeekly, RecurrenceError, type WeeklyRecurrence } from "./recurrence";
+import { checkInOf, checkInsFor, withCheckIn } from "./sessionFeedback";
 
 export const trainingsRouter = Router();
 
@@ -99,7 +101,8 @@ const createSchema = z.object({
   blocks: z.array(blockSchema).max(MAX_BLOCKS).optional(),
   recurrence: recurrenceSchema.optional(),
   review: z.record(z.unknown()).optional(),
-  playerSessionFeedback: z.record(z.unknown()).optional(),
+  // No `playerSessionFeedback`: it is each player's own word, written only by
+  // PATCH /:id/feedback. zod drops the key, so a create or edit never touches it.
   analysis: z.record(z.unknown()).optional(),
   // coachId is accepted but ignored — the owner is always the current user.
   coachId: z.string().optional(),
@@ -213,24 +216,34 @@ type TrainingWithParticipants = Training & {
 /**
  * Map a DB row to the front-end `TrainingSession` shape.
  *
- * `viewerId` exists for one reason: a block's `coachNotes` is the coach talking
- * to himself ("Ana's toss is drifting left — do not say so in front of the
+ * `viewerId` exists for one reason: `coachNotes`, on the session and on each
+ * block, is the coach talking to himself ("Ana's toss is drifting left — do not say so in front of the
  * group"), and a participant must never receive it. Withheld on the server, not
  * hidden in the client, because a field the client merely declines to render is
  * still a field sitting in the browser's network tab.
  *
  * Pass it on every call. Omitting it withholds the private notes, which is the
  * safe direction to fail in.
+ *
+ * Check-ins follow the same rule: the owning coach, or a coach taking part
+ * (`viewerIsCoach`), gets every participant's; anyone else only their own.
+ * The register is narrower: only the owner gets anybody else's mark, or a note.
+ *
+ * `review` and `analysis` go to every participant on purpose: the session page
+ * shows both to players, and neither form calls itself private.
  */
-function present(t: TrainingWithParticipants, viewerId?: string) {
+function present(t: TrainingWithParticipants, viewerId?: string, viewerIsCoach = false) {
   const ownsIt = viewerId !== undefined && t.coachId === viewerId;
+  const participantIds = t.participants.map((p) => p.playerId);
+  const seesAll = ownsIt || (viewerIsCoach && viewerId !== undefined && participantIds.includes(viewerId));
+  const checkIns = checkInsFor(t.playerSessionFeedback, participantIds, { id: viewerId, seesAll });
   return {
     id: t.id,
     title: t.title,
     description: t.description ?? undefined,
     trainingType: t.trainingType,
     coachId: t.coachId,
-    playerIds: t.participants.map((p) => p.playerId),
+    playerIds: participantIds,
     teamId: t.teamId ?? undefined,
     status: t.status,
     seriesId: t.seriesId ?? undefined,
@@ -241,14 +254,36 @@ function present(t: TrainingWithParticipants, viewerId?: string) {
     goal: t.goal ?? undefined,
     intensity: (t.intensity ?? undefined) as "low" | "medium" | "high" | undefined,
     notes: t.notes ?? undefined,
-    coachNotes: t.coachNotes ?? undefined,
+    coachNotes: ownsIt ? (t.coachNotes ?? undefined) : undefined,
     review: t.review ?? undefined,
-    playerSessionFeedback: t.playerSessionFeedback ?? undefined,
-    analysis: t.analysis ?? undefined,
-    attendance: presentAttendance(t.participants),
+    // Absent rather than empty: a team-mate's answer must change nothing here.
+    sessionCheckIns: checkIns.length ? checkIns : undefined,
+    analysis: presentAnalysis(t.analysis, seesAll),
+    attendance: presentAttendance(t.participants, ownsIt ? undefined : (viewerId ?? "")),
     blocks: presentBlocks(t.blocks, ownsIt),
     createdAt: t.createdAt.toISOString(),
   };
+}
+
+/**
+ * Summaries stored before check-ins were per player quote one player's answers,
+ * and on a group session every participant was sent them. Only the session's
+ * coaches get that sentence.
+ */
+function presentAnalysis(analysis: Prisma.JsonValue | null | undefined, seesAll: boolean) {
+  if (!analysis) return undefined;
+  if (seesAll || typeof analysis !== "object" || Array.isArray(analysis)) return analysis;
+  if (typeof analysis.summary !== "string") return analysis;
+  return { ...analysis, summary: analysis.summary.replace(/ ?Player reported feeling [^.]*\./g, "") };
+}
+
+/**
+ * Whether a reader who does not own a session is a coach. A missing row is
+ * simply "no", which sends them their own check-in only.
+ */
+async function isCoachAccount(userId: string): Promise<boolean> {
+  const user = await prisma.user.findUnique({ where: { id: userId }, select: { role: true } });
+  return user?.role === "coach";
 }
 
 /**
@@ -287,15 +322,19 @@ function presentBlocks(blocks: TrainingBlock[] | undefined, includeCoachNotes: b
  * Neither is "absent". A coach who has not opened the session yet is not a
  * coach reporting an empty court, so the array is withheld entirely until at
  * least one mark exists rather than being sent full of blanks.
+ *
+ * With `onlyFor`, that participant's own mark and nobody else's, without the
+ * coach's note: whether a team-mate turned up is not their business.
  */
-function presentAttendance(participants: TrainingParticipant[]) {
+function presentAttendance(participants: TrainingParticipant[], onlyFor?: string) {
   if (!participants.some((p) => p.attendance != null)) return undefined;
-  return participants.map((p) => ({
+  const rows = onlyFor === undefined ? participants : participants.filter((p) => p.playerId === onlyFor);
+  return rows.map((p) => ({
     playerId: p.playerId,
     status: (p.attendance ?? undefined) as (typeof ATTENDANCE_STATUSES)[number] | undefined,
     markedAt: p.attendanceAt?.toISOString(),
     markedBy: p.attendanceBy ?? undefined,
-    note: p.attendanceNote ?? undefined,
+    note: onlyFor === undefined ? (p.attendanceNote ?? undefined) : undefined,
   }));
 }
 
@@ -316,7 +355,9 @@ trainingsRouter.get(
       include: fullInclude,
       orderBy: { startDate: "desc" },
     });
-    return ok(res, rows.map((row) => present(row, req.userId!)));
+    const takesPart = rows.some((row) => row.coachId !== req.userId);
+    const isCoach = takesPart && (await isCoachAccount(req.userId!));
+    return ok(res, rows.map((row) => present(row, req.userId!, isCoach)));
   }),
 );
 
@@ -329,7 +370,8 @@ trainingsRouter.get(
       include: fullInclude,
     });
     if (!t) throw new HttpError(404, "Training not found");
-    return ok(res, present(t, req.userId!));
+    const isCoach = t.coachId !== req.userId && (await isCoachAccount(req.userId!));
+    return ok(res, present(t, req.userId!, isCoach));
   }),
 );
 
@@ -396,13 +438,11 @@ trainingsRouter.post(
                 index === 0 && data.recurrence
                   ? (data.recurrence as Prisma.InputJsonValue)
                   : undefined,
-              // Review, feedback and analysis are things that happen to a
+              // Review and analysis are things that happen to a
               // session AFTER it runs. They are accepted on the seed for
               // backwards compatibility and never copied onto later
               // occurrences: next Tuesday cannot already have a review.
               review: index === 0 ? (data.review as Prisma.InputJsonValue | undefined) : undefined,
-              playerSessionFeedback:
-                index === 0 ? (data.playerSessionFeedback as Prisma.InputJsonValue | undefined) : undefined,
               analysis: index === 0 ? (data.analysis as Prisma.InputJsonValue | undefined) : undefined,
               // Each occurrence gets its OWN participant rows and its OWN
               // copy of the blocks. That is the whole reason for materialising:
@@ -563,6 +603,12 @@ trainingsRouter.post(
 //    is why a reorder cannot drop `coachNotes`: the notes travel with the block.
 //
 // 3. `scope` FANS THE CHANGE OUT ACROSS A SERIES. See `seriesTargets`.
+//
+// 4. A PARTICIPANT WHOSE LINK TO THE COACH HAS ENDED IS TOLD NOTHING, whatever
+//    changed: the message carries the coach's words. Their row stays where it is
+//    a record (the session is over, or they were marked or checked in), even if
+//    `playerIds` leaves them out. From a session still to come it is removed, or
+//    each edit would keep reaching their calendar. They never block the edit.
 trainingsRouter.patch(
   "/:id",
   requireRole("coach"),
@@ -572,8 +618,9 @@ trainingsRouter.patch(
 
     const playerIds = data.playerIds ? dedupe(data.playerIds) : undefined;
     if (playerIds) {
+      const already = new Set(anchor.participants.map((p) => p.playerId));
       for (const playerId of playerIds) {
-        await assertCanActOnPlayer(req.userId!, playerId);
+        if (!already.has(playerId)) await assertCanActOnPlayer(req.userId!, playerId);
       }
     }
     // `teamId: undefined` means "not being changed"; the team already on the
@@ -586,6 +633,11 @@ trainingsRouter.patch(
     await assertBlocksUsable(req.userId!, data.blocks);
 
     const { targets, skippedPast } = await seriesTargets(anchor, data.scope);
+    const linked = await linkedAmong(req.userId!, [
+      ...(playerIds ?? []),
+      ...targets.flatMap((t) => t.participants.map((p) => p.playerId)),
+    ]);
+    const now = Date.now();
 
     const scalars = {
       title: data.title,
@@ -608,8 +660,14 @@ trainingsRouter.patch(
       Promise.all(
         targets.map(async (target) => {
           const existing = target.participants.map((p) => p.playerId);
-          const removed = playerIds ? existing.filter((id) => !playerIds.includes(id)) : [];
-          const added = playerIds ? playerIds.filter((id) => !existing.includes(id)) : [];
+          const newEnd = target.id === anchor.id && data.endDate ? new Date(data.endDate).getTime() : 0;
+          const over = Math.max(target.endDate.getTime(), newEnd) < now;
+          const removed = existing.filter((id) =>
+            linked.has(id)
+              ? playerIds !== undefined && !playerIds.includes(id)
+              : !over && !hasRecordOf(target, id),
+          );
+          const added = (playerIds ?? []).filter((id) => linked.has(id) && !existing.includes(id));
 
           return tx.training.update({
             where: { id: target.id },
@@ -623,19 +681,15 @@ trainingsRouter.patch(
               // that has to decide what happens to the registers already taken.
               startDate: target.id === anchor.id && data.startDate ? new Date(data.startDate) : undefined,
               endDate: target.id === anchor.id && data.endDate ? new Date(data.endDate) : undefined,
-              // Review, feedback and analysis are facts about ONE session.
+              // Review and analysis are facts about ONE session.
               // They never fan out, whatever the scope says.
               review: target.id === anchor.id ? (data.review as Prisma.InputJsonValue | undefined) : undefined,
-              playerSessionFeedback:
-                target.id === anchor.id
-                  ? (data.playerSessionFeedback as Prisma.InputJsonValue | undefined)
-                  : undefined,
               analysis: target.id === anchor.id ? (data.analysis as Prisma.InputJsonValue | undefined) : undefined,
               // The set difference. Note what is NOT here: a bare
               // `deleteMany: {}`. And when the roster is unchanged the key is
               // omitted altogether, so a rename touches no participant row at
               // all — which is what keeps the register intact.
-              ...(playerIds && (removed.length || added.length)
+              ...(removed.length || added.length
                 ? {
                     participants: {
                       ...(removed.length ? { deleteMany: { playerId: { in: removed } } } : {}),
@@ -663,7 +717,7 @@ trainingsRouter.patch(
       slot: { trainingId: updated.id, startDate: updated.startDate, endDate: updated.endDate },
       message: `${who} added you to "${updated.title}" on ${when}${many}.`,
     });
-    void notifyPlayers(before.filter((id) => !after.includes(id)), req.userId!, {
+    void notifyPlayers(before.filter((id) => linked.has(id) && !after.includes(id)), req.userId!, {
       type: "training_deleted",
       title: "You were removed from a training",
       slot: { trainingId: updated.id, startDate: updated.startDate, endDate: updated.endDate, deleted: true },
@@ -672,7 +726,7 @@ trainingsRouter.patch(
     // A cancellation is not "an update". A player who reads "Training updated"
     // and turns up to an empty court has been told the wrong thing.
     const cancelled = data.status === "cancelled" && anchor.status !== "cancelled";
-    void notifyPlayers(after.filter((id) => before.includes(id)), req.userId!, {
+    void notifyPlayers(after.filter((id) => linked.has(id) && before.includes(id)), req.userId!, {
       type: cancelled ? "training_deleted" : "training_updated",
       title: cancelled ? "Training cancelled" : "Training updated",
       slot: { trainingId: updated.id, startDate: updated.startDate, endDate: updated.endDate, deleted: cancelled },
@@ -723,12 +777,17 @@ trainingsRouter.delete(
     }
 
     const ids = targets.map((t) => t.id);
+    // As on PATCH: nobody whose link has ended is sent the coach's words.
+    const linked = await linkedAmong(
+      req.userId!,
+      targets.flatMap((t) => t.participants.map((p) => p.playerId)),
+    );
     await prisma.training.deleteMany({ where: { id: { in: ids } } });
 
     const who = await coachName(req.userId!);
     const many = targets.length > 1 ? ` (${targets.length} sessions)` : "";
     void notifyPlayers(
-      targets.flatMap((t) => t.participants.map((p) => p.playerId)),
+      [...linked],
       req.userId!,
       {
         type: "training_deleted",
@@ -829,36 +888,69 @@ trainingsRouter.patch(
 // And the field gate: `feedbackSchema` is `.strict()`, and the update writes
 // the single literal `playerSessionFeedback` key, so there is no path from
 // this route to any other column even if the schema were widened by mistake.
+// The entry inside that column is keyed by the token's user id, so nobody can
+// write as, or over, anybody else.
 trainingsRouter.patch(
   "/:id/feedback",
   requireRole("player"),
   asyncHandler(async (req: AuthedRequest, res) => {
     const data = feedbackSchema.parse(req.body);
-
-    const training = await prisma.training.findUnique({
-      where: { id: req.params.id },
-      include: fullInclude,
-    });
-    if (!training) throw new HttpError(404, "Training not found");
-    if (!training.participants.some((p) => p.playerId === req.userId)) {
-      throw new HttpError(403, "You are not a participant in this training");
-    }
-
-    const updated = await prisma.training.update({
-      where: { id: training.id },
-      data: {
-        playerSessionFeedback: {
-          ...data,
-          // Stamped here, never taken from the body — see `feedbackSchema`.
-          submittedBy: req.userId!,
-          submittedAt: new Date().toISOString(),
-        },
-      },
-      include: fullInclude,
+    const updated = await saveCheckIn(req.params.id, req.userId!, {
+      ...data,
+      // Stamped here, never taken from the body — see `feedbackSchema`.
+      submittedBy: req.userId!,
+      submittedAt: new Date().toISOString(),
     });
     return ok(res, present(updated, req.userId!), "Feedback saved");
   }),
 );
+
+/** A whole squad checking in on the walk off court collides more than once. */
+const CHECKIN_ATTEMPTS = 8;
+
+/**
+ * Read the column, replace one player's entry, write it back.
+ *
+ * Serializable, so that of two transactions that read the same row only one can
+ * commit its write; Prisma reports the other as P2034 and it starts again from a
+ * fresh read, which now holds the first player's entry. After the last attempt
+ * the P2034 reaches the error handler as a 409 "try again": that player is told
+ * their check-in was not saved, and nobody else's is overwritten.
+ */
+async function saveCheckIn(trainingId: string, playerId: string, entry: Record<string, unknown>) {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      return await prisma.$transaction(
+        async (tx) => {
+          const training = await tx.training.findUnique({ where: { id: trainingId }, include: fullInclude });
+          if (!training) throw new HttpError(404, "Training not found");
+          const participantIds = training.participants.map((p) => p.playerId);
+          if (!participantIds.includes(playerId)) {
+            throw new HttpError(403, "You are not a participant in this training");
+          }
+          return tx.training.update({
+            where: { id: training.id },
+            data: {
+              playerSessionFeedback: withCheckIn(
+                training.playerSessionFeedback,
+                participantIds,
+                playerId,
+                entry,
+              ) as Prisma.InputJsonValue,
+            },
+            include: fullInclude,
+          });
+        },
+        { isolationLevel: "Serializable" },
+      );
+    } catch (err) {
+      const conflict = err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2034";
+      if (!conflict || attempt >= CHECKIN_ATTEMPTS) throw err;
+      // Jittered, so the ones that collided do not all come back together.
+      await new Promise((resolve) => setTimeout(resolve, Math.random() * 25 * attempt));
+    }
+  }
+}
 
 // POST /api/trainings/:id/analysis — generate + persist a session summary.
 //
@@ -903,6 +995,20 @@ async function loadOwnedTraining(id: string, userId: string) {
   if (!existing) throw new HttpError(404, "Training not found");
   if (existing.coachId !== userId) throw new HttpError(403, "You do not own this training");
   return existing;
+}
+
+/** Of these players, the ones this coach is still linked to. */
+async function linkedAmong(coachId: string, playerIds: string[]): Promise<Set<string>> {
+  return new Set(await actableMemberIds(coachId, dedupe(playerIds).map((playerId) => ({ playerId }))));
+}
+
+/** Was this player marked in the register, or did they check in? Then their row is a record. */
+function hasRecordOf(t: TrainingWithParticipants, playerId: string): boolean {
+  const ids = t.participants.map((p) => p.playerId);
+  return (
+    t.participants.some((p) => p.playerId === playerId && p.attendance != null) ||
+    checkInOf(t.playerSessionFeedback, ids, playerId) !== null
+  );
 }
 
 function dedupe(ids: string[]): string[] {
@@ -1151,10 +1257,11 @@ async function notifyPlayers(
 /** Deterministic, human-readable performance summary (placeholder for a real model). */
 function buildSummary(t: TrainingWithParticipants): string {
   const review = t.review as { rating?: number; workedOn?: string; nextSteps?: string } | null;
-  const feedback = t.playerSessionFeedback as
-    | { feeling?: string; energyLevel?: number; tags?: string[] }
-    | null;
   const count = t.participants.length;
+  // The summary is shown to every participant, so it quotes a check-in only on
+  // a one-player session, where the only person it can be about is the reader.
+  const participantIds = t.participants.map((p) => p.playerId);
+  const feedback = count === 1 ? checkInOf(t.playerSessionFeedback, participantIds, participantIds[0]) : null;
   const parts: string[] = [
     `${t.title} ran as a ${t.intensity ?? "medium"}-intensity ${t.trainingType.replace("_", " ")} session with ${count} player${count === 1 ? "" : "s"}.`,
   ];

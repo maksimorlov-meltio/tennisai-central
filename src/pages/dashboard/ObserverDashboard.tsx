@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/auth/AuthContext";
 import { useConnections } from "@/store/ConnectionStore";
+import { useParentChildren } from "@/hooks/api/parent";
 import { useCalendarEvents, usePlayerTournaments, useNotifications } from "@/hooks/api/queries";
 import { inInbox, internalPath } from "@/lib/notifications";
 import { isBefore } from "date-fns";
@@ -52,10 +53,14 @@ export default function ObserverDashboard() {
   const { data: playerTournaments = [], isLoading: loadingPT, error: errorPT, refetch: refetchPT } = usePlayerTournaments();
   const { data: notifications = [], isLoading: loadingNotif, error: errorNotif, refetch: refetchNotif } = useNotifications(user?.id ?? "");
 
-  const isLoading = loadingEvents || loadingPT || loadingNotif;
-  const hasError = errorEvents || errorPT || errorNotif;
+  const { data: children = [], isLoading: loadingChildren, error: errorChildren, refetch: refetchChildren } = useParentChildren();
+  // Connected, but not (yet) theirs to read: say so instead of showing nothing.
+  const notReadable = connectedPlayers.filter((p) => !children.some((c) => c.id === p.id));
+
+  const isLoading = loadingEvents || loadingPT || loadingNotif || loadingChildren;
+  const hasError = errorEvents || errorPT || errorNotif || errorChildren;
   // One "Try again" re-asks every failed query; a full reload would also throw away the cache.
-  const retryAll = () => { void refetchEvents(); void refetchPT(); void refetchNotif(); };
+  const retryAll = () => { void refetchEvents(); void refetchPT(); void refetchNotif(); void refetchChildren(); };
 
   const now = new Date();
   const upcomingEvents = [...calendarEvents]
@@ -94,12 +99,10 @@ export default function ObserverDashboard() {
       */}
       <IncomingRequestsCard />
 
-      {/* First-run checklist — link-child and see-week derive from data this
-          page already loaded; the consent review is self-confirmed (see
-          firstRunItems.ts for why nothing on the client can prove it). */}
+      {/* First-run checklist — both steps tick from data this page loaded. */}
       <GetStartedCard
         storageKey={`observer:${user?.id ?? ""}`}
-        items={observerItems(t, { linkedPlayerCount: connectedPlayers.length, eventCount: calendarEvents.length })}
+        items={observerItems(t, { linkedPlayerCount: children.length, eventCount: calendarEvents.length })}
       />
 
       {/* Top stats — every figure links to the page that owns it. */}
@@ -107,7 +110,7 @@ export default function ObserverDashboard() {
         <Link to="/connections" className={statLinkClass}>
           <StatCard
             label={t("dashboard.observer.stats.connectedPlayers")}
-            value={connectedPlayers.length}
+            value={children.length}
             icon={<Users className="h-4 w-4" />}
             className={statCardClass}
           />
@@ -138,10 +141,10 @@ export default function ObserverDashboard() {
         </Link>
       </div>
 
-      {/* Connected Players Summary */}
+      {/* Children — each opens the child's own page. */}
       <DashboardCard
         title={t("dashboard.observer.connectedPlayers.title")}
-        description={t("dashboard.observer.connectedPlayers.description", { count: connectedPlayers.length })}
+        description={t("dashboard.observer.connectedPlayers.description", { count: children.length })}
         icon={<Users className="h-4 w-4" />}
         badge={<ReadOnlyBadge />}
         action={
@@ -150,7 +153,7 @@ export default function ObserverDashboard() {
           </Button>
         }
       >
-        {connectedPlayers.length === 0 ? (
+        {children.length === 0 ? (
           <div className="py-4 text-center">
             <p className="text-sm text-muted-foreground">{t("dashboard.observer.connectedPlayers.empty")}</p>
             <Button size="sm" variant="outline" className="mt-3" asChild>
@@ -159,21 +162,30 @@ export default function ObserverDashboard() {
           </div>
         ) : (
           <div className="space-y-3">
-            {connectedPlayers.map((player) => (
-              <div key={player.id} className="flex items-center gap-4 rounded-lg border border-border bg-secondary/30 p-4">
+            {children.map((child) => (
+              <Link
+                key={child.id}
+                to={`/child?child=${encodeURIComponent(child.id)}`}
+                className="flex items-center gap-4 rounded-lg border border-border bg-secondary/30 p-4 transition-colors hover:bg-accent/20"
+              >
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-lg font-bold text-primary">
-                  {player.firstName[0]}{player.lastName[0]}
+                  {child.firstName[0]}{child.lastName[0]}
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="text-base font-semibold text-foreground">
-                    {player.firstName} {player.lastName}
+                    {child.firstName} {child.lastName}
                   </p>
-                  <p className="font-mono text-xs text-muted-foreground">{player.playerPublicId}</p>
-                  <p className="text-xs text-muted-foreground">{t("dashboard.observer.connectedPlayers.connectedSince", { date: formatDate(player.connectedSince) })}</p>
+                  <p className="text-xs text-muted-foreground">{t("parent.open")}</p>
                 </div>
-              </div>
+                <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+              </Link>
             ))}
           </div>
+        )}
+        {notReadable.length > 0 && (
+          <p className="mt-3 text-xs text-muted-foreground">
+            {t("parent.notReadable", { names: notReadable.map((p) => p.firstName).join(", ") })}
+          </p>
         )}
       </DashboardCard>
 
@@ -204,6 +216,7 @@ export default function ObserverDashboard() {
                   <div className="flex items-center gap-2 text-xs text-muted-foreground">
                     <Clock className="h-3 w-3" />
                     {formatDate(event.startDate)}
+                    {children.length > 1 && event.playerName && <span>· {event.playerName}</span>}
                     {event.location && <span>· {event.location}</span>}
                   </div>
                 </div>
@@ -235,7 +248,7 @@ export default function ObserverDashboard() {
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-medium text-foreground">{pt.tournament.name}</p>
                   <p className="text-xs text-muted-foreground">
-                    {pt.tournament.city}, {pt.tournament.country} · {pt.tournament.surface}
+                    {children.length > 1 && `${pt.playerName} · `}{pt.tournament.city}, {pt.tournament.country} · {pt.tournament.surface}
                   </p>
                   <p className="text-xs text-muted-foreground">
                     {formatDateRange(pt.tournament.startDate, pt.tournament.endDate)}

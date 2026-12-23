@@ -28,3 +28,19 @@ export function QuickFormError({ message }: { message: string | null }) {
     </p>
   );
 }
+
+/** A one-tap choice. 44px tall: a thumb target, not a tag. */
+export function QuickChip({ selected, onClick, children }: { selected: boolean; onClick: () => void; children: ReactNode }) {
+  return (
+    <button
+      type="button"
+      aria-pressed={selected}
+      onClick={onClick}
+      className={`min-h-11 border px-3 py-2 text-sm touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+        selected ? "border-primary bg-primary/10 text-primary" : "border-border bg-card text-foreground hover:bg-accent"
+      }`}
+    >
+      {children}
+    </button>
+  );
+}

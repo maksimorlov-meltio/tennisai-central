@@ -36,7 +36,7 @@
     "player": {
       "completeProfile": {
         "label": "Completa tu perfil",
-        "description": "Responde el breve cuestionario para que tu entrenador conozca tu nivel, tu mano dominante y tus objetivos.",
+        "description": "Indica tu nivel de juego y tu superficie preferida.",
         "action": "Perfil"
       },
       "connectCoach": {
@@ -73,11 +73,6 @@
         "description": "Envíe una solicitud con el ID público de su hijo o hija, o apruebe la que le haya enviado.",
         "action": "Conexiones"
       },
-      "reviewConsent": {
-        "label": "Revise el consentimiento",
-        "description": "Lea cómo se tratan los datos de su hijo o hija y a qué ha dado su consentimiento.",
-        "action": "Política de privacidad"
-      },
       "seeWeek": {
         "label": "Vea la semana",
         "description": "Las sesiones y torneos de su hijo o hija aparecen en el calendario cuando su entrenador los programa.",
@@ -87,15 +82,15 @@
     "admin": {
       "setUpAcademy": {
         "label": "Configure su academia",
-        "description": "Indique el nombre de su academia y su tamaño en el cuestionario del perfil.",
-        "action": "Perfil"
+        "description": "Créela y después invite a sus entrenadores y jugadores.",
+        "action": "Academia"
       }
     }
   },
   "empty": {
     "admin": {
-      "title": "Todavía no hay herramientas de administración",
-      "description": "Esta página reunirá la gestión de usuarios, la supervisión de relaciones y las alertas del sistema. Hasta entonces, el panel de administración ofrece la visión general.",
+      "title": "Todavía no hay herramienta de alertas",
+      "description": "Las alertas del sistema no están desarrolladas. Los miembros y las asignaciones están en las páginas de Academia.",
       "action": "Abrir el panel de administración"
     },
     "calendar": {
@@ -268,7 +263,7 @@
   "quick": {
     "trigger": "Acciones rápidas",
     "title": "Acciones rápidas",
-    "description": "Dos toques, a pie de pista.",
+    "description": "Anótalo en unos pocos toques.",
     "back": "Atrás",
     "menu": {
       "logTraining": {
@@ -304,10 +299,6 @@
     },
     "player": {
       "opponent": "Rival",
-      "opponentNotRecorded": "Sin registrar",
-      "opponentNew": "+ Nuevo rival…",
-      "newFirstName": "Nombre del rival",
-      "newLastName": "Apellido del rival",
       "date": "Fecha del partido",
       "surface": "Superficie",
       "surfaces": {
@@ -324,14 +315,12 @@
       "addSet": "Añadir set",
       "removeSet": "Quitar el set {n}",
       "result": "Resultado",
-      "resultNotRecorded": "Sin registrar",
       "win": "Victoria",
       "loss": "Derrota",
       "submit": "Guardar resultado",
       "submitting": "Guardando…",
       "details": "El formato, si fue cubierta o exterior y las estadísticas detalladas se pueden añadir después en Partidos.",
       "errors": {
-        "opponent": "Escribe el nombre y el apellido del rival.",
         "date": "Indica la fecha en que se jugó el partido.",
         "setsIncomplete": "Cada set necesita los juegos de ambos: quita los sets que no jugaste.",
         "setsRange": "Los juegos ganados deben estar entre 0 y 30.",
@@ -828,6 +817,10 @@
       "coach": {
         "title": "Entrenador",
         "desc": "Construye una sesión a partir de un foco, revísala después con lo trabajado y lo siguiente, y filtra el calendario por un jugador o un equipo."
+      },
+      "parent": {
+        "title": "Padre o madre",
+        "desc": "Siga la semana, los entrenamientos, los resultados y los torneos de su hijo o hija, en modo de solo lectura, una vez vinculadas las dos cuentas."
       }
     },
     "access": {
@@ -983,7 +976,7 @@
           }
         },
         "note": "Ni el registro ni la incorporación preguntan nada sobre salud o cuestiones médicas, y la aplicación no tiene ningún campo para ello. En la base de datos existen dos columnas para restricciones por lesión y limitaciones físicas, que leen el constructor de sesiones y el de cordajes, pero nada en la aplicación escribe en ellas. Los campos de texto libre —el objetivo de una sesión, la revisión de un entrenador, una nota sobre un partido— se guardan tal como se escriben, de modo que también se conserva lo que una persona decida escribir en ellos.",
-        "dormant": "Varias tablas de la base de datos están reservadas y vacías. Nada en la aplicación escribe en las notas privadas del entrenador, los informes de scouting, los planes de partido, los informes posteriores al partido, las plantillas de sesión, las preferencias del entrenador, las valoraciones de ejercicios ni el tipo de plan, de modo que hoy el producto no conserva nada de eso. Se mencionan aquí porque están en el esquema, una copia de seguridad las arrastraría y una de ellas —la nota privada de un entrenador sobre un jugador— es una cuestión abierta al pie de esta página. Por otra parte, las tablas de tutela, de asignación de entrenador y de pertenencia a academia las leen las comprobaciones de autorización, pero solo las rellenan los datos sintéticos de demostración; los vínculos que la aplicación crea realmente son las solicitudes de conexión entre cuentas y el registro de consentimiento del tutor en la propia cuenta del menor."
+        "dormant": "Varias tablas de la base de datos están reservadas y vacías. Nada en la aplicación escribe en las notas privadas del entrenador, los informes de scouting, los planes de partido, los informes posteriores al partido, las plantillas de sesión, las preferencias del entrenador, las valoraciones de ejercicios ni el tipo de plan, de modo que hoy el producto no conserva nada de eso. Se mencionan aquí porque están en el esquema, una copia de seguridad las arrastraría y una de ellas —la nota privada de un entrenador sobre un jugador— es una cuestión abierta al pie de esta página. Por otra parte, la tabla de tutela la leen las comprobaciones de autorización, pero solo la rellenan los datos de demostración sintéticos. Las pertenencias a una academia se crean cuando un administrador crea una academia o invita a alguien con quien tiene conexión y esa persona acepta; las asignaciones de entrenador se crean cuando el administrador asigna después un entrenador miembro a un jugador miembro. Un entrenador asignado tiene el mismo acceso a la ficha de ese jugador que un entrenador conectado. Salir de la academia finaliza las asignaciones hechas a través de ella, y revocar una conexión finaliza la asignación entre esas dos personas. El administrador de una academia ve además, por cada entrenador de la academia, el número de jugadores asignados y el número y las horas totales de sesiones con jugadores de la academia; no ve títulos, notas, lugares ni resultados."
       },
       "purpose": {
         "heading": "Para qué lo recogemos",
@@ -1216,8 +1209,7 @@
       "trainingRequests": "Solicitudes de entrenamiento",
       "connections": "Conexiones",
       "notifications": "Notificaciones",
-      "adminUsers": "Usuarios",
-      "adminRelationships": "Relaciones",
+      "academy": "Academia",
       "adminAlerts": "Alertas del sistema",
       "collapse": "Ocultar menú",
       "close": "Cerrar menú",
@@ -1352,8 +1344,7 @@
         "title": "Jugadores conectados",
         "description": "{count, plural, one {# jugador que sigue} other {# jugadores que sigue}}",
         "empty": "Aún no hay jugadores conectados. Envíe una solicitud para empezar a seguir a un jugador.",
-        "sendRequest": "Enviar solicitud",
-        "connectedSince": "Conectado desde {date}"
+        "sendRequest": "Enviar solicitud"
       },
       "schedule": {
         "title": "Agenda del jugador",
@@ -1374,74 +1365,7 @@
     "admin": {
       "header": {
         "title": "Panel de administración",
-        "subtitle": "Resumen de la plataforma y herramientas de gestión."
-      },
-      "previewBanner": {
-        "strong": "Vista previa — datos de ejemplo.",
-        "text": "Las cifras de usuarios, torneos y alertas que aparecen abajo son marcadores ilustrativos, no datos reales de la plataforma."
-      },
-      "userCounts": {
-        "total": "Usuarios totales",
-        "totalTrend": "+{count} esta semana",
-        "players": "Jugadores",
-        "coaches": "Entrenadores",
-        "observers": "Familiares",
-        "admins": "Administradores"
-      },
-      "relationships": {
-        "title": "Relaciones",
-        "description": "Todas las conexiones entre roles de la plataforma",
-        "active": "Activas",
-        "pending": "Pendientes",
-        "rejected": "Rechazadas",
-        "revoked": "Revocadas"
-      },
-      "systemAlerts": {
-        "title": "Alertas del sistema",
-        "unresolved": "{count} sin resolver",
-        "resolved": "Resuelta",
-        "resolve": "Resolver"
-      },
-      "recentRegistrations": {
-        "title": "Registros recientes",
-        "description": "Usuarios más nuevos en la plataforma",
-        "searchPlaceholder": "Buscar usuarios…",
-        "columnUser": "Usuario",
-        "columnRole": "Rol",
-        "columnStatus": "Estado",
-        "columnRegistered": "Registrado",
-        "columnActions": "Acciones",
-        "noResults": "No se encontraron usuarios que coincidan con “{query}”"
-      },
-      "tournamentManagement": {
-        "title": "Gestión de torneos",
-        "description": "{count, plural, one {# torneo} other {# torneos}}",
-        "columnTournament": "Torneo",
-        "columnLocation": "Ubicación",
-        "columnDate": "Fecha",
-        "columnParticipants": "Participantes",
-        "columnStatus": "Estado",
-        "columnActions": "Acciones"
-      },
-      "sampleAlerts": {
-        "latencyTitle": "Latencia alta en la API",
-        "latencyMessage": "El tiempo medio de respuesta superó los 2 s en la última hora.",
-        "emailTitle": "Fallos en el envío de correos",
-        "emailMessage": "12 correos de verificación rebotaron en las últimas 24 horas.",
-        "maintenanceTitle": "Mantenimiento programado",
-        "maintenanceMessage": "Mantenimiento de la base de datos previsto para el 12 de marzo, 02:00–04:00 UTC.",
-        "signupsTitle": "Pico de registros inusual",
-        "signupsMessage": "Un 50 % más de registros desde un mismo rango de IP."
-      },
-      "userStatus": {
-        "active": "Activo",
-        "pending": "Pendiente",
-        "suspended": "Suspendido"
-      },
-      "tournamentStatus": {
-        "upcoming": "Próximo",
-        "completed": "Finalizado",
-        "cancelled": "Cancelado"
+        "subtitle": "Su academia de un vistazo."
       }
     }
   },
@@ -1684,6 +1608,63 @@
     "nothing": "No hay nada que mostrar."
   },
   "onboarding": {
+    "ownAnswer": "…o escribe tu respuesta",
+    "player": {
+      "title": "Crea tu perfil de jugador",
+      "playingLevel": {
+        "prompt": "¿Cuál es tu nivel de juego?",
+        "beginner": "Principiante",
+        "intermediate": "Intermedio",
+        "advanced": "Avanzado",
+        "competitive_tournament": "Competición / torneos"
+      },
+      "dominantHand": {
+        "prompt": "¿Cuál es tu mano dominante?",
+        "right": "Derecha",
+        "left": "Izquierda"
+      },
+      "backhand": {
+        "prompt": "¿Cómo pegas el revés?",
+        "one_handed": "A una mano",
+        "two_handed": "A dos manos"
+      },
+      "preferredSurface": {
+        "prompt": "¿Qué superficie prefieres?",
+        "hard": "Dura",
+        "clay": "Tierra batida",
+        "grass": "Hierba",
+        "indoor": "Indoor"
+      },
+      "strengths": {
+        "prompt": "¿Cuáles son tus puntos fuertes? (elige los que quieras)",
+        "serve": "Saque",
+        "forehand": "Derecha",
+        "backhand": "Revés",
+        "movement": "Movimiento",
+        "net_play": "Juego en la red",
+        "fitness": "Físico",
+        "mental_game": "Mentalidad"
+      },
+      "improve": {
+        "prompt": "¿Qué quieres mejorar más?",
+        "serve": "Saque",
+        "forehand": "Derecha",
+        "backhand": "Revés",
+        "movement": "Movimiento",
+        "net_play": "Juego en la red",
+        "fitness": "Físico",
+        "consistency": "Regularidad",
+        "mental_game": "Mentalidad"
+      },
+      "goal": {
+        "prompt": "¿Cuál es tu objetivo principal esta temporada?",
+        "improve_ranking": "Mejorar el ranking",
+        "win_a_tournament": "Ganar un torneo",
+        "build_consistency": "Ser más regular",
+        "return_from_injury": "Volver tras una lesión",
+        "have_fun_stay_fit": "Divertirme y estar en forma"
+      }
+    },
     "intro": "Responde unas preguntas rápidas: elige una opción o escribe la tuya. Podrás cambiarlas más adelante.",
     "progress": "Pregunta {step} de {total}",
     "addOwn": "Añade la tuya…",
@@ -1711,6 +1692,12 @@
     "fullBreakdown": "Ver el desglose"
   },
   "connections": {
+    "linkNotice": {
+      "observer": "Con el vínculo activo, esta persona podrá ver tu foto, calendario, entrenamientos, partidos y resultados, estadísticas, torneos, material y cordajes. Solo verá tus gastos si se lo permites en Finanzas. Vincúlate solo con tu padre, madre o tutor. Puedes terminar el vínculo en Conexiones.",
+      "coach": "Con el vínculo activo, este entrenador podrá ver tu foto, las sesiones que hace contigo y cómo dijiste que fueron, tus partidos y las notas sobre ellos, estadísticas, torneos, material, cordajes y gastos, pero no tus ingresos. Podrá añadirte sesiones, partidos y torneos, y recibirá un aviso cuando añadas algo a tu calendario. Vincúlate solo con un entrenador que conozcas. Puedes terminar el vínculo en Conexiones.",
+      "admin": "Con el vínculo activo, esta persona que administra una academia podrá ver tu foto, partidos, estadísticas, material y cordajes, añadir cosas a tu agenda e invitarte a su academia. Vincúlate solo con una academia que conozcas. Puedes terminar el vínculo en Conexiones.",
+      "decline": "Si la rechazas, no podrá volver a pedírtelo durante al menos 90 días. Tú sí puedes enviarle una solicitud."
+    },
     "title": "Conexiones y solicitudes",
     "adminTitle": "Gestión de relaciones",
     "subtitle": {
@@ -1748,10 +1735,10 @@
     "dialog": {
       "title": "Nueva solicitud de conexión",
       "help": {
-        "coach": "Introduce un ID de jugador (por ejemplo, TAI-P-001) para pedir la conexión.",
+        "coach": "Introduce un ID de jugador (TAI-P-001) o de entrenador (TAI-C-001) para pedir la conexión.",
         "player": "Introduce un ID de entrenador (TAI-C-001) o de familiar (TAI-F-001) para conectar.",
         "observer": "Introduzca un ID de jugador (por ejemplo, TAI-P-001) para seguir su progreso.",
-        "admin": "Introduce un ID público para conectar."
+        "admin": "Introduzca un ID de jugador (TAI-P-001) o de entrenador (TAI-C-001) para pedir la conexión."
       },
       "sentTitle": "¡Solicitud enviada!",
       "sentBody": "La solicitud de conexión con {name} se ha enviado. Recibirá un aviso y podrá aceptarla o rechazarla.",
@@ -2058,6 +2045,87 @@
       "fillAria": "{name}: quedan {left} de {total} metros"
     }
   },
+  "coachFile": {
+    "open": "Ficha",
+    "openFor": "Abrir la ficha de {name}",
+    "back": "Todos los jugadores",
+    "playerNotice": "Tu entrenador puede ver tus gastos, pero no tus ingresos.",
+    "notLinked": {
+      "title": "Este jugador no está vinculado contigo",
+      "description": "Puedes abrir la ficha de un jugador conectado o asignado a ti. Puede que el vínculo haya terminado."
+    },
+    "lastLogged": {
+      "line": "Último registro {when}, {date} · {what}",
+      "never": "Todavía no ha registrado nada",
+      "loading": "Comprobando su último registro…",
+      "error": "No se pudo comprobar su último registro",
+      "kind": {
+        "session_feedback": "valoración de sesión",
+        "match": "partido",
+        "match_note": "nota de partido",
+        "expense": "gasto",
+        "equipment": "material",
+        "stringing": "encordado"
+      }
+    },
+    "glance": {
+      "label": "De un vistazo",
+      "unavailable": "No se pudo cargar",
+      "session": "Última sesión",
+      "match": "Último partido",
+      "strings": "Cordaje más antiguo",
+      "spending": "Gastado en {season}",
+      "noSession": "Ninguna todavía",
+      "noMatch": "Ninguno registrado",
+      "noStrings": "Ninguno registrado",
+      "noSpending": "Nada registrado"
+    },
+    "days": "{count, plural, one {# día} other {# días}}",
+    "sessions": {
+      "title": "Sesiones recientes",
+      "description": "Sesiones que has dirigido con este jugador.",
+      "empty": "Todavía no hay sesiones pasadas con {name}.",
+      "noFeedback": "Sin valoración de {name}",
+      "energy": "energía {level}/5",
+      "all": "Todas las sesiones"
+    },
+    "matches": {
+      "title": "Partidos recientes",
+      "empty": "{name} todavía no tiene partidos registrados."
+    },
+    "strings": {
+      "title": "Raquetas y cordaje",
+      "empty": "{name} todavía no ha añadido ninguna raqueta.",
+      "ageToday": "Encordada hoy",
+      "age": "{count, plural, one {# día} other {# días}} con este cordaje",
+      "hours": "{hours} h jugadas",
+      "hoursUnknown": "horas jugadas sin registrar"
+    },
+    "bag": {
+      "title": "Resto de la bolsa",
+      "empty": "Todavía no hay zapatillas, cuerdas ni otro material.",
+      "conditionUnknown": "estado sin registrar",
+      "since": "desde el {date}"
+    },
+    "spending": {
+      "title": "Gastos",
+      "description": "Solo gastos y solo lectura. Los ingresos no se te muestran.",
+      "empty": "Todavía no hay gastos registrados de {name}.",
+      "season": "{season} hasta ahora",
+      "noneThisSeason": "Ningún gasto con fecha de {season}.",
+      "showAll": "Ver los {count}",
+      "showLess": "Ver menos",
+      "openFromFinance": "Ver los gastos de este jugador"
+    },
+    "loadError": {
+      "player": "No se pudo cargar este jugador.",
+      "sessions": "No se pudieron cargar las sesiones.",
+      "matches": "No se pudieron cargar los partidos.",
+      "strings": "No se pudo cargar el historial de encordado.",
+      "equipment": "No se pudo cargar el material.",
+      "spending": "No se pudieron cargar los gastos."
+    }
+  },
   "finance": {
     "title": "Finanzas",
     "subtitle": "Lo que entra y lo que sale en la temporada: gastos, premios y apoyos, frente a un presupuesto.",
@@ -2162,7 +2230,7 @@
     },
     "insights": {
       "description": "Lo que dice el registro: cuánto costó de verdad cada torneo, cuánto cuesta una hora de entrenamiento y cómo se compara este periodo con el anterior.",
-      "aggregateNote": "Como entrenador ves el coste por torneo y por hora de entrenamiento de este jugador, nunca el registro en sí.",
+      "aggregateNote": "Coste por torneo y por hora de entrenamiento de este jugador. Sus gastos están en su ficha; sus ingresos nunca se te muestran.",
       "window": {
         "label": "Periodo",
         "month": "Últimos 30 días",
@@ -2205,7 +2273,7 @@
       },
       "grantsTitle": "Quién tiene acceso",
       "eligibleTitle": "Pueden recibir acceso",
-      "eligibleDescription": "Padres y madres conectados contigo. Los entrenadores no aparecen: un entrenador conectado solo ve el coste por torneo y por hora de entrenamiento.",
+      "eligibleDescription": "Padres y madres conectados contigo. Los entrenadores no aparecen: tu entrenador ve tus gastos, solo para lectura, y nunca tus ingresos.",
       "grant": "Dar acceso",
       "remove": "Quitar",
       "changeLevel": "Cambiar el acceso de {name}",
@@ -2225,7 +2293,7 @@
     "drawer": {
       "title": "Costes",
       "costPerHour": "Coste por hora de entrenamiento",
-      "note": "Agregados de los últimos seis meses. El registro en sí queda con el jugador."
+      "note": "Agregados de los últimos seis meses. Los ingresos nunca se muestran a un entrenador."
     }
   },
   "playerDetail": {
@@ -2275,17 +2343,10 @@
     "metaLine": "{players} · {created}",
     "noPlayersYet": "Todavía sin jugadores",
     "morePlayers": "+{count} más",
-    "manage": "Gestionar el equipo",
-    "roster": "Plantilla del equipo",
     "rosterEmpty": "Este equipo todavía no tiene jugadores.",
     "remove": "Quitar",
-    "addPlayers": "Añadir jugadores conectados",
-    "addPlayersHint": "Solo jugadores con la conexión aceptada",
-    "searchPlaceholder": "Buscar jugadores conectados…",
     "noConnected": "Todavía no hay jugadores conectados.",
     "noMatch": "Ningún jugador coincide con la búsqueda.",
-    "allInTeam": "Todos tus jugadores conectados ya están en este equipo.",
-    "add": "Añadir",
     "nameLabel": "Nombre del equipo",
     "namePlaceholder": "Ej.: Grupo júnior de competición",
     "saving": "Guardando…",
@@ -2616,18 +2677,6 @@
     "computedFrom": "Calculadas a partir de {sample} que has registrado",
     "computedFromRange": "Calculadas a partir de {sample} que has registrado ({from} – {to}).",
     "overview": "Resumen de tu rendimiento en la temporada.",
-    "updating": "Actualizando…",
-    "windowNote": "La ventana se aplica a {form} y al gráfico de {trend}. El porcentaje de victorias global y las cifras acumuladas de saque, resto y peloteo siempre cubren {sample}.",
-    "windowNoteForm": "el estado de forma",
-    "windowNoteTrend": "tendencia",
-    "window": {
-      "label": "Ventana",
-      "last": "Últimos {count}",
-      "season": "Temporada {year}",
-      "clamped": "{label} (últimos {max})",
-      "lastMax": "Últimos {max}",
-      "all": "Todos"
-    },
     "headline": {
       "matchesPlayed": "Partidos jugados",
       "allWithResult": "todos con resultado registrado",
@@ -2636,16 +2685,13 @@
       "fromWithResult": "de {sample} con resultado",
       "noResults": "todavía sin victorias ni derrotas registradas",
       "winLoss": "Victorias – derrotas (todos)",
-      "winsLosses": "victorias – derrotas",
-      "form": "Forma · {window}",
-      "formCaption": "{record} en los últimos {sample}",
-      "formNoResults": "sin resultados registrados en estos {sample}"
+      "winsLosses": "victorias – derrotas"
     },
     "cards": {
       "bySurface": "Por superficie",
       "bySurfaceDescription": "Porcentaje de victorias por tipo de pista — solo las superficies en las que has jugado · todos los partidos",
       "recentForm": "Estado de forma",
-      "recentFormDescription": "Del más reciente al más antiguo · {window} ({sample})",
+      "recentFormDescription": "Primero los más recientes · {sample}",
       "serve": "Saque",
       "serveDescription": "Acumulado de los datos de saque que has introducido · todos los partidos",
       "returnRally": "Resto y peloteo",
@@ -2654,37 +2700,22 @@
       "recentMatchesDescription": "Abre un partido para ver los porcentajes calculados con sus propios datos",
       "viewAll": "Ver todos",
       "noMatches": "No hay partidos que mostrar.",
-      "trend": "Tendencia",
-      "trendDescription": "Un punto por partido registrado · {window}",
       "byRacquet": "Por raqueta y tensión",
       "byRacquetDescription": "Porcentaje de victorias por raqueta y tensión del cordaje · solo partidos con raqueta indicada · todos los partidos"
     },
     "metric": {
       "firstServeIn": "Primer saque dentro",
-      "firstServeInRequires": "los primeros saques intentados y los que entraron",
       "firstServePointsWon": "Puntos ganados con el primer saque",
-      "firstServePointsWonRequires": "los primeros saques dentro y los puntos ganados con ellos",
       "secondServePointsWon": "Puntos ganados con el segundo saque",
-      "secondServePointsWonRequires": "los segundos saques jugados y los puntos ganados",
       "aces": "Aces",
-      "acesRequires": "los aces",
       "doubleFaults": "Dobles faltas",
-      "doubleFaultsRequires": "las dobles faltas",
       "breakPointsSaved": "Bolas de break salvadas",
-      "breakPointsSavedRequires": "las bolas de break en contra y las salvadas",
       "returnPointsWon": "Puntos al resto ganados",
-      "returnPointsWonRequires": "los puntos al resto jugados y ganados",
       "breakPointsConverted": "Bolas de break convertidas",
-      "breakPointsConvertedRequires": "las bolas de break generadas y convertidas",
       "winners": "Golpes ganadores",
-      "winnersRequires": "los golpes ganadores",
       "unforcedErrors": "Errores no forzados",
-      "unforcedErrorsRequires": "los errores no forzados",
       "winnerToUnforced": "Ganadores : errores no forzados",
-      "winnerToUnforcedRequires": "los golpes ganadores y los errores no forzados",
-      "netPointsWon": "Puntos ganados en la red",
-      "netPointsWonRequires": "las subidas a la red y los puntos ganados en ella",
-      "countPrompt": "Cuenta {requires} al registrar un partido para ver este dato."
+      "netPointsWon": "Puntos ganados en la red"
     },
     "surfaces": {
       "noResult": "sin resultado registrado",
@@ -2698,51 +2729,6 @@
       "noWinRate": "Ninguno de estos partidos tiene victoria o derrota registrada, así que no hay porcentaje para esta ventana.",
       "summary": "{record} · {rate} de victorias en esta ventana."
     },
-    "trend": {
-      "notEnough": "Todavía no hay datos suficientes para mostrar una tendencia",
-      "noneUsable": "Ninguno de {sample} de esta ventana tiene registrado {requires}.",
-      "someUsable": "Solo {usable} de {sample} de esta ventana {has} registrado {requires}; una tendencia necesita al menos {min} puntos.",
-      "hasSingular": "tiene",
-      "hasPlural": "tienen",
-      "twoPoints": "Dos puntos son un par de números, no una tendencia, así que aquí no se dibuja nada.",
-      "plottedFrom": "Dibujado con {usableOfSample} de esta ventana.",
-      "usableOfSample": "{usable} de {sample}",
-      "missingSuffix": " {count, plural, one {# partido no tiene} other {# partidos no tienen}} registrado {requires}, así que la línea se corta ahí: el hueco nunca se rellena.",
-      "completeSuffix": " Todos los partidos de la ventana tienen estos datos.",
-      "resultNotRecorded": " · resultado sin registrar",
-      "resultSuffix": " · {result}",
-      "notEntered": "Estos datos no se introdujeron.",
-      "metricValue": "{label}: ",
-      "percentTick": "{value} %",
-      "metric": {
-        "firstServePct": {
-          "label": "Primer saque dentro",
-          "definition": "Primeros saques dentro sobre el total de primeros saques intentados, en ese partido.",
-          "requires": "los primeros saques intentados y los que entraron"
-        },
-        "firstServeWonPct": {
-          "label": "Puntos ganados con el primer saque",
-          "definition": "Puntos ganados tras un primer saque que entró, en ese partido.",
-          "requires": "los primeros saques dentro y los puntos ganados con ellos"
-        },
-        "secondServeWonPct": {
-          "label": "Puntos ganados con el segundo saque",
-          "definition": "Puntos ganados con el segundo saque, en ese partido.",
-          "requires": "los segundos saques jugados y los puntos ganados con ellos"
-        },
-        "returnPointsWonPct": {
-          "label": "Puntos al resto ganados",
-          "definition": "Puntos al resto ganados, en ese partido.",
-          "requires": "los puntos al resto jugados y los ganados"
-        },
-        "runningWinRatePct": {
-          "label": "Porcentaje de victorias (acumulado)",
-          "definition": "Porcentaje de victorias en todos los partidos con resultado registrado hasta ese partido incluido; solo se mueve cuando hay un resultado registrado.",
-          "requires": "una victoria o derrota registrada"
-        }
-      }
-    },
-    "footnote": "Los porcentajes se calculan al leerlos, a partir de los datos introducidos en cada partido. Un dato muestra {novalue} cuando nunca se introdujeron los recuentos que hay detrás: nunca se muestra como cero, y la línea de tendencia se corta en lugar de saltarse un partido sin datos.",
     "racquets": {
       "none": "Ningún partido tiene raqueta registrada todavía. Elige una al registrar un partido.",
       "untagged": "{count, plural, one {# partido sin} other {# partidos sin}} raqueta registrada.",
@@ -3202,7 +3188,7 @@
       "endDate": "Fecha de fin",
       "coachNotes": "Notas del entrenador",
       "coachNotesPrivate": "(privadas)",
-      "coachNotesPlaceholder": "No se muestran a las familias",
+      "coachNotesPlaceholder": "Solo las ves tú",
       "save": "Guardar los cambios",
       "add": "Añadir evento",
       "saving": "Guardando…"
@@ -3346,8 +3332,8 @@
           "description": "Gestiona jugadores, equipos y entrenamientos"
         },
         "observer": {
-          "label": "Familiar",
-          "description": "Sigue el progreso de un jugador (solo lectura)"
+          "label": "Padre o madre",
+          "description": "Siga a su hijo o hija (solo lectura)"
         }
       },
       "guardian": {
@@ -3570,12 +3556,12 @@
       "created": "Equipo creado",
       "updated": "Equipo actualizado",
       "deleted": "Equipo eliminado",
-      "playerAdded": "Jugador añadido al equipo",
+      "playersAdded": "{count, plural, one {1 jugador añadido} other {# jugadores añadidos}} al equipo",
       "playerRemoved": "Jugador quitado del equipo",
       "createFailed": "No se ha podido crear el equipo",
       "updateFailed": "No se ha podido actualizar el equipo",
       "deleteFailed": "No se ha podido eliminar el equipo",
-      "addPlayerFailed": "No se ha podido añadir al jugador",
+      "addPlayersFailed": "No se ha podido añadir a los jugadores",
       "removePlayerFailed": "No se ha podido quitar al jugador"
     },
     "plan": {
@@ -3698,5 +3684,540 @@
       "updateFailed": "No se ha podido actualizar el encordado",
       "removeFailed": "No se ha podido eliminar el encordado"
     }
+  },
+  "academy": {
+    "title": "Academia",
+    "subtitle": "Quién pertenece y quién entrena a quién.",
+    "loadError": "No se ha podido cargar la academia.",
+    "tabs": {
+      "label": "Secciones de la academia",
+      "overview": "Resumen",
+      "members": "Miembros",
+      "structure": "Estructura"
+    },
+    "role": {
+      "admin": "Administrador de la academia",
+      "coach": "Entrenador",
+      "player": "Jugador",
+      "observer": "Familiar"
+    },
+    "create": {
+      "title": "Cree su academia",
+      "description": "Usted será su administrador. Después podrá invitar a las personas con las que tenga conexión.",
+      "nameLabel": "Nombre de la academia",
+      "submit": "Crear academia"
+    },
+    "invitation": {
+      "title": "Invitación a {name}",
+      "from": "Dirigida por {names}",
+      "consent": {
+        "player": "Si aceptas, quienes dirigen esta academia pueden asignarte sus entrenadores. Un entrenador asignado puede ver tus entrenamientos, partidos, material y gastos, y añadir cosas a tu agenda. Quienes la dirigen ven además cuántas sesiones y horas tiene cada uno de sus entrenadores con los jugadores de la academia, no lo que ocurre en ellas. Puedes salir cuando quieras.",
+        "coach": "Si aceptas, quienes dirigen esta academia verán que perteneces a ella y podrán asignarte jugadores. También verán cuántas sesiones y horas entrenas con los jugadores de la academia, no lo que ocurre en ellas, y nada de tu trabajo fuera de ella. Puedes salir cuando quieras."
+      },
+      "accept": "Aceptar",
+      "decline": "Rechazar"
+    },
+    "overview": {
+      "admins": "Dirigida por",
+      "myCoaches": "Tus entrenadores aquí",
+      "myPlayers": "Tus jugadores aquí"
+    },
+    "leave": {
+      "action": "Salir",
+      "title": "¿Salir de {name}?",
+      "body": "Terminan las asignaciones de entrenador hechas a través de esta academia. Las conexiones directas siguen hasta que las revoques en Conexiones."
+    },
+    "empty": {
+      "title": "No perteneces a ninguna academia",
+      "description": "Una academia puede invitarte cuando tengas conexión con quien la dirige. Las invitaciones aparecen aquí.",
+      "action": "Abrir conexiones"
+    },
+    "notAdmin": {
+      "title": "Usted no dirige ninguna academia",
+      "description": "Estas pantallas son para los administradores de academias.",
+      "action": "Ir a la página de la academia"
+    },
+    "invite": {
+      "title": "Invitar a alguien",
+      "description": "Solo sus propias conexiones activas. Entran cuando aceptan.",
+      "none": "No le queda ninguna conexión por invitar.",
+      "connect": "Conectar con alguien nuevo",
+      "choose": "Elija una conexión",
+      "option": "{name} ({role})",
+      "submit": "Enviar invitación"
+    },
+    "members": {
+      "title": "Miembros de la academia",
+      "listTitle": "Miembros e invitaciones",
+      "alone": "De momento solo está usted. Invite arriba a un entrenador o a un jugador.",
+      "pending": "Invitación pendiente",
+      "makeAdmin": "Hacer administrador",
+      "makeCoach": "Quitar permisos de administrador",
+      "onlyAdmin": "Único administrador",
+      "remove": "Eliminar",
+      "withdraw": "Retirar",
+      "removeTitle": "¿Eliminar a {name}?",
+      "removeBody": "Terminan sus asignaciones de entrenador hechas a través de esta academia. Las conexiones directas no cambian.",
+      "withdrawTitle": "¿Retirar la invitación a {name}?",
+      "withdrawBody": "Ya no podrá aceptarla."
+    },
+    "toast": {
+      "created": "Academia creada",
+      "createFailed": "No se ha podido crear la academia",
+      "joined": "Ya formas parte de la academia",
+      "acceptFailed": "No se ha podido aceptar. Comprueba que sigues conectado con la academia.",
+      "declined": "Invitación rechazada",
+      "declineFailed": "No se ha podido rechazar la invitación",
+      "left": "Has salido de la academia",
+      "leaveFailed": "No se ha podido salir. Una academia debe tener al menos un administrador.",
+      "invited": "Invitación enviada",
+      "inviteFailed": "No se ha podido enviar la invitación",
+      "roleChanged": "Función actualizada",
+      "roleFailed": "No se ha podido cambiar la función. Puede que ya dirija otra academia.",
+      "removed": "Eliminado",
+      "removeFailed": "No se ha podido eliminar",
+      "assigned": "Entrenador asignado",
+      "assignFailed": "No se ha podido asignar. Puede que el jugador ya tenga tres entrenadores.",
+      "unassigned": "Asignación finalizada",
+      "unassignFailed": "No se ha podido finalizar la asignación",
+      "moved": "Jugador cambiado de entrenador",
+      "moveFailed": "No se pudo completar el cambio. Revisa los entrenadores del jugador: puede tener como máximo tres."
+    },
+    "structure": {
+      "title": "Estructura de la academia",
+      "help": "Un entrenador asignado puede ver la ficha de ese jugador. Un jugador puede tener como máximo tres entrenadores, contando las conexiones directas.",
+      "unassignedTitle": "Sin entrenador de la academia ({count})",
+      "allAssigned": "Todos los jugadores tienen un entrenador de la academia.",
+      "noPlayerMembers": "Todavía no se ha unido ningún jugador.",
+      "noCoaches": "Todavía no se ha unido ningún entrenador.",
+      "noPlayers": "Sin jugadores asignados.",
+      "choose": "Elige un entrenador",
+      "chooseFor": "Elige un entrenador para {player}",
+      "assign": "Asignar",
+      "addPlayer": "Añadir un jugador",
+      "addPlayerFor": "Añadir un jugador a {coach}",
+      "move": "Cambiar",
+      "movePlaceholder": "Pasar a otro entrenador",
+      "moveFor": "Pasar a {player} a otro entrenador",
+      "moveTitle": "¿Pasar a {player} con {coach}?",
+      "moveBody": "{coach} podrá ver la ficha de {player}. La asignación de {previous} termina. Si existe una conexión directa, no cambia.",
+      "end": "Finalizar",
+      "endTitle": "¿Finalizar la asignación de {coach} a {player}?",
+      "endBody": "El acceso que daba esta asignación termina. Si existe una conexión directa entre ellos, no cambia.",
+      "emptyTitle": "Todavía no hay entrenadores ni jugadores",
+      "emptyDescription": "Los entrenadores y jugadores aparecen aquí cuando aceptan su invitación."
+    },
+    "load": {
+      "title": "Carga de los entrenadores",
+      "players": "Jugadores asignados",
+      "last7": "Últimos 7 días",
+      "last28": "Últimos 28 días",
+      "next7": "Próximos 7 días",
+      "value": "{sessions, plural, one {# sesión} other {# sesiones}} · {hours} h",
+      "average": "Media de la academia: {value}",
+      "spreadPlayers": "Jugadores asignados por entrenador: de {min} a {max}, media {average}.",
+      "spreadPast": "Horas por entrenador, últimos 28 días: de {min} a {max}, media {average}.",
+      "spreadNext": "Horas programadas por entrenador, próximos 7 días: de {min} a {max}, media {average}.",
+      "method": "Cuenta los entrenamientos y las entradas de entrenamiento del calendario que incluyen a un jugador de esta academia y no están cancelados. No incluye el trabajo con personas ajenas a la academia. La misma franja cuenta una vez y las horas solapadas cuentan una vez.",
+      "loading": "Cargando la carga de trabajo…",
+      "error": "No se pudo cargar la carga de los entrenadores."
+    },
+    "dashboard": {
+      "coaches": "Entrenadores",
+      "players": "Jugadores",
+      "unassigned": "Sin entrenador de la academia",
+      "pending": "Invitaciones pendientes",
+      "openStructure": "Abrir la estructura",
+      "noAcademy": "Crea tu academia para ver aquí sus entrenadores, jugadores y carga."
+    }
+  },
+  "parent": {
+    "nav": "Mi hijo o hija",
+    "picker": "Elija a su hijo o hija",
+    "open": "Ver su semana, entrenamientos y resultados",
+    "loadError": "No se han podido cargar los datos de su hijo o hija.",
+    "showMore": "Ver más",
+    "none": {
+      "title": "Todavía no hay ningún hijo o hija vinculado",
+      "description": "Envíe una solicitud con el ID de jugador de su hijo o hija, o apruebe la que le haya enviado. Su semana aparecerá aquí cuando el vínculo esté activo. Si aún no tiene edad para dar su propio consentimiento, regístrese con el mismo correo con el que aprobó su cuenta.",
+      "action": "Conexiones"
+    },
+    "notReadable": "Conectado, pero no disponible para usted: {names}. A un menor que aún no puede dar su propio consentimiento solo puede seguirlo el padre, madre o tutor que aprobó su cuenta, con ese mismo correo.",
+    "signup": {
+      "hint": "Las cuentas de padre o madre son para mayores de {age} años.",
+      "tooYoung": "Debe tener {age} años o más para crear una cuenta de padre o madre."
+    },
+    "week": {
+      "title": "Próximos 7 días",
+      "empty": "No hay nada programado en los próximos 7 días.",
+      "error": "No se ha podido cargar la semana."
+    },
+    "trainings": {
+      "title": "Entrenamientos",
+      "upcoming": "Próximos",
+      "past": "Anteriores",
+      "noUpcoming": "No hay entrenamientos próximos.",
+      "noPast": "Todavía no hay entrenamientos anteriores.",
+      "error": "No se han podido cargar los entrenamientos.",
+      "group": "Sesión en grupo",
+      "cancelled": "Cancelado",
+      "attendance": {
+        "present": "Asistió",
+        "absent": "No asistió",
+        "late": "Llegó tarde",
+        "excused": "Ausencia justificada"
+      }
+    },
+    "matches": {
+      "title": "Partidos y resultados",
+      "empty": "Todavía no hay partidos registrados.",
+      "error": "No se han podido cargar los partidos.",
+      "versus": "contra {name}",
+      "noOpponent": "Rival no registrado",
+      "result": {
+        "win": "Victoria",
+        "loss": "Derrota"
+      }
+    },
+    "tournaments": {
+      "title": "Torneos",
+      "empty": "Todavía no está inscrito en ningún torneo.",
+      "error": "No se han podido cargar los torneos."
+    }
+  },
+  "stringVenue": {
+    "title": "Cordaje para este torneo",
+    "titleFor": "Cordaje para este torneo: {name}",
+    "pickPlayer": "Elige un jugador más abajo para ver su encordado para este torneo.",
+    "loadError": "No se pudo calcular el encordado.",
+    "retry": "Reintentar",
+    "addRacket": "Añadir una raqueta",
+    "noRacket": {
+      "self": "El consejo parte de tu raqueta y todavía no tienes ninguna en tu equipamiento.",
+      "other": "El consejo parte de la raqueta y este jugador todavía no tiene ninguna en su equipamiento."
+    },
+    "change": {
+      "self": "Para este torneo, encorda a {x} en lugar de tu tensión habitual de {y}.",
+      "other": "Para este torneo, encordar a {x} en lugar de la tensión habitual de {y}.",
+      "start": "Para este torneo, encordar a {x} en lugar de {y}, el punto de partida de esta raqueta."
+    },
+    "keep": {
+      "self": "Para este torneo, mantén tu tensión habitual de {x}.",
+      "other": "Para este torneo, mantener la tensión habitual de {x}."
+    },
+    "start": {
+      "self": "Todavía no hay ningún encordado registrado. Un buen punto de partida para este torneo es {x}.",
+      "other": "Todavía no hay ningún encordado registrado. Un buen punto de partida para este torneo es {x}."
+    },
+    "racketLine": "{racket}, verticales. Si las cruces van a otra tensión, cámbialas en la misma medida.",
+    "confidence": {
+      "low": "Orientación aproximada",
+      "medium": "Orientación razonable"
+    },
+    "basis": {
+      "forecast": "Aire: según el pronóstico del tiempo.",
+      "typical": "Aire: es pronto para un pronóstico, así que se usa la media de esta fecha en {years, plural, one {# año anterior} other {# años anteriores}}. Vuelve a mirarlo dos semanas antes.",
+      "observed": "Aire: según el tiempo registrado ese día.",
+      "indoor": "Aire: es pista cubierta, así que se supone la temperatura normal de un pabellón.",
+      "none": "Aire: todavía no hay datos meteorológicos para este torneo."
+    },
+    "alsoInNumber": "Parte de la diferencia es un consejo general para esta raqueta, no por el torneo:",
+    "caution": "El perfil menciona una molestia física. Conviene que la valore un profesional cualificado antes de cambiar el material por ese motivo; este consejo no la tiene en cuenta.",
+    "reason": {
+      "conditions_unavailable": "No se ha ajustado nada por el aire.",
+      "conditions_hot_thin": "El aire es un {absPct} % menos denso que en un día templado a nivel del mar, así que la bola vuela más: motivo para {absKg} kg más.",
+      "conditions_cold_heavy": "El aire es un {absPct} % más denso que en un día templado a nivel del mar, así que la bola se queda más corta: motivo para {absKg} kg menos.",
+      "conditions_neutral": "El aire es parecido al de un día templado a nivel del mar: ningún cambio por él.",
+      "surface_unknown": "La superficie no consta o no hay una regla para ella, así que no se ha ajustado nada.",
+      "surface_same_as_usual": "Es la superficie preferida del perfil, así que la tensión habitual ya le va bien.",
+      "surface_usual_unknown": "La tierra batida es más lenta y quien juega en pistas más rápidas suele bajar unos {stepKg} kg. El perfil no indica la superficie preferida, así que no se ha cambiado nada.",
+      "surface_clay_slower": "La tierra batida frena la bola: motivo para unos {absKg} kg menos. La cantidad exacta es orientativa.",
+      "surface_faster_than_clay": "El perfil prefiere la tierra batida y esta pista es más rápida: motivo para unos {absKg} kg más, por control. La cantidad exacta es orientativa.",
+      "surface_no_rule": "No hay una cifra publicada fiable para cambiar la tensión en esta superficie, así que no se ha ajustado nada.",
+      "venue_capped": "El aire y la superficie apuntan en la misma dirección, pero los efectos no se suman sin más, así que el cambio se limita a {maxKg} kg.",
+      "venue_cancel_out": "El aire y la superficie tiran en direcciones opuestas y se compensan.",
+      "venue_breaker_hold": "Estas condiciones suelen pedir algo más de tensión. Si las cuerdas se rompen a menudo, la tensión no se sube; primero va una cuerda más gruesa o más duradera.",
+      "venue_lower_half_hold": "La tensión no se sube más allá de la mitad del rango del marco ({midpointKg} kg): para un júnior, o cuando prima la comodidad, no compensa un cordaje más firme.",
+      "venue_comfort_note": "Esto sube la tensión para el torneo. Si la raqueta resulta dura para el brazo, conviene volver a la tensión normal.",
+      "band_clamped": "Dentro del rango de {minKg}–{maxKg} kg que se usa para este marco.",
+      "band_unknown": "La raqueta no está vinculada al catálogo, así que se supone un rango típico de {defaultMinKg}–{defaultMaxKg} kg.",
+      "tension_softer": "Medio kilo menos para un cordaje más blando.",
+      "tension_capped_lower_half": "Los últimos {lastTensionKg} kg están en la mitad alta del rango de {minKg}–{maxKg} kg; por comodidad se baja hasta la mitad.",
+      "tension_control": "Medio kilo más para ganar control.",
+      "tension_stiff_frame": "Medio kilo menos para suavizar un marco rígido.",
+      "tension_lower_half": "Parte de la mitad baja del rango de {minKg}–{maxKg} kg por comodidad.",
+      "tension_midpoint": "Parte de la mitad del rango de {minKg}–{maxKg} kg.",
+      "pattern_open": "Medio kilo más por un patrón abierto de {mains}×{crosses}.",
+      "pattern_dense": "Medio kilo menos por un patrón denso de {mains}×{crosses}."
+    },
+    "due": {
+      "badge": "Toca reencordar",
+      "noHours": "Sin horas registradas en este cordaje",
+      "hours": "{hours} h con este cordaje",
+      "interval": "aquí duran unas {hours} h",
+      "noInterval": "el aviso empieza tras dos cordajes terminados con horas",
+      "update": "Actualizar horas",
+      "inputLabel": "Horas jugadas con este cordaje",
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "invalid": "Introduce horas entre 0 y {max}."
+    }
+  },
+  "quickEntry": {
+    "menu": {
+      "string": {
+        "title": "Anotar un encordado",
+        "description": "Raqueta, cuerda y tensión."
+      },
+      "expense": {
+        "title": "Añadir un gasto",
+        "description": "Importe y concepto."
+      }
+    },
+    "saving": "Guardando…",
+    "retry": "Reintentar",
+    "draft": {
+      "restored": "Esto es lo que escribiste la última vez. Aún no está guardado.",
+      "discard": "Empezar de cero"
+    },
+    "visibility": {
+      "expense": "Tu entrenador puede ver este gasto.",
+      "string": "Tu entrenador puede ver tus encordados.",
+      "checkin": "Tu entrenador puede ver esta valoración."
+    },
+    "expense": {
+      "amount": "Importe",
+      "currency": "Moneda",
+      "category": "Concepto",
+      "date": "Fecha",
+      "tournament": "Torneo",
+      "submit": "Guardar gasto",
+      "errors": {
+        "amount": "Escribe un importe mayor que 0.",
+        "category": "Elige el concepto.",
+        "save": "No se pudo guardar el gasto. Lo que escribiste sigue aquí. Inténtalo de nuevo."
+      }
+    },
+    "string": {
+      "racket": "Raqueta",
+      "string": "Cuerda",
+      "same": "La misma: {name}",
+      "other": "Otra cuerda",
+      "otherName": "Nombre de la cuerda (opcional)",
+      "tension": "Tensión (kg)",
+      "crosses": "Tensión de las horizontales (kg)",
+      "looser": "{label}: bajar 0,5 kg",
+      "tighter": "{label}: subir 0,5 kg",
+      "date": "Encordada el",
+      "submit": "Guardar encordado",
+      "loading": "Cargando tus raquetas…",
+      "loadFailed": "No se pudieron cargar tus raquetas ni tu historial de cuerdas.",
+      "noRacket": "Añade primero una raqueta; después anotar un encordado son unos segundos.",
+      "addRacket": "Añadir una raqueta",
+      "errors": {
+        "racket": "Elige una raqueta.",
+        "save": "No se pudo guardar el encordado. Lo que escribiste sigue aquí. Inténtalo de nuevo."
+      }
+    }
+  },
+  "quickSaved": {
+    "title": "Guardado",
+    "saved": "Guardado",
+    "loading": "Mirando qué ha cambiado…",
+    "failed": "Tu registro está guardado. No pudimos cargar lo que cambió.",
+    "nothing": "Tu registro está guardado.",
+    "done": "Listo",
+    "why": "Hemos marcado el cordaje anterior como cambiado. Si pasó otra cosa, tócala.",
+    "reason": {
+      "broke": "Se rompió",
+      "dead": "Se quedó muerto",
+      "other": "Otra cosa"
+    },
+    "retireFailed": "El nuevo encordado está guardado, pero el anterior sigue marcado como puesto en la raqueta. Retíralo en la página de Equipamiento. No vuelvas a guardar este encordado.",
+    "msg": {
+      "matchFirst": "Primer partido registrado. Con un segundo resultado en {surface} podremos mostrar tu balance.",
+      "matchCount": "{count} partidos registrados.",
+      "surfaceRecord": "{surface}: has ganado {wins} de {total} partidos con resultado.",
+      "surfaceUnlock": "{more, plural, one {Un resultado más} other {# resultados más}} en {surface} y podremos mostrar tu balance.",
+      "matchStreak": "{weeks} semanas seguidas con un partido registrado.",
+      "expenseFirst": "Primer gasto registrado. Con el siguiente empieza el total del mes.",
+      "thisMonth": "{total} registrados este mes.",
+      "otherMonth": "{total} registrados en {month}.",
+      "tournamentTotal": "{total} registrados para {name} hasta ahora.",
+      "budgetLine": "{category} esta temporada: {spent} de {planned} previstos.",
+      "noBudget": "Define un presupuesto de temporada en Finanzas para ver el gasto frente a tu plan.",
+      "stringFirst": "Primer encordado registrado en esta raqueta. En el siguiente podremos mostrar cuánto duró este.",
+      "lifeHours": "El cordaje anterior tuvo unas {hours} h de entrenamiento programado. Los tuyos suelen salir a las {usual} h.",
+      "lifeDays": "El cordaje anterior estuvo {days, plural, one {# día} other {# días}}. Los tuyos suelen durar {usual}.",
+      "lifeUnlock": "El cordaje anterior estuvo {days, plural, one {# día} other {# días}}. Con {more, plural, one {un cordaje terminado más} other {# cordajes terminados más}} podremos mostrar cuánto suelen durar los tuyos.",
+      "sessionFirst": "Primera sesión registrada con {name}.",
+      "sessionsThisWeek": "{count, plural, one {# sesión} other {# sesiones}} con {name} esta semana.",
+      "sessionStreak": "{weeks} semanas seguidas con una sesión con {name}.",
+      "tournamentToday": "{name} empieza hoy.",
+      "tournamentTomorrow": "{name} empieza mañana.",
+      "tournamentDays": "Faltan {days} días para {name}.",
+      "mySessionsThisWeek": "{count, plural, one {# sesión} other {# sesiones}} en tu agenda en lo que va de semana.",
+      "checkInFirst": "Primera valoración registrada. Con la segunda podremos ponerlas una al lado de otra.",
+      "checkInEnergy": "Energía en tus últimas {count} valoraciones, de la más antigua a la más reciente: {levels}.",
+      "checkInStreak": "{weeks} semanas seguidas con una valoración."
+    }
+  },
+  "coachTeam": {
+    "open": "Abrir equipo",
+    "teamless": "{count, plural, one {1 jugador todavía no está} other {# jugadores todavía no están}} en ningún equipo: {names}",
+    "loadError": "No se pudieron cargar los datos de este equipo.",
+    "notFound": {
+      "title": "Este equipo no es tuyo",
+      "description": "Puede que se haya eliminado o que sea de otro entrenador."
+    },
+    "add": {
+      "open": "Añadir jugadores",
+      "title": "Añadir jugadores a {team}",
+      "description": "Tus propios jugadores. Elige todos los que necesites.",
+      "already": "Ya está en este equipo",
+      "inTeams": "En {teams}",
+      "submit": "{count, plural, one {Añadir 1 jugador} other {Añadir # jugadores}}",
+      "loadError": "No se pudieron cargar tus jugadores."
+    },
+    "remove": {
+      "label": "Quitar a {name} del equipo",
+      "title": "¿Quitar a {name} de {team}?",
+      "body": "Sigue siendo tu jugador y no se borra nada de lo que ha registrado. Puedes volver a añadirlo cuando quieras."
+    },
+    "glance": {
+      "label": "Los últimos 28 días",
+      "sessions": "Sesiones de equipo, 28 días",
+      "attendance": "Asistencia",
+      "registers": "lista pasada en {registers} de {sessions}",
+      "matches": "Partidos, 28 días",
+      "quiet": "Una semana sin registrar nada",
+      "quietCount": "{count} de {total}",
+      "quietNone": "Nadie"
+    },
+    "members": {
+      "title": "Jugadores",
+      "description": "Los últimos 28 días. Las sesiones son las que has dirigido tú.",
+      "sessions": "Sesiones contigo",
+      "attendance": "Asistencia",
+      "matches": "Partidos",
+      "strings": "Cordaje"
+    },
+    "sort": {
+      "label": "Ordenar por",
+      "lastLogged": "Más tiempo sin registrar",
+      "name": "Nombre",
+      "sessions": "Menos sesiones",
+      "strings": "Cordaje pendiente"
+    },
+    "strings": {
+      "due": "{count, plural, one {Toca encordar 1 raqueta} other {Toca encordar # raquetas}}",
+      "ok": "Todavía no toca",
+      "okPartly": "{count, plural, one {Todavía no toca; 1 raqueta sin datos} other {Todavía no toca; # raquetas sin datos}}",
+      "unknown": "Faltan datos para saberlo",
+      "none": "Nada registrado"
+    },
+    "count": {
+      "none": "Nada registrado",
+      "notMarked": "Sin marcar",
+      "attended": "{attended} de {marked}",
+      "record": "{won, plural, one {1 ganado} other {# ganados}}, {lost, plural, one {1 perdido} other {# perdidos}}",
+      "noResult": "{count} sin resultado"
+    },
+    "compare": {
+      "current": "Últimos 28 días",
+      "previous": "28 días anteriores",
+      "notEnough": "Aún faltan datos",
+      "nothingBefore": "Aún faltan datos para comparar: no hay nada registrado en los 28 días anteriores."
+    },
+    "progress": {
+      "title": "Progreso del grupo",
+      "description": "Cuánto ha entrenado y competido el grupo. Solo cuentan las sesiones creadas para este equipo y los jugadores que tiene hoy.",
+      "empty": "Aún faltan datos. Crea una sesión para este equipo o pide a un jugador que registre un partido y aparecerá aquí.",
+      "sessions": "Sesiones de equipo"
+    },
+    "player": {
+      "title": "Evolución",
+      "description": "Las sesiones que has dirigido, la valoración del jugador y sus partidos.",
+      "empty": "Aún faltan datos: ninguna sesión con {name} ni partidos suyos en los últimos 56 días.",
+      "feeling": "Se sintió bien o genial",
+      "goodOrGreat": "{good} de {answers} respuestas",
+      "energy": "Energía media",
+      "energyMean": "{mean} de 5, en {answers} respuestas"
+    }
+  },
+  "quickMatch": {
+    "fromScore": "Leído del marcador. Toca para cambiarlo.",
+    "scoreSays": {
+      "win": "El marcador indica victoria. Déjalo así si el partido terminó de otra forma.",
+      "loss": "El marcador indica derrota. Déjalo así si el partido terminó de otra forma."
+    },
+    "recentOpponents": "Rivales que ya tienes registrados",
+    "typeOther": "O escribe otro nombre",
+    "typeName": "Escribe un nombre (opcional)",
+    "tags": {
+      "title": "¿Qué hay que trabajar?",
+      "hint": "Opcional, hasta {max}. Lo veis tú y tu entrenador.",
+      "full": "Es el máximo. Toca una otra vez para quitarla.",
+      "failed": "Ese toque no se guardó. El partido sí está guardado. Inténtalo de nuevo."
+    }
+  },
+  "statsTrend": {
+    "title": "A lo largo del tiempo",
+    "description": "Mes a mes, o por trimestre cuando un mes tiene pocos partidos",
+    "failed": "No se pudieron cargar los datos a lo largo del tiempo.",
+    "empty": "Todavía no hay nada que comparar. Registra un partido con su marcador y esto empezará a llenarse.",
+    "pick": "Elige un dato",
+    "metric": {
+      "winRatePct": "Partidos ganados",
+      "gamesWonPct": "Juegos ganados",
+      "firstServePct": "Primer saque dentro",
+      "firstServeWonPct": "Puntos ganados con el primer saque",
+      "secondServeWonPct": "Puntos ganados con el segundo saque",
+      "returnPointsWonPct": "Puntos al resto ganados"
+    },
+    "sample": {
+      "winRatePct": "{won} de {total} ganados",
+      "gamesWonPct": "{won} de {total} juegos",
+      "firstServePct": "{won} de {total} primeros saques dentro",
+      "firstServeWonPct": "{won} de {total} puntos",
+      "secondServeWonPct": "{won} de {total} puntos",
+      "returnPointsWonPct": "{won} de {total} puntos"
+    },
+    "withMatches": "{from} · {sample}",
+    "tooFew": "{from} · muy pocos para un porcentaje",
+    "none": "Nada introducido",
+    "quarter": "{from} – {to}",
+    "notEnough": "Todavía no hay suficientes partidos",
+    "soFar": "Por ahora hay datos de {sample}. Cada partido que registres suma.",
+    "ruleResults": "Un porcentaje necesita {results} partidos con resultado en el periodo. Una tendencia necesita {buckets} periodos así.",
+    "ruleGames": "Un porcentaje necesita {matches} partidos y {points} juegos en el periodo. Una tendencia necesita {buckets} periodos así. Los super tie-breaks no cuentan como juegos.",
+    "rulePoints": "Un porcentaje necesita {matches} partidos y {points} puntos contados en el periodo. Una tendencia necesita {buckets} periodos así.",
+    "notCounted": "Sin introducir todavía: {list}.",
+    "countsTitle": "¿Quieres datos de saque y resto?",
+    "countsBody": "Abre un partido en Partidos y añade lo que sepas, como los primeros saques dentro o las dobles faltas. Es opcional."
+  },
+  "checkIn": {
+    "menu": {
+      "title": "Valorar la sesión",
+      "description": "Energía y qué tal fue."
+    },
+    "loading": "Cargando tus sesiones…",
+    "loadFailed": "No se pudieron cargar tus sesiones.",
+    "none": "No hay ninguna sesión pendiente de valorar. Las sesiones que programe tu entrenador aparecen aquí cuando empiezan.",
+    "which": "¿Qué sesión?",
+    "feeling": "¿Cómo te has sentido?",
+    "autoSave": "Elige las dos cosas y se guarda.",
+    "submit": "Guardar valoración",
+    "saveFailed": "No se pudo guardar la valoración. Lo que elegiste sigue aquí. Inténtalo de nuevo.",
+    "more": "Añade algo más si quieres",
+    "note": "Nota (opcional)",
+    "add": "Añadir a la valoración",
+    "added": "Añadido.",
+    "moreFailed": "Tu valoración está guardada, pero los detalles extra no. Inténtalo de nuevo.",
+    "nudge": "{day}: {title}. Valórala cuando quieras."
+  },
+  "sessionFeedback": {
+    "unsigned": "Sin firmar",
+    "unnamedPlayer": "Un jugador"
   }
 }

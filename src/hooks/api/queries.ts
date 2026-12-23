@@ -79,12 +79,15 @@ function useInvalidateRelated() {
       qc.invalidateQueries({ queryKey: queryKeys.financeSummary(playerId) });
     },
     equipment: (playerId: string) => {
+      qc.invalidateQueries({ queryKey: ["stringAdvice", playerId] });
       qc.invalidateQueries({ queryKey: queryKeys.equipment(playerId) });
       // Deleting a racket takes its stringing history with it.
       qc.invalidateQueries({ queryKey: queryKeys.stringSetups(playerId) });
     },
     stringSetups: (playerId: string) => {
       qc.invalidateQueries({ queryKey: queryKeys.stringSetups(playerId) });
+      // Venue advice starts from the last logged tension.
+      qc.invalidateQueries({ queryKey: ["stringAdvice", playerId] });
       // A match shows the tension that was in the racket on its day, and the
       // statistics split by it — both are read from this history.
       qc.invalidateQueries({ queryKey: ["matches"] });
@@ -308,12 +311,23 @@ export function useDeleteTeam() {
   });
 }
 
-export function useAddTeamMember() {
+/** Under the `teams` key, so any change to a team refreshes its numbers too. */
+export function useTeamOverview(teamId: string | undefined) {
+  return useQuery({
+    queryKey: [...queryKeys.teams, teamId, "overview"],
+    queryFn: async () => (await teamsApi.getOverview(teamId!)).data,
+    enabled: !!teamId,
+    // A coach comes back here straight after taking a register.
+    staleTime: 0,
+  });
+}
+
+export function useAddTeamMembers() {
   const inv = useInvalidateRelated();
   return useMutation({
-    mutationFn: ({ teamId, player }: { teamId: string; player: ConnectedPlayer }) => teamsApi.addTeamMember(teamId, player),
-    onSuccess: () => { inv.team(); toastSuccess("toast.team.playerAdded"); },
-    onError: (e: unknown) => toastError("toast.team.addPlayerFailed", e),
+    mutationFn: ({ teamId, players }: { teamId: string; players: ConnectedPlayer[] }) => teamsApi.addTeamMembers(teamId, players),
+    onSuccess: (_res, { players }) => { inv.team(); toastSuccess("toast.team.playersAdded", { count: players.length }); },
+    onError: (e: unknown) => toastError("toast.team.addPlayersFailed", e),
   });
 }
 

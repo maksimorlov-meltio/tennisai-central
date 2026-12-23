@@ -114,6 +114,9 @@ describe("POST /api/calendar/events — foreign playerId requires a relationship
   it("allows a foreign playerId when an ACTIVE connection links the two (still pinning createdBy)", async () => {
     db.coachAssignment.findUnique.mockResolvedValue(null);
     db.connectionRequest.findFirst.mockResolvedValue({ id: "conn-1" });
+    db.user.findUnique.mockImplementation(async ({ where }: { where: { id: string } }) => ({
+      role: where.id === ACTOR ? "coach" : "player",
+    }));
 
     const res = await request(app)
       .post("/api/calendar/events")

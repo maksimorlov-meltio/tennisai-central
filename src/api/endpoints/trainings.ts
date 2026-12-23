@@ -11,6 +11,7 @@ import type {
 } from "@/types";
 import { apiClient } from "@/api/client";
 import { mockStore } from "@/mock/store";
+import { feedbackBy } from "@/lib/roster/playerFile";
 
 const USE_MOCK = !import.meta.env.VITE_API_BASE_URL;
 const delay = (ms = 300) => new Promise((r) => setTimeout(r, ms));
@@ -89,7 +90,7 @@ export const trainingsApi = {
   async saveFeedback(id: string, feedback: PlayerSessionFeedback): Promise<ApiResponse<TrainingSession>> {
     if (USE_MOCK) {
       await delay();
-      return { data: mockStore.updateTraining(id, { playerSessionFeedback: feedback }), message: "Feedback saved" };
+      return { data: mockStore.saveCheckIn(id, feedback), message: "Feedback saved" };
     }
     const { submittedAt: _at, submittedBy: _by, ...body } = feedback;
     return apiClient.patch(`/trainings/${id}/feedback`, body);
@@ -126,8 +127,10 @@ function buildMockSummary(t: TrainingSession): string {
       `Coach rated the session ${t.review.rating}/5 and focused on ${t.review.workedOn}.${t.review.nextSteps ? ` Next steps: ${t.review.nextSteps}.` : ""}`,
     );
   }
-  if (t.playerSessionFeedback) {
-    const f = t.playerSessionFeedback;
+  // As on the server: shown to every participant, so it quotes a check-in only
+  // on a one-player session.
+  const f = t.playerIds.length === 1 ? feedbackBy(t.playerIds[0], t) : null;
+  if (f) {
     parts.push(
       `Player reported feeling ${f.feeling} with energy ${f.energyLevel}/5${f.tags.length ? ` (${f.tags.slice(0, 3).join(", ")})` : ""}.`,
     );

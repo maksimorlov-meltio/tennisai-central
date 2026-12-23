@@ -19,9 +19,11 @@ import { Prisma, type Match, type Opponent } from "@prisma/client";
 import { prisma } from "../db";
 import { asyncHandler, requireAuth, ok, HttpError, type AuthedRequest } from "../http";
 import { assertCanActOnPlayer } from "../authz";
+import { roleOf } from "../parent/access";
 import {
   computeAggregateStats,
   computeMatchStats,
+  computeMatchTrends,
   DEFAULT_RECENT_COUNT,
   type StatsMatchRow,
 } from "../stats/compute";
@@ -159,6 +161,10 @@ const listQuerySchema = z.object({
 const statsQuerySchema = z.object({
   playerId: z.string().min(1).max(64).optional(),
   recent: z.coerce.number().int().min(1).max(50).optional(),
+});
+
+const trendsQuerySchema = z.object({
+  playerId: z.string().min(1).max(64).optional(),
 });
 
 type CreateInput = z.infer<typeof createSchema>;
@@ -404,17 +410,19 @@ async function resolvePlayerId(userId: string, requested?: string): Promise<stri
 
 /**
  * May the caller see/modify this specific match? True when it is their own
- * match, when they authored the record, or when the relationship to the
- * subject player still holds. Mirrors the trainingPlans read rule
+ * match, when the relationship to the subject player still holds, or, to read
+ * only, when they authored the record. Mirrors the trainingPlans read rule
  * (`createdById` OR `playerId`) extended with the relationship check.
  */
-async function mayAccess(match: Pick<Match, "playerId" | "createdBy">, userId: string): Promise<boolean> {
-  if (match.playerId === userId || match.createdBy === userId) return true;
+async function mayAccess(match: Pick<Match, "playerId" | "createdBy">, userId: string, mode: "read" | "write"): Promise<boolean> {
+  if (match.playerId === userId) return true;
   try {
     await assertCanActOnPlayer(userId, match.playerId);
     return true;
   } catch {
-    return false;
+    // Having written a record keeps it readable, not writable: it is the
+    // player's record. For a parent even reading ends with the link.
+    return mode === "read" && match.createdBy === userId && (await roleOf(userId)) !== "observer";
   }
 }
 
@@ -422,7 +430,7 @@ async function mayAccess(match: Pick<Match, "playerId" | "createdBy">, userId: s
 async function accessibleMatch(id: string, userId: string, mode: "read" | "write"): Promise<MatchWithOpponent> {
   const match = await prisma.match.findUnique({ where: { id }, include: withOpponent });
   if (!match) throw new HttpError(404, "Match not found");
-  if (!(await mayAccess(match, userId))) {
+  if (!(await mayAccess(match, userId, mode))) {
     if (mode === "read") throw new HttpError(404, "Match not found");
     throw new HttpError(403, "You are not authorized to modify this match");
   }
@@ -459,6 +467,15 @@ async function assertUsableRacket(racketItemId: string, playerId: string): Promi
   if (item.category !== "racket") throw new HttpError(400, "That equipment item is not a racket");
 }
 
+/**
+ * A parent gets the result and the numbers, not the free text written between
+ * sets — that is the player's and the coach's, like match issues.
+ */
+async function forViewer<T extends ReturnType<typeof present>>(viewerId: string, rows: T[]) {
+  if (rows.every((r) => r.playerId === viewerId) || (await roleOf(viewerId)) !== "observer") return rows;
+  return rows.map((r) => ({ ...r, notesBySet: undefined, momentumChanges: undefined, conditions: undefined }));
+}
+
 // ── Routes ─────────────────────────────────────────────────────────────────
 
 // GET /api/matches?playerId=&limit= — newest first. Defaults to own matches.
@@ -478,7 +495,7 @@ matchesRouter.get(
       }),
       loadSetupHistory(playerId),
     ]);
-    return ok(res, rows.map((m) => present(m, setups)));
+    return ok(res, await forViewer(userId, rows.map((m) => present(m, setups))));
   }),
 );
 
@@ -507,12 +524,46 @@ matchesRouter.get(
   }),
 );
 
+// GET /api/matches/stats/trends?playerId= — the same figures over time, each
+// with its sample. Same reader rule as /stats, parents included: the response
+// is counts and percentages only, with no match, opponent, note or free text.
+matchesRouter.get(
+  "/stats/trends",
+  asyncHandler(async (req: AuthedRequest, res) => {
+    const query = trendsQuerySchema.parse(req.query);
+    const playerId = await resolvePlayerId(req.userId!, query.playerId);
+    const rows = await prisma.match.findMany({
+      where: { playerId },
+      select: {
+        id: true,
+        date: true,
+        surface: true,
+        result: true,
+        scoreSets: true,
+        firstServeAttempts: true,
+        firstServesIn: true,
+        firstServePointsWon: true,
+        secondServePlayed: true,
+        secondServePointsWon: true,
+        returnPointsPlayed: true,
+        returnPointsWon: true,
+      },
+    });
+    const trends = computeMatchTrends(
+      rows.map((m) => ({ ...m, scoreSets: readScoreSets(m.scoreSets) })),
+      new Date(),
+    );
+    return ok(res, { playerId, ...trends });
+  }),
+);
+
 // GET /api/matches/:id — 404 when missing OR not readable.
 matchesRouter.get(
   "/:id",
   asyncHandler(async (req: AuthedRequest, res) => {
     const match = await accessibleMatch(req.params.id, req.userId!, "read");
-    return ok(res, present(match, await loadSetupHistory(match.playerId)));
+    const [shown] = await forViewer(req.userId!, [present(match, await loadSetupHistory(match.playerId))]);
+    return ok(res, shown);
   }),
 );
 

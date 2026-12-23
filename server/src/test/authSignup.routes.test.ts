@@ -116,10 +116,22 @@ describe("POST /api/auth/signup — privilege escalation", () => {
       db.user.create.mockClear();
       const res = await request(app)
         .post("/api/auth/signup")
-        .send({ ...validSignup, email: `${role}@example.com`, role });
+        // A parent account additionally has to show an adult date of birth.
+        .send({ ...validSignup, email: `${role}@example.com`, role, ...(role === "observer" ? { dateOfBirth: "1980-05-05" } : {}) });
       expect(res.status).toBe(201);
       expect(firstCallArg<{ data: { role: string } }>(db.user.create).data.role).toBe(role);
     }
+  });
+
+  it("refuses a parent account to anyone under 18, or with no date of birth at all", async () => {
+    const recent = `${new Date().getUTCFullYear() - 16}-01-01`;
+    for (const extra of [{}, { dateOfBirth: recent }]) {
+      const res = await request(app)
+        .post("/api/auth/signup")
+        .send({ ...validSignup, role: "observer", ...extra });
+      expect(res.status).toBe(400);
+    }
+    expect(db.user.create).not.toHaveBeenCalled();
   });
 });
 

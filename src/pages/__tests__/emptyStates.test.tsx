@@ -73,6 +73,9 @@ vi.mock("@/hooks/api/queries", async () => {
   };
 });
 
+// Each player card reads the coach's roster for its "last logged" line.
+vi.mock("@/hooks/api/coach", () => ({ useCoachPlayers: () => emptyQuery }));
+
 vi.mock("@/hooks/api/trainingPlans", async () => {
   const actual = await vi.importActual<Record<string, unknown>>("@/hooks/api/trainingPlans");
   return { ...actual, useTrainingPlanList: () => emptyQuery };

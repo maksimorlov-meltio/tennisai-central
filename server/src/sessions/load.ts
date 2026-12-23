@@ -11,9 +11,11 @@
 // itself never reaches the assembler, so no proposal can ever quote it.
 // ============================================================================
 
+import { JOINED_MEMBERSHIP } from "../academies/membership";
 import type { Prisma, PrismaClient } from "@prisma/client";
 import { ageYearsAt, mentionsPain, normalisePlayingLevel } from "../recommend/profileFacts";
 import { visibleDrillWhere } from "../library/visibility";
+import { checkInOf } from "../trainings/sessionFeedback";
 import type {
   AgeBand,
   BlockKind,
@@ -71,7 +73,7 @@ export function toLibraryDrill(row: DrillRow): LibraryDrill {
 }
 
 export async function loadAcademyIds(prisma: PrismaClient, userId: string): Promise<string[]> {
-  const memberships = await prisma.academyMembership.findMany({ where: { userId }, select: { academyId: true } });
+  const memberships = await prisma.academyMembership.findMany({ where: { userId, ...JOINED_MEMBERSHIP }, select: { academyId: true } });
   return memberships.map((m) => m.academyId);
 }
 
@@ -179,13 +181,6 @@ export function focusTagsFromText(texts: string[]): string[] {
   return [...out].sort();
 }
 
-interface FeedbackBlob {
-  feeling?: string;
-  energyLevel?: number;
-  tags?: string[];
-  submittedBy?: string;
-}
-
 const DAY_MS = 86_400_000;
 
 /** Whole minutes between two instants, never negative. */
@@ -220,7 +215,7 @@ export async function loadPlayerContext(prisma: PrismaClient, playerId: string, 
     }),
     prisma.training.findMany({
       where: { participants: { some: { playerId } }, startDate: { gte: weekAgo, lte: now } },
-      select: { startDate: true, endDate: true, playerSessionFeedback: true },
+      select: { startDate: true, endDate: true, playerSessionFeedback: true, participants: { select: { playerId: true } } },
     }),
     prisma.playerTournament.findFirst({
       where: { playerId, status: { not: "withdrawn" }, tournament: { startDate: { gte: now } } },
@@ -232,15 +227,14 @@ export async function loadPlayerContext(prisma: PrismaClient, playerId: string, 
   const dob = profile?.dateOfBirth ?? user?.dateOfBirth ?? null;
   const ageYears = ageYearsAt(dob, nowIso);
 
-  // Wellbeing signals from the last week's feedback. Only this player's own
-  // feedback counts when the blob says who left it.
+  // Wellbeing signals from the last week's check-ins: this player's own only.
   let feltTired = false;
   let badlyTired = false;
   for (const t of trainings) {
-    const fb = t.playerSessionFeedback as FeedbackBlob | null;
-    if (!fb || typeof fb !== "object") continue;
-    if (fb.submittedBy && fb.submittedBy !== playerId) continue;
-    const tired = (fb.tags ?? []).includes("Felt tired") || (typeof fb.energyLevel === "number" && fb.energyLevel <= 2);
+    const participantIds = (t.participants ?? []).map((p) => p.playerId);
+    const fb = checkInOf(t.playerSessionFeedback, participantIds, playerId);
+    if (!fb) continue;
+    const tired = fb.tags.includes("Felt tired") || (typeof fb.energyLevel === "number" && fb.energyLevel <= 2);
     if (tired) feltTired = true;
     if (tired && fb.feeling === "awful") badlyTired = true;
   }

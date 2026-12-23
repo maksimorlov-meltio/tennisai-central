@@ -13,6 +13,7 @@ import { opponentsApi } from "@/api/endpoints/opponents";
 import type {
   AggregateMatchStats,
   MatchCreateInput,
+  MatchTrends,
   MatchUpdateInput,
   MatchView,
   Opponent,
@@ -58,6 +59,19 @@ export function useMatchStats(playerId?: string, recent?: number) {
     queryKey: [...matchQueryKeys.matchStats(playerId), recent ?? "default"],
     queryFn: async () => (await matchesApi.getMatchStats(playerId, recent)).data,
     placeholderData: keepPreviousData,
+  });
+}
+
+/**
+ * Figures over time. Under the matchStats key, so every match write refreshes
+ * it. No `keepPreviousData`: a coach switching players must never see one
+ * player's trend under another's name.
+ */
+export function useMatchTrends(playerId: string) {
+  return useQuery<MatchTrends>({
+    queryKey: [...matchQueryKeys.matchStats(playerId), "trends"],
+    queryFn: async () => (await matchesApi.getMatchTrends(playerId)).data,
+    enabled: Boolean(playerId),
   });
 }
 

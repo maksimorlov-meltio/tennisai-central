@@ -16,6 +16,7 @@ import { formatSetupTension } from "@/lib/equipment/tension";
 import { cn } from "@/lib/utils";
 import type { EquipmentItem, StringSetup } from "@/types";
 import { RestringDialog } from "./RestringDialog";
+import { SetHours } from "./SetHours";
 
 /** "Luxilon ALU Power" from the catalogue row, else what the player typed. */
 export function setupStringName(setup: StringSetup): string | undefined {
@@ -98,6 +99,8 @@ export function RacketStringing({ racket, setups, canEdit, className }: RacketSt
           </button>
         )}
       </div>
+
+      {current && <SetHours key={current.id} setup={current} canEdit={canEdit} />}
 
       {historyOpen && history.length > 0 && (
         <ul className="divide-y divide-border border border-border bg-muted/30 text-xs">

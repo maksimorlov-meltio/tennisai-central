@@ -68,5 +68,7 @@ describe("locale bundles carry no dead copy", () => {
       return true;
     });
     expect(unused).toEqual([]);
-  });
+    // Every key against the whole source: seconds of work, and near the 5 s
+    // default on a busy machine.
+  }, 30_000);
 });

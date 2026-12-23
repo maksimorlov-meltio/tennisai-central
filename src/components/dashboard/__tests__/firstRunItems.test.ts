@@ -61,9 +61,9 @@ describe("isProfileComplete", () => {
     // Blank a required one — whitespace does not count as an answer.
     const first = questionsForRole("player").find((q) => !q.optional)!;
     expect(isProfileComplete("player", { ...answers, [first.id]: "   " })).toBe(false);
-    // An empty multi-select does not count either.
-    const multi = questionsForRole("player").find((q) => q.type === "multi" && !q.optional)!;
-    expect(isProfileComplete("player", { ...answers, [multi.id]: [] })).toBe(false);
+    // An empty multi-select does not count either (a coach's focus is one).
+    const multi = questionsForRole("coach").find((q) => q.type === "multi" && !q.optional)!;
+    expect(isProfileComplete("coach", { ...fullAnswers("coach"), [multi.id]: [] })).toBe(false);
   });
 
   it("ignores optional questions (a coach need not name a club)", () => {
@@ -122,29 +122,24 @@ describe("coach checklist", () => {
 });
 
 describe("observer (parent) checklist", () => {
-  it("derives link-child and see-week; consent review is the one manual step and says why", () => {
+  it("derives both ticks from the facts, with nothing self-confirmed", () => {
     const items = observerItems(t, { linkedPlayerCount: 0, eventCount: 0 });
     expect(items.map((i) => [i.id, i.done, i.to])).toEqual([
       ["link-child", false, "/connections"],
-      ["review-consent", false, "/privacy"],
-      ["see-week", false, "/calendar"],
+      ["see-week", false, "/child"],
     ]);
-    const consent = items.find((i) => i.id === "review-consent")!;
-    expect(consent.manual).toBeDefined();
-    expect(consent.manual!.reason).toMatch(/server-side/i);
-    // The derived ones are not manual.
-    expect(items.filter((i) => i.id !== "review-consent").every((i) => i.manual === undefined)).toBe(true);
+    expect(items.every((i) => i.manual === undefined)).toBe(true);
 
     const linked = observerItems(t, { linkedPlayerCount: 1, eventCount: 4 });
-    expect(linked.map((i) => i.done)).toEqual([true, false, true]);
+    expect(linked.map((i) => i.done)).toEqual([true, true]);
   });
 });
 
 describe("admin checklist", () => {
-  it("has the one step that is provable today — the academy questionnaire", () => {
-    expect(adminItems(t, { profileComplete: false })).toMatchObject([
-      { id: "set-up-academy", done: false, to: "/profile" },
+  it("has one step: creating the academy", () => {
+    expect(adminItems(t, { hasAcademy: false })).toMatchObject([
+      { id: "set-up-academy", done: false, to: "/academy" },
     ]);
-    expect(adminItems(t, { profileComplete: true })[0].done).toBe(true);
+    expect(adminItems(t, { hasAcademy: true })[0].done).toBe(true);
   });
 });

@@ -18,6 +18,7 @@ import {
   Warehouse, Wind,
 } from "lucide-react";
 import { toast } from "sonner";
+import { VenueStringAdvice } from "@/components/tournaments/VenueStringAdvice";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -133,6 +134,8 @@ export function TournamentConditionsPanel({
   const kind: WeatherKind | "unknown" = data.weather?.kind ?? "unknown";
   const eventDate = formatDate(tour.startDate, { day: "numeric", month: "long", year: "numeric" });
   const hasPhysics = data.physics !== null;
+  // Nobody strings for an event that has finished. A day's grace covers time zones.
+  const isOver = Date.parse(tour.endDate) + 86_400_000 < Date.now();
 
   const blocker = aiStatus
     ? prepBlocker({
@@ -290,6 +293,16 @@ export function TournamentConditionsPanel({
           <p className="text-xs text-muted-foreground">{t("tournaments.conditions.noPhysics")}</p>
         )}
       </section>
+
+      {/* ── Strings for this event ────────────────────────────────────── */}
+      {!isOver && (targetPlayerId || showPicker) && (
+        <VenueStringAdvice
+          tournamentId={tournamentId}
+          playerId={targetPlayerId}
+          playerName={targetName}
+          isSelf={targetPlayerId === user?.id}
+        />
+      )}
 
       {/* ── Prepare for this match ────────────────────────────────────── */}
       <section className="space-y-3 border-t border-border pt-4" data-testid="prep-section">

@@ -300,7 +300,7 @@ describe("PATCH /api/trainings/:id", () => {
 
   it("403s replacing the participant set with an unrelated player", async () => {
     asRole("coach");
-    db.training.findUnique.mockResolvedValue({ coachId: COACH });
+    db.training.findUnique.mockResolvedValue(ownedRow());
     noRelationship();
 
     const res = await request(app)
@@ -496,6 +496,7 @@ describe("trainings notify the players", () => {
 
   it("tells the participants when a session is cancelled", async () => {
     asRole("coach");
+    db.coachAssignment.findUnique.mockResolvedValue({ status: "active" });
     db.notification.create.mockResolvedValue({ id: "n-1" });
     db.training.findUnique.mockResolvedValue({
       coachId: COACH,

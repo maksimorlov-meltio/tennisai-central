@@ -2,8 +2,9 @@
 // One menu per player or team, the same wherever a coach meets them — the
 // Players page, the Teams page and the dashboard.
 //
-// Two kinds of item live here. Schedule and Calendar NAVIGATE: they deep-link
-// into pages that already know how to filter by player or team (entityLinks).
+// Two kinds of item live here. Player file, Schedule and Calendar NAVIGATE: the
+// first to the coach's one page on a player, the others into pages that already
+// know how to filter by player or team (entityLinks).
 // Stats and Equipment OPEN A DRAWER over the current page, so the coach does
 // not lose their place; the page owning the menu owns that drawer and passes
 // the setter in. An item whose callback is not supplied is simply not shown —
@@ -23,7 +24,7 @@
 // ============================================================
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
-import { BarChart3, CalendarDays, ChevronDown, ListChecks, MoreHorizontal, Package, Settings2 } from "lucide-react";
+import { BarChart3, CalendarDays, ChevronDown, FileText, ListChecks, MoreHorizontal, Package, Settings2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
@@ -32,7 +33,7 @@ import {
 import { cn } from "@/lib/utils";
 import type { ConnectedPlayer, Team } from "@/types";
 import {
-  identityTriggerLabel, playerCalendarHref, playerScheduleHref, teamCalendarHref, teamManageHref, teamScheduleHref,
+  identityTriggerLabel, playerCalendarHref, playerFileHref, playerScheduleHref, teamCalendarHref, teamManageHref, teamScheduleHref,
 } from "./entityLinks";
 import { useT } from "@/lib/i18n";
 
@@ -206,6 +207,9 @@ export function PlayerActionsMenu({ player, onViewStats, onViewEquipment, compac
       <DropdownMenuContent align="end" className="w-[13rem]">
         <DropdownMenuLabel className="truncate text-xs font-normal text-muted-foreground">{name}</DropdownMenuLabel>
         <DropdownMenuSeparator />
+        <DropdownMenuItem className={ITEM} onSelect={() => navigate(playerFileHref(player.id))}>
+          <FileText className="h-4 w-4" /> {t("coachFile.open")}
+        </DropdownMenuItem>
         <DropdownMenuItem className={ITEM} onSelect={() => navigate(playerScheduleHref(player.id))}>
           <ListChecks className="h-4 w-4" /> {t("players.menu.schedule")}
         </DropdownMenuItem>
@@ -231,7 +235,7 @@ export interface TeamActionsMenuProps {
   team: Team;
   /**
    * What "Manage team" does. On the Teams page that is opening the roster in
-   * place; elsewhere it falls back to navigating to /teams?team=<id>.
+   * place; elsewhere it falls back to navigating to /teams/<id>.
    */
   onManage?: (team: Team) => void;
   compact?: boolean;

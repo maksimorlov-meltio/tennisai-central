@@ -21,6 +21,8 @@ export interface OnboardingQuestion {
   placeholder?: string;
   /** If true, the user may move on without answering. */
   optional?: boolean;
+  /** Left out of the first run; answered later from the profile. */
+  later?: boolean;
 }
 
 const PLAYER: OnboardingQuestion[] = [
@@ -31,8 +33,16 @@ const PLAYER: OnboardingQuestion[] = [
     options: ["Beginner", "Intermediate", "Advanced", "Competitive / tournament"],
     allowCustom: true,
   },
-  { id: "dominantHand", prompt: "Which is your dominant hand?", type: "single", options: ["Right", "Left"] },
-  { id: "backhand", prompt: "What backhand do you play?", type: "single", options: ["One-handed", "Two-handed"] },
+  {
+    id: "dominantHand",
+    optional: true,
+    later: true,
+    prompt: "Which is your dominant hand?", type: "single", options: ["Right", "Left"] },
+  {
+    id: "backhand",
+    optional: true,
+    later: true,
+    prompt: "What backhand do you play?", type: "single", options: ["One-handed", "Two-handed"] },
   {
     id: "preferredSurface",
     prompt: "Which surface do you prefer?",
@@ -42,6 +52,8 @@ const PLAYER: OnboardingQuestion[] = [
   },
   {
     id: "strengths",
+    optional: true,
+    later: true,
     prompt: "What are your biggest strengths? (pick any)",
     type: "multi",
     options: ["Serve", "Forehand", "Backhand", "Movement", "Net play", "Fitness", "Mental game"],
@@ -49,6 +61,8 @@ const PLAYER: OnboardingQuestion[] = [
   },
   {
     id: "improve",
+    optional: true,
+    later: true,
     prompt: "What do you most want to improve?",
     type: "multi",
     options: ["Serve", "Forehand", "Backhand", "Movement", "Net play", "Fitness", "Consistency", "Mental game"],
@@ -56,6 +70,8 @@ const PLAYER: OnboardingQuestion[] = [
   },
   {
     id: "goal",
+    optional: true,
+    later: true,
     prompt: "What's your main goal this season?",
     type: "single",
     options: ["Improve ranking", "Win a tournament", "Build consistency", "Return from injury", "Have fun & stay fit"],
@@ -142,6 +158,14 @@ export function questionsForRole(role: UserRole): OnboardingQuestion[] {
   return BY_ROLE[role] ?? [];
 }
 
+/**
+ * What is asked straight after signup. A player is asked only what the
+ * recommenders read (server/src/recommend/profileFacts.ts): level and surface.
+ */
+export function firstRunQuestions(role: UserRole): OnboardingQuestion[] {
+  return questionsForRole(role).filter((q) => !q.later);
+}
+
 /** Role label shown in the questionnaire header. */
 export const ROLE_ONBOARDING_TITLE: Record<UserRole, string> = {
   player: "Set up your player profile",
@@ -149,3 +173,20 @@ export const ROLE_ONBOARDING_TITLE: Record<UserRole, string> = {
   observer: "Set up your profile",
   admin: "Set up your academy",
 };
+
+const slug = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+
+type Translate = (key: string) => string;
+
+/**
+ * Player prompts and choices in the reader's language. The STORED answer stays
+ * the English option, which the server's mapping reads. Other roles are not
+ * translated yet.
+ */
+export function promptText(t: Translate, role: UserRole, q: OnboardingQuestion): string {
+  return role === "player" ? t(`onboarding.player.${q.id}.prompt`) : q.prompt;
+}
+
+export function optionText(t: Translate, role: UserRole, q: OnboardingQuestion, option: string): string {
+  return role === "player" && q.options?.includes(option) ? t(`onboarding.player.${q.id}.${slug(option)}`) : option;
+}

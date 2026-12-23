@@ -129,7 +129,7 @@ describe("POST /api/teams/:id/members", () => {
       .send({ playerUserId: PLAYER });
 
     expect(res.status).toBe(403);
-    expect(res.body.message).toMatch(/not authorized to act on behalf/i);
+    expect(res.body.message).toMatch(/only the player and their coach/i);
     expect(db.teamMember.upsert).not.toHaveBeenCalled();
   });
 
@@ -305,5 +305,159 @@ describe("POST /api/teams — role gate", () => {
 
     expect(res.status).toBe(403);
     expect(db.team.create).not.toHaveBeenCalled();
+  });
+});
+
+// ── Several players at once ─────────────────────────────────────────────────
+describe("POST /api/teams/:id/members with several players", () => {
+  const add = (playerUserIds: string[]) =>
+    request(app).post(`/api/teams/${TEAM}/members`).set("Authorization", bearer(COACH)).send({ playerUserIds });
+
+  /** The coach is assigned to `assigned` and to nobody else. */
+  function coachOf(...assigned: string[]) {
+    db.team.findUnique.mockResolvedValue(teamRow());
+    db.user.findUnique.mockImplementation(async ({ where }: { where: { id: string } }) => ({ id: where.id, role: where.id === COACH ? "coach" : "player" }));
+    db.coachAssignment.findUnique.mockImplementation(async ({ where }: { where: { coachId_playerId: { playerId: string } } }) =>
+      assigned.includes(where.coachId_playerId.playerId) ? { status: "active" } : null,
+    );
+    db.connectionRequest.findFirst.mockResolvedValue(null);
+  }
+
+  it("adds each of them once, in one transaction", async () => {
+    coachOf("p1", "p2");
+    const res = await add(["p1", "p2", "p1"]);
+    expect(res.status).toBe(200);
+    expect(db.teamMember.upsert.mock.calls.map((c) => c[0].create)).toEqual([
+      { teamId: TEAM, playerId: "p1" },
+      { teamId: TEAM, playerId: "p2" },
+    ]);
+    expect(db.$transaction).toHaveBeenCalledTimes(1);
+  });
+
+  it("one player who is not the coach's: 403, and nobody is added", async () => {
+    coachOf("p1");
+    expect((await add(["p1", "stranger"])).status).toBe(403);
+    expect(db.teamMember.upsert).not.toHaveBeenCalled();
+  });
+
+  it("being only the player's guardian does not make them the coach's player", async () => {
+    coachOf();
+    db.guardianship.findUnique.mockResolvedValue({ parentalConsent: true });
+    expect((await add(["p1"])).status).toBe(403);
+    expect(db.teamMember.upsert).not.toHaveBeenCalled();
+  });
+
+  it("an ended assignment is not a link", async () => {
+    coachOf();
+    db.coachAssignment.findUnique.mockResolvedValue({ status: "ended" });
+    expect((await add(["p1"])).status).toBe(403);
+  });
+
+  it.each([[[]], [Array.from({ length: 51 }, (_, i) => `p${i}`)]])("refuses an empty or oversized list", async (ids) => {
+    expect((await add(ids)).status).toBe(400);
+    expect(db.team.findUnique).not.toHaveBeenCalled();
+  });
+});
+
+// ── A member whose link has ended ───────────────────────────────────────────
+//
+// The database below holds rows about BOTH players and honours the `where` it
+// is given, so what is proved is what the coach would actually receive.
+describe("a member whose link to the coach has ended", () => {
+  const recent = new Date(Date.now() - 3 * 86_400_000);
+  type Scoped = { where: { playerId?: { in: string[] } } };
+  const scoped = <T extends { playerId: string }>(rows: T[]) =>
+    async ({ where }: Scoped) => rows.filter((r) => !where.playerId || where.playerId.in.includes(r.playerId));
+
+  beforeEach(() => {
+    db.team.findUnique.mockResolvedValue(teamRow({ members: [memberRow("p1"), memberRow("gone")] }));
+    db.team.findMany.mockResolvedValue([teamRow({ members: [memberRow("p1"), memberRow("gone")] })]);
+    db.user.findUnique.mockResolvedValue({ role: "coach" });
+    db.coachAssignment.findMany.mockResolvedValue([{ playerId: "p1" }]);
+    db.connectionRequest.findMany.mockResolvedValue([]);
+    db.user.findMany.mockImplementation(async ({ where }: { where: { id: { in: string[] } } }) => where.id.in.map((id) => ({ id })));
+    db.match.findMany.mockImplementation(scoped([
+      { playerId: "p1", date: recent, result: "win" },
+      { playerId: "gone", date: recent, result: "loss" },
+    ]));
+    db.stringSetup.findMany.mockImplementation(scoped([
+      { playerId: "gone", racketItemId: "r1", id: "s1", strungAt: recent, retiredAt: null, retiredReason: null, hoursPlayed: 3 },
+    ]));
+    db.training.findMany.mockImplementation(async ({ select }: { select: { participants?: Scoped } }) => {
+      // The last-logged read asks who was in a session, not for this team's rows.
+      if (!select.participants?.where) return [];
+      const inside = select.participants.where.playerId!.in;
+      return [{ startDate: recent, teamId: TEAM, participants: [{ playerId: "p1", attendance: "absent" }, { playerId: "gone", attendance: "present" }].filter((p) => inside.includes(p.playerId)) }];
+    });
+  });
+
+  const get = (path: string, as = COACH) => request(app).get(path).set("Authorization", bearer(as));
+
+  it("is missing from the team list and from the team", async () => {
+    const list = await get("/api/teams");
+    expect(list.body.data[0].players.map((p: { id: string }) => p.id)).toEqual(["p1"]);
+    const one = await get(`/api/teams/${TEAM}`);
+    expect(one.body.data.players.map((p: { id: string }) => p.id)).toEqual(["p1"]);
+  });
+
+  it("is missing from every number on the team page, and nothing of theirs is asked for", async () => {
+    const res = await get(`/api/teams/${TEAM}/overview`);
+    expect(res.status).toBe(200);
+    expect(JSON.stringify(res.body)).not.toContain("gone");
+    expect(res.body.data.team.players).toHaveLength(1);
+    expect(res.body.data.current).toEqual({
+      sessions: 1,
+      registers: 1,
+      attendance: { attended: 0, marked: 1 },
+      matches: { played: 1, won: 1, lost: 0 },
+    });
+    for (const read of [db.match.findMany, db.stringSetup.findMany, db.match.groupBy, db.financeEntry.groupBy, db.equipmentItem.groupBy, db.stringSetup.groupBy]) {
+      expect(firstCallArg(read)).toMatchObject({ where: { playerId: { in: ["p1"] } } });
+    }
+  });
+
+  it("with every link ended: an empty group, and no record is read", async () => {
+    db.coachAssignment.findMany.mockResolvedValue([]);
+    const res = await get(`/api/teams/${TEAM}/overview`);
+    expect(res.status).toBe(200);
+    expect(res.body.data.members).toEqual([]);
+    expect(db.match.findMany).not.toHaveBeenCalled();
+    expect(db.training.findMany).not.toHaveBeenCalled();
+  });
+});
+
+describe("GET /api/teams/:id/overview — who may open it", () => {
+  const open = (as: string) => request(app).get(`/api/teams/${TEAM}/overview`).set("Authorization", bearer(as));
+
+  it("403s another coach's team before reading anything about its players", async () => {
+    db.user.findUnique.mockResolvedValue({ role: "coach" });
+    db.team.findUnique.mockResolvedValue(teamRow({ coachId: OTHER_COACH, members: [memberRow(PLAYER)] }));
+    expect((await open(COACH)).status).toBe(403);
+    expect(db.match.findMany).not.toHaveBeenCalled();
+    expect(db.financeEntry.groupBy).not.toHaveBeenCalled();
+  });
+
+  it.each(["player", "observer", "admin"])("403s a %s", async (role) => {
+    db.user.findUnique.mockResolvedValue({ role });
+    expect((await open("someone")).status).toBe(403);
+    expect(db.team.findUnique).not.toHaveBeenCalled();
+  });
+
+  it("404s a missing team and 401s without a token", async () => {
+    db.user.findUnique.mockResolvedValue({ role: "coach" });
+    db.team.findUnique.mockResolvedValue(null);
+    expect((await open(COACH)).status).toBe(404);
+    expect((await request(app).get(`/api/teams/${TEAM}/overview`)).status).toBe(401);
+  });
+
+  it("reads only sessions this coach ran, finished and not called off", async () => {
+    db.user.findUnique.mockResolvedValue({ role: "coach" });
+    db.team.findUnique.mockResolvedValue(teamRow({ members: [memberRow(PLAYER)] }));
+    db.coachAssignment.findMany.mockResolvedValue([{ playerId: PLAYER }]);
+    db.connectionRequest.findMany.mockResolvedValue([]);
+    db.user.findMany.mockResolvedValue([{ id: PLAYER }]);
+    expect((await open(COACH)).status).toBe(200);
+    const wheres = db.training.findMany.mock.calls.map((c) => c[0].where);
+    expect(wheres).toContainEqual(expect.objectContaining({ coachId: COACH, status: { not: "cancelled" }, endDate: { lte: expect.any(Date) } }));
   });
 });

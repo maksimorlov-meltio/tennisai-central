@@ -15,7 +15,7 @@ import { useCalendarPreferences, useSaveCalendarPreferences, useCountries, useHo
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toastSuccess } from "@/lib/feedback";
 import { onboardingApi } from "@/api/endpoints/onboarding";
-import { questionsForRole } from "@/lib/onboarding/questions";
+import { optionText, promptText, questionsForRole } from "@/lib/onboarding/questions";
 import { OnboardingDialog } from "@/components/onboarding/OnboardingDialog";
 import { ProfilePhotoCard } from "@/components/profile/ProfilePhotoCard";
 import { PlayerAvatar } from "@/components/PlayerAvatar";
@@ -97,7 +97,8 @@ export default function ProfilePage() {
     const a = answers[q.id];
     return Array.isArray(a) ? a.length > 0 : Boolean(a && String(a).trim());
   });
-  const fmtAnswer = (a: string | string[] | undefined) => (Array.isArray(a) ? a.join(", ") : (a ?? ""));
+  const fmtAnswer = (q: (typeof roleQuestions)[number]) =>
+    [answers[q.id] ?? []].flat().map((a) => optionText(t, user?.role ?? "player", q, a)).join(", ");
 
   const copyId = () => {
     navigator.clipboard.writeText(publicId);
@@ -170,8 +171,8 @@ export default function ProfilePage() {
           <dl className="space-y-3">
             {answeredQuestions.map((q) => (
               <div key={q.id} className="border-b border-border pb-2 last:border-0">
-                <dt className="text-xs text-muted-foreground">{q.prompt}</dt>
-                <dd className="text-sm font-medium text-foreground">{fmtAnswer(answers[q.id])}</dd>
+                <dt className="text-xs text-muted-foreground">{promptText(t, user?.role ?? "player", q)}</dt>
+                <dd className="text-sm font-medium text-foreground">{fmtAnswer(q)}</dd>
               </div>
             ))}
           </dl>
@@ -238,6 +239,7 @@ export default function ProfilePage() {
             if (!o) refetchOnboarding();
           }}
           initialAnswers={answers}
+          mode="edit"
         />
       )}
     </div>

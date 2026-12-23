@@ -15,6 +15,7 @@ import { z } from "zod";
 import { prisma } from "../db";
 import { asyncHandler, requireAuth, ok, HttpError, type AuthedRequest } from "../http";
 import { requireRole, assertCanActOnPlayer, coachIdsOfPlayer } from "../authz";
+import { actableMemberIds } from "../teams/members";
 import { aiConfig, completeText, AiProviderError } from "./provider";
 import {
   buildEvidence,
@@ -119,7 +120,7 @@ aiRouter.post(
         include: { members: true },
       });
       if (!team || team.coachId !== coachId) throw new HttpError(404, "Team not found.");
-      playerIds = Array.from(new Set([...playerIds, ...team.members.map((m) => m.playerId)]));
+      playerIds = Array.from(new Set([...playerIds, ...(await actableMemberIds(coachId, team.members))]));
     }
     playerIds = Array.from(new Set(playerIds));
     if (playerIds.length === 0) throw new HttpError(400, "That team has no players yet.");

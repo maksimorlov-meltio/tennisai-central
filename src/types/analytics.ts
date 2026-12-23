@@ -384,9 +384,47 @@ export interface AggregateMatchStats {
   recentForm: RecentFormSummary;
 }
 
+/** Mirrors `computeMatchTrends` in server/src/stats/compute.ts. */
+export type TrendMetricId =
+  | "winRatePct"
+  | "gamesWonPct"
+  | "firstServePct"
+  | "firstServeWonPct"
+  | "secondServeWonPct"
+  | "returnPointsWonPct";
+
+export interface TrendBucket {
+  /** First day of the month or quarter, "yyyy-MM-dd". */
+  start: string;
+  /** null when the bucket is empty or below the server's minimum. */
+  value: number | null;
+  matches: number;
+  /** The two sides of the percentage: matches, games or points. */
+  won: number;
+  total: number;
+}
+
+export interface MatchTrendSeries {
+  metric: TrendMetricId;
+  granularity: "month" | "quarter";
+  /** False: too little data for this to be called a trend. */
+  enough: boolean;
+  matches: number;
+  /** Oldest first, empty periods included. */
+  buckets: TrendBucket[];
+}
+
+/** Returned by GET /api/matches/stats/trends. */
+export interface MatchTrends {
+  playerId?: string;
+  minimum: { results: number; points: number; matches: number; buckets: number };
+  series: MatchTrendSeries[];
+}
+
 /** POST payload for an opponent record. `ownerId` is server-pinned. */
 export interface OpponentCreateInput {
   firstName: string;
+  /** May be "" when only one name is known. */
   lastName: string;
   dominantHand?: Handedness;
   backhandType?: BackhandType;

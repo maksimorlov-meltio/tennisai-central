@@ -42,6 +42,7 @@ import type {
   TrainingBlockInput, TrainingScope,
 } from "@/types";
 import { useAuth } from "@/auth/AuthContext";
+import { checkInsOf, feedbackBy } from "@/lib/roster/playerFile";
 import { useTrainings, useCreateTraining, useUpdateTraining, useDeleteTraining, useDuplicateTraining, useTeams, useAnalyzeTraining, useSaveTrainingFeedback } from "@/hooks/api/queries";
 import { useMarkAttendance } from "@/hooks/api/useTrainingAttendance";
 import { format, parseISO, isPast } from "date-fns";
@@ -378,6 +379,13 @@ function TrainingFormDialog({
 
 // ─── Training Detail Drawer ───
 
+/** A player is shown their own check-in only, whatever the response holds. */
+function checkInsShownTo(session: TrainingSession, viewerId: string | undefined, isPlayer: boolean | undefined) {
+  if (!isPlayer) return checkInsOf(session);
+  const own = viewerId ? feedbackBy(viewerId, session) : null;
+  return own ? [own] : [];
+}
+
 function TrainingDetailDrawer({
   training, open, onOpenChange, onEdit, onDelete, onDuplicate, onReview, onPlayerFeedback, readOnly, isPlayer, deleting,
   onAnalyze, analyzing, analyzeError, canMarkAttendance, viewerId, onMarkAttendance, attendancePendingFor,
@@ -396,6 +404,12 @@ function TrainingDetailDrawer({
   const players = connectedPlayers.filter((p) => training.playerIds.includes(p.id));
   const intensityCfg = INTENSITY_OPTIONS.find((o) => o.value === training.intensity);
   const past = isPast(parseISO(training.endDate));
+  const checkIns = checkInsShownTo(training, viewerId, isPlayer);
+  const checkInName = (checkIn: PlayerSessionFeedback) => {
+    if (!checkIn.submittedBy) return t("sessionFeedback.unsigned");
+    const player = connectedPlayers.find((p) => p.id === checkIn.submittedBy);
+    return player ? `${player.firstName} ${player.lastName}` : t("sessionFeedback.unnamedPlayer");
+  };
 
   const FEELING_EMOJI: Record<string, string> = { awful: "😫", bad: "😕", okay: "😐", good: "🙂", great: "🤩" };
 
@@ -462,31 +476,36 @@ function TrainingDetailDrawer({
             </div>
           )}
 
-          {/* Player Session Feedback */}
-          {training.playerSessionFeedback && (
-            <div className="rounded-lg border border-border bg-secondary/30 p-3 space-y-2">
+          {/* Check-ins: a coach reads each player's, a player only their own. */}
+          {checkIns.map((checkIn) => (
+            <div key={checkIn.submittedBy ?? "unsigned"} data-testid="session-check-in" className="rounded-lg border border-border bg-secondary/30 p-3 space-y-2">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
                   <MessageCircle className="h-3 w-3" /> {t("training.detail.feedbackTitle")}
                 </div>
-                <span className="text-lg">{FEELING_EMOJI[training.playerSessionFeedback.feeling] ?? ""}</span>
+                <span className="text-lg">{FEELING_EMOJI[checkIn.feeling] ?? ""}</span>
               </div>
+              {!isPlayer && training.playerIds.length > 1 && (
+                <p className="text-sm font-medium text-foreground">{checkInName(checkIn)}</p>
+              )}
               <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                <span>{t("training.detail.energy", { level: training.playerSessionFeedback.energyLevel })}</span>
+                <span>{t("training.detail.energy", { level: checkIn.energyLevel })}</span>
               </div>
-              {training.playerSessionFeedback.tags.length > 0 && (
+              {checkIn.tags.length > 0 && (
                 <div className="flex flex-wrap gap-1">
-                  {training.playerSessionFeedback.tags.map((tag) => (
+                  {checkIn.tags.map((tag) => (
                     <span key={tag} className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-medium text-primary">{t(`training.feedback.tag.${tag}`)}</span>
                   ))}
                 </div>
               )}
-              {training.playerSessionFeedback.note && (
-                <p className="text-xs text-foreground italic">"{training.playerSessionFeedback.note}"</p>
+              {checkIn.note && (
+                <p className="text-xs text-foreground italic">"{checkIn.note}"</p>
               )}
-              <p className="text-[10px] text-muted-foreground">{t("training.detail.submittedAt", { date: formatDate(parseISO(training.playerSessionFeedback.submittedAt), FULL_DATE) })}</p>
+              {checkIn.submittedAt && (
+                <p className="text-[10px] text-muted-foreground">{t("training.detail.submittedAt", { date: formatDate(parseISO(checkIn.submittedAt), FULL_DATE) })}</p>
+              )}
             </div>
-          )}
+          ))}
 
           {/* Session analysis */}
           {(training.analysis || (past && onAnalyze)) && (
@@ -576,7 +595,7 @@ function TrainingDetailDrawer({
           {isPlayer && past && onPlayerFeedback && (
             <div className="border-t border-border pt-4">
               <Button size="sm" variant="outline" onClick={onPlayerFeedback} className="gap-1.5">
-                <MessageCircle className="h-3.5 w-3.5" /> {training.playerSessionFeedback ? t("training.detail.editFeedback") : t("training.detail.leaveFeedback")}
+                <MessageCircle className="h-3.5 w-3.5" /> {checkIns.length > 0 ? t("training.detail.editFeedback") : t("training.detail.leaveFeedback")}
               </Button>
             </div>
           )}
@@ -935,12 +954,12 @@ export default function TrainingsPage() {
                     {past && isCoach && session.coachId === user?.id && session.playerIds.length > 0 && !session.attendance && (
                       <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium text-muted-foreground">{t("training.list.noRegister")}</span>
                     )}
-                    {session.playerSessionFeedback && (
-                      <span className="rounded-full bg-secondary/50 px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
-                        {({ awful: "😫", bad: "😕", okay: "😐", good: "🙂", great: "🤩" })[session.playerSessionFeedback.feeling]}
+                    {checkInsShownTo(session, user?.id, isPlayer).map((checkIn) => (
+                      <span key={checkIn.submittedBy ?? "unsigned"} className="rounded-full bg-secondary/50 px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
+                        {({ awful: "😫", bad: "😕", okay: "😐", good: "🙂", great: "🤩" })[checkIn.feeling]}
                       </span>
-                    )}
-                    {isPlayer && past && !session.playerSessionFeedback && (
+                    ))}
+                    {isPlayer && past && checkInsShownTo(session, user?.id, isPlayer).length === 0 && (
                       <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-medium text-primary">{t("training.list.giveFeedback")}</span>
                     )}
                   </div>
@@ -994,7 +1013,7 @@ export default function TrainingsPage() {
         />
       )}
       {reviewTarget && <TrainingReviewDialog open={!!reviewTarget} onOpenChange={(o) => { if (!o) setReviewTarget(null); }} training={reviewTarget} onSave={async (review) => { await updateMut.mutateAsync({ id: reviewTarget.id, data: { review } }); }} saving={updateMut.isPending} />}
-      {feedbackTarget && <PlayerFeedbackDialog open={!!feedbackTarget} onOpenChange={(o) => { if (!o) setFeedbackTarget(null); }} training={feedbackTarget} onSave={(feedback) => { feedbackMut.mutate({ id: feedbackTarget.id, feedback }); setFeedbackTarget(null); }} saving={feedbackMut.isPending} />}
+      {feedbackTarget && <PlayerFeedbackDialog open={!!feedbackTarget} onOpenChange={(o) => { if (!o) setFeedbackTarget(null); }} training={feedbackTarget} playerId={user?.id ?? ""} onSave={(feedback) => { feedbackMut.mutate({ id: feedbackTarget.id, feedback }); setFeedbackTarget(null); }} saving={feedbackMut.isPending} />}
       <PlayerDetailDrawer player={detailPlayer} open={playerDetailOpen} onOpenChange={setPlayerDetailOpen} onCreateTraining={(pid) => handleCreate([pid])} />
     </div>
   );

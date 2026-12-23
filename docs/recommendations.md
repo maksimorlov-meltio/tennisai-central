@@ -40,18 +40,21 @@ The catalogue the strings engine picks from is documented in
 type Reason     = { code: string; params: Record<string, string | number | boolean>; textEn: string };
 type Confidence = { level: "low" | "medium" | "high"; raisedBy: string };
 type Caution    = { code: "seek_qualified_assessment"; textEn: string };
-export const RECOMMENDER_VERSION = "v1";
+export const RECOMMENDER_VERSION = "v2";
 ```
 
 `code` is a stable snake_case machine key so the client can localise later;
 `textEn` is the plain-English sentence for now. Every route returns
 
 ```json
-{ "data": { "version": "v1", "computedAt": "<ISO>", ...engineOutput } }
+{ "data": { "version": "v2", "computedAt": "<ISO>", ...engineOutput } }
 ```
 
 `RECOMMENDER_VERSION` is bumped whenever a rule changes in a way that changes
-output for the same input.
+output for the same input. It is shared by the three engines. **v2** (2026-12-23):
+the surface rule, the combined venue cap, the breaker and junior limits on a
+venue increase, and the restring interval read from worn-out sets first — all
+strings; tournaments and money are unchanged.
 
 ---
 
@@ -77,14 +80,14 @@ read a handful of derived facts. Everything else is ignored.
 - profile facts (`level`, `ageBand`, `styleAggression`, `preferredSurface`, `prefersComfort`, `painMentioned`);
 - the racket: name, pattern mains×crosses, `stiffnessRa?`, recommended band kg (absent when the frame is not linked to a catalogue product);
 - `StringSetup` history **for that frame**: strung/retired dates, hours, mains tension, retire reason, string name;
-- the next entered tournament's `ConditionsPhysics`, from the existing `conditions/service.ts` — reused, never recomputed; `null` when no temperature/altitude was available;
+- one tournament (`event`): the one named by `tournamentId`, else the next entered one. Its surface and indoor/outdoor flag, and its `ConditionsPhysics` from the existing `conditions/service.ts` — reused, never recomputed; `null` when no temperature was available — with how the weather was obtained (`forecast`, `typical`, `observed`, or `indoor` for hall assumptions);
 - the 3–4 plain questions: `breaksOften?`, `wantsArmComfort?`, `wantsMoreSpin?`, `priority?: control | power | balanced`;
 - the catalogue slice of active string products.
 
 ### Output
 `material` (+ up to two `alternatives`), `gauge {label, mm}`,
 `tension { mainsKg:[min,max], crossesKg:[min,max], racketBandKg, anchoredTo }`
-(**kg only** — the client derives lbs), `hybrid?`, `restringCadence?`,
+(**kg only** — the client derives lbs), `venue?` (see "Venue adjustment"), `hybrid?`, `restringCadence?`,
 `reasons[]`, `confidence`, `cautions[]`, `pickFromCatalogue.productIds[]`.
 
 ### Rules, in the order the engine applies them
@@ -142,18 +145,86 @@ with `band_unknown` said out loud.
   → +0.5 (`pattern_open`, for control); dense 18×20 → −0.5 (`pattern_dense`,
   to keep some feel). Control → +0.5.
 - `tension_stiff_frame`: −0.5 for RA ≥ 68.
-- Conditions at the next tournament, from the shared physics
-  (`densityVsReferencePct`): ≤ −8 % → +1 kg, ≤ −3 % → +0.5 (`conditions_hot_thin`
-  — the ball flies); ≥ +8 % → −1, ≥ +3 % → −0.5 (`conditions_cold_heavy` — the
-  ball sits); otherwise `conditions_neutral`; no physics →
-  `conditions_unavailable` and nothing changes.
+- The tournament: air and surface, limited — see "Venue adjustment" below.
 - The result is a 1 kg window around the centre in 0.5 kg steps, **clamped to
   the band** (`band_clamped` when it moved). Crosses = mains
   (`crosses_same_as_mains`): one number to give the stringer.
 
-**Cadence** (`restring_cadence`): only with ≥ 2 retired jobs with hours —
-"about every N hours based on your last k finished jobs". One job is not a
-pattern.
+#### Venue adjustment — `recommend/venue.ts`
+
+"For this event, string at X instead of your usual Y." X is the middle of the
+recommended window with the event taken into account. Y is the last logged
+tension, or with no history the same recommendation without the event
+(`comparedWith`). `deltaKg` is what the **event alone** moved after every limit,
+so the screen never credits the event with ordinary advice such as the
+junior half-kilo.
+
+| Reason code | Rule | Basis |
+|---|---|---|
+| `conditions_hot_thin` | density ≤ −3 % vs a mild sea-level day → +0.5 kg; ≤ −8 % → +1 kg | Direction sourced [1][2]. Size: rule of thumb. |
+| `conditions_cold_heavy` | ≥ +3 % → −0.5 kg; ≥ +8 % → −1 kg | Direction sourced [1][2]; a tour stringer reports 1–2 kg lower in 15 °C [3], so ours is the cautious end. |
+| `conditions_neutral`, `conditions_unavailable` | in between, or no temperature → nothing | Honesty about data. |
+| `surface_clay_slower` | clay, and the player's preferred surface is hard / grass / indoor — or there is no history to start from → −0.5 kg | Direction sourced [2][4][5]. Size: half of the "1 kg or more" one string maker advises [6]. |
+| `surface_faster_than_clay` | hard, grass or indoor, and the preferred surface is clay → +0.5 kg | The same step in reverse; [6] says to restore it on a fast or indoor court. |
+| `surface_same_as_usual` | event surface = preferred surface → nothing | A tension the player already uses on clay must not be lowered for clay a second time. |
+| `surface_usual_unknown` | clay, history, no preferred surface → **nothing**; the direction is stated and the missing answer named | A step needs a starting surface. |
+| `surface_no_rule`, `surface_unknown` | hard ↔ grass ↔ indoor; carpet, artificial grass, "Unknown" → nothing | No source for a size — see "Not shipped". |
+| `venue_capped` | air + surface together limited to ±1 kg | The effects are not independent; the cap is a judgement, kept at or below what [3] and [6] describe for a single cause. |
+| `venue_cancel_out` | the two sum to zero | — |
+| `venue_breaker_hold` | frequent breaker and the sum is an increase → 0. A decrease still applies. | Hard line: never a higher tension for a breaker. |
+| `venue_lower_half_hold` | junior band up to u18, comfort, **or unknown age**: an increase stops at the middle of the frame's range | An event must not undo the junior rule. Unknown age is treated as a junior because most players here are. |
+| `venue_comfort_note` | the same players, whenever an increase remains | Says to go back if it feels harsh. |
+
+**Preferred surface stands in for "the surface you usually play on".** The
+profile has no better field. The reason text says "preferred" for that reason.
+
+**Far-off events.** Beyond the 16-day forecast the existing conditions service
+averages the same date over up to five previous years (`typical`). That is what
+the engine uses, always labelled as an average and not a forecast. No new
+source was added.
+
+**`venue.confidence`** is never high. Medium needs a forecast (or recorded
+weather, or an indoor hall), a known altitude, no surface step, and a base
+recommendation that is itself at least medium. Everything else is low.
+
+**Keep the size in proportion.** In [2] a 100 N (about 10 kg) difference in
+tension changed rebound speed by under 3 %, and in [7] 61 % of the elite players
+tested could not feel a 5 kg difference. Half a kilo is a fine adjustment.
+
+**Known limit.** Air is compared with a mild day at sea level, not with where
+the player trains. A player who lives at 1,500 m has that built into their usual
+tension and will be told to go up again. There is no home altitude to read.
+
+Sources, read 2026-12-23:
+
+1. R. Cross, *errors* page, Tennis Warehouse University, 2018 — with everything else equal, lower air density lands the ball longer and higher density shorter. <https://twu.tennis-warehouse.com/learning_center/errors.php>
+2. "String tension effects on tennis ball rebound speed and accuracy during playing conditions", *J. Sports Sciences* 23(7), 2005, 765–771 — 180 N gave faster rebound and more long balls, 280 N slower and more net errors. Abstract page only. <https://opus.lib.uts.edu.au/handle/10453/4445>
+3. S. Proisy, tour stringer, interviewed about an autumn Roland-Garros, Tennis Majors. Practitioner report, not a measurement. <https://www.tennismajors.com/videos/the-french-insider-1-how-seb-proisy-designed-serenas-gloves>
+4. S. Miller, "Modern tennis rackets, balls, and surfaces", *Br J Sports Med* 40(5), 2006, 401–405 — clay has the highest friction with the ball; more friction, slower court. <https://pmc.ncbi.nlm.nih.gov/articles/PMC2577483>
+5. "Tennis physics, anyone?", *Physics Today* 61(9), 2008 — clay bounces higher and slower. <https://physicstoday.aip.org/quick-study/tennis-physics-anyone>
+6. Tecnifibre (string manufacturer), tension advice. **Manufacturer guidance, not a study** — the only source found that puts a number on surface. <https://www.tecnifibre.com/en/blogs/tecnimag/quelle-tension-pour-votre-cordage-nos-conseils>
+7. "Sensitivity of elite tennis players to string tension", 2002, database abstract. <https://lida.sport-iat.de/twm/Record/4006935?lng=en>
+
+**Not shipped, and why.**
+- *Grass.* Physics supports "low and fast" [4][5], but no source gives a tension change from hard to grass.
+- *Indoor as its own step.* [6] adds 1 kg indoors, explained by sun and wind making outdoor play heavier. That conflicts with [1], where warm air makes the ball fly further, so it was not used. Indoor events use the hall-temperature assumption instead.
+- *Humidity on its own*, and *ball type*: nothing reads them for tension.
+
+**Cadence** (`restring_cadence`, `recommend/restringDue.ts`): the average hours of
+finished sets **that broke or went dead** in this racket, when there are at least
+two; otherwise of all finished sets with hours, again at least two. One job is
+not a pattern. Sets swapped early say nothing about how long strings last.
+
+**Restring due.** The set in the racket is `due` when its logged hours reach that
+same interval; without hours or an interval it is `unknown`, never due. The
+string log returns this on the current set (`restring`). The reminder
+(`stringSetups/restringReminder.ts`, type `restring_due`) goes to the player and
+their coaches from the write path, because only saving a string job can change
+the answer. It is sent once per set: only when a save crosses the threshold,
+and under a notification id derived from the set and the recipient, which the
+primary key refuses to store twice. Email and push follow the general
+(`systemNotifications`) switch; the in-app row is always written, as for every
+other type.
 
 **Catalogue picks** (`pickFromCatalogue`): material is a hard filter; gauge
 (±0.05 mm) and the rating thresholds are relaxed in turn if they empty the list,
@@ -260,7 +331,7 @@ any of the player's rows are read (the tests assert no Prisma read on a 403).
 
 | Route | Query | Who may read |
 |---|---|---|
-| `/api/players/:playerId/recommendations/strings` | `racketItemId?`, `breaksOften?`, `wantsArmComfort?`, `wantsMoreSpin?` (`true`/`false` literally — `"false"` is false), `priority?` | `assertCanActOnPlayer`: owner, actively assigned coach, active connection, consenting guardian |
+| `/api/players/:playerId/recommendations/strings` | `racketItemId?`, `tournamentId?`, `breaksOften?`, `wantsArmComfort?`, `wantsMoreSpin?` (`true`/`false` literally — `"false"` is false), `priority?` | `assertCanActOnPlayer`: owner, actively assigned coach, active connection, consenting guardian |
 | `/api/players/:playerId/recommendations/tournaments` | `horizonDays` 1–365, default 90 | `assertCanActOnPlayer` |
 | `/api/players/:playerId/recommendations/money` | `window` month/season/year, default month | **owner or consenting guardian only** (`assertOwnerOrGuardian`, composed from `assertGuardianOf`) |
 
@@ -286,6 +357,11 @@ this player — otherwise 404, which confirms nothing about anyone else's bag);
 else the player's most recently strung racket; else the first racket item; else
 404 with a plain "add a racket first" message. A racket with no linked product
 runs with the band unknown and says so.
+
+**Tournament selection** for strings: `tournamentId` if given — any event in the
+shared calendar, entered or not; 404 when it does not exist — else the player's
+next entered event. The relationship to the player is checked first. Tournaments
+hold nothing private, so there is no further check on them.
 
 ---
 

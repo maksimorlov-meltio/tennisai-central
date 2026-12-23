@@ -4,6 +4,7 @@
 // Mounted at /api. Full nested paths:
 //   GET    /players/:playerId/finance                 entries (view+)
 //   GET    /players/:playerId/finance/summary         totals, season, budget (view+)
+//   GET    /players/:playerId/finance/expenses        expense entries only (view+, or a linked coach)
 //   POST   /players/:playerId/finance                 add an entry (add+)
 //   PATCH  /finance/:id                               change an entry (full+, or add for own rows)
 //   DELETE /finance/:id                               remove an entry (same rule)
@@ -24,6 +25,7 @@ import type { FinanceBudget, FinanceEntry } from "@prisma/client";
 import { prisma } from "../db";
 import { asyncHandler, requireAuth, ok, HttpError, type AuthedRequest } from "../http";
 import { createNotification } from "../notifications/routes";
+import { mayParentReadChild } from "../parent/access";
 import { RECOMMENDER_VERSION } from "../recommend/types";
 import { analyseMoney } from "../recommend/money";
 import { loadMoneyInput } from "../recommend/load";
@@ -31,6 +33,7 @@ import {
   GRANT_LEVELS,
   canChangeEntry,
   eligibleGrantees,
+  requireExpenseAccess,
   requireFinanceAccess,
   requireInsightsAccess,
   type FinanceAccess,
@@ -169,7 +172,9 @@ async function ledgerAudience(playerId: string, actorId: string): Promise<string
     where: { playerId, level: "full" },
     select: { granteeId: true },
   });
-  const ids = new Set<string>([playerId, ...(grants ?? []).map((g) => g.granteeId)]);
+  const ids = new Set<string>([playerId]);
+  // The messages carry amounts, so a grant whose link has ended hears nothing.
+  for (const g of grants ?? []) if (await mayParentReadChild(g.granteeId, playerId)) ids.add(g.granteeId);
   ids.delete(actorId);
   return [...ids];
 }
@@ -295,6 +300,52 @@ financeRouter.get(
       season: window,
       perCurrency: blocks,
       budget: budgetBlock,
+    });
+  }),
+);
+
+/**
+ * What the player spends — the one ledger route a linked coach may read.
+ *
+ * Income is kept out twice: the query never fetches it, and the filter below
+ * drops any row whose kind or category says otherwise. The answer carries no
+ * balance, no budget and no count of what was left out, and it does not say
+ * who recorded an entry: a coach needs the cost, not the family's bookkeeping.
+ */
+financeRouter.get(
+  "/players/:playerId/finance/expenses",
+  asyncHandler(async (req: AuthedRequest, res) => {
+    const playerId = req.params.playerId;
+    await requireExpenseAccess(req.userId!, playerId);
+    const { season: label } = seasonQuery.parse(req.query);
+    const window = seasonWindow(label, new Date());
+
+    const rows = await prisma.financeEntry.findMany({
+      where: { playerId, kind: "expense" },
+      include: { tournament: { select: { id: true, name: true } } },
+      orderBy: [{ date: "desc" }, { createdAt: "desc" }],
+    });
+    const expenses = (rows ?? []).filter((e) => kindOf(e) === "expense" && isExpenseCategory(e.category));
+
+    return ok(res, {
+      season: window,
+      // Per currency, never converted. Built field by field: perCurrency's own
+      // block has `income` and `net` on it, and neither belongs here.
+      totals: perCurrency(expenses.filter((e) => inWindow(e.date, window.start, window.end))).map((b) => ({
+        currency: b.currency,
+        entries: b.entries,
+        total: b.expenses,
+        byCategory: b.byCategory,
+      })),
+      entries: expenses.map((e) => ({
+        id: e.id,
+        category: e.category,
+        description: e.description,
+        amount: e.amount,
+        currency: e.currency,
+        date: e.date,
+        tournament: e.tournament ? { id: e.tournament.id, name: e.tournament.name } : undefined,
+      })),
     });
   }),
 );
@@ -530,9 +581,10 @@ financeRouter.get(
     const now = new Date().toISOString();
     const out = analyseMoney(await loadMoneyInput(prisma, req.params.playerId, q.window, now));
 
-    // A coach sees what helps a coaching decision and nothing that describes
-    // the family's money: no totals, no balance, no line-derived insights.
-    if (access === "aggregate") {
+    // This route's answer to a coach is unchanged by the 2026-12-23 decision:
+    // aggregates, no balance, no line-derived insights. The line items a coach
+    // may now read come from GET …/finance/expenses.
+    if (access === "expenses") {
       return ok(res, {
         version: RECOMMENDER_VERSION,
         computedAt: now,

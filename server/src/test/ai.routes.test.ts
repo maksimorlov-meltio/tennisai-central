@@ -63,7 +63,11 @@ const app = createTestApp([["/api/ai", aiRouter]]);
 const COACH = "user-coach";
 const PLAYER = "user-player";
 
-const asRole = (role: string) => db.user.findUnique.mockResolvedValue({ role });
+/** The caller's role. The player they ask about is always a player. */
+const asRole = (role: string) =>
+  db.user.findUnique.mockImplementation(async ({ where }: { where: { id: string } }) => ({
+    role: where.id === PLAYER ? "player" : role,
+  }));
 
 /** The coach is connected to the player, so authz lets the request through. */
 function connected() {
@@ -81,6 +85,7 @@ function sessionRow(over: Record<string, unknown> = {}) {
     endDate: new Date("2026-06-01T10:30:00.000Z"),
     review: { rating: 4, workedOn: "Toss consistency", nextSteps: "Add pressure" },
     playerSessionFeedback: { feeling: "good", energyLevel: 4, tags: ["Good pace"], note: "" },
+    participants: [{ playerId: PLAYER }],
     ...over,
   };
 }
@@ -203,6 +208,26 @@ describe("POST /api/ai/training-advice — access", () => {
 
 // ── Configuration ───────────────────────────────────────────────────────────
 
+describe("POST /api/ai/training-advice — for a team", () => {
+  it("leaves out a member whose link has ended instead of refusing the whole team", async () => {
+    asRole("coach");
+    db.team.findUnique.mockResolvedValue({ id: "team-1", coachId: COACH, members: [{ playerId: PLAYER }, { playerId: "gone" }] });
+    db.coachAssignment.findUnique.mockImplementation(async ({ where }: { where: { coachId_playerId: { playerId: string } } }) =>
+      ({ status: where.coachId_playerId.playerId === "gone" ? "ended" : "active" }),
+    );
+    db.connectionRequest.findFirst.mockResolvedValue(null);
+    db.guardianship.findUnique.mockResolvedValue(null);
+    db.training.findMany.mockResolvedValue([]);
+
+    const res = await request(app).post("/api/ai/training-advice").set("Authorization", bearer(COACH)).send({ playerIds: [], teamId: "team-1" });
+
+    // 409: allowed, and there was simply no session to advise from.
+    expect(res.status).toBe(409);
+    expect(JSON.stringify(db.training.findMany.mock.calls)).toContain(PLAYER);
+    expect(JSON.stringify(db.training.findMany.mock.calls)).not.toContain("gone");
+  });
+});
+
 describe("GET /api/ai/status", () => {
   it("reports configured state without leaking the key or model", async () => {
     const res = await request(app).get("/api/ai/status").set("Authorization", bearer(COACH));
@@ -314,7 +339,7 @@ describe("POST /api/ai/training-advice — output", () => {
       userId: COACH,
       reportType: "training_plan",
       status: "success",
-      promptVersion: "training-advice/1",
+      promptVersion: "training-advice/2",
     });
     expect(db.aiUsageCounter.upsert).toHaveBeenCalled();
   });
@@ -443,5 +468,28 @@ describe("POST /api/ai/match-prep — notifications", () => {
 
     expect(res.status).toBe(200);
     expect(res.body.data.prep.tacticalAdjustments).toEqual(["Take the ball early"]);
+  });
+});
+
+// ── Whose check-ins reach the model ─────────────────────────────────────────
+describe("training advice carries only the advised players' check-ins", () => {
+  it("leaves a team-mate's answers out of the evidence", async () => {
+    const { loadTrainingRows } = await import("../ai/trainingAdvice");
+    db.training.findMany.mockResolvedValue([
+      sessionRow({
+        participants: [{ playerId: PLAYER }, { playerId: "team-mate" }],
+        playerSessionFeedback: {
+          byPlayer: {
+            [PLAYER]: { feeling: "okay", energyLevel: 2, tags: [] },
+            "team-mate": { feeling: "awful", energyLevel: 1, tags: [], note: "TEAM-MATE-NOTE" },
+          },
+        },
+      }),
+    ]);
+
+    const rows = await loadTrainingRows(prisma, COACH, [PLAYER]);
+
+    expect(rows[0].checkIns).toEqual([{ player: 0, feeling: "okay", energyLevel: 2, tags: [] }]);
+    expect(JSON.stringify(rows)).not.toContain("TEAM-MATE-NOTE");
   });
 });

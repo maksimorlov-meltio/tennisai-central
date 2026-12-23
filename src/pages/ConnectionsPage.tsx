@@ -4,6 +4,7 @@ import { useConnections } from "@/store/ConnectionStore";
 import { useT } from "@/lib/i18n";
 import { StatusBadge, RoleBadge, EmptyState } from "@/components/ui/shared";
 import { DashboardCard } from "@/components/dashboard/DashboardCard";
+import { LinkNotice } from "@/components/connections/LinkNotice";
 import { NewConnectionDialog } from "@/components/connections/NewConnectionDialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
@@ -75,6 +76,7 @@ export function RequestRow({
           {isSent ? <ArrowUpRight className="h-3 w-3" /> : <ArrowDownLeft className="h-3 w-3" />}
           <span>{isSent ? t("connections.sentOn", { date: formatDate(req.createdAt) }) : t("connections.receivedOn", { date: formatDate(req.createdAt) })}</span>
         </div>
+        {canDecide && req.toUserRole === "player" && <LinkNotice role={req.fromUserRole} deciding />}
       </div>
       <TooltipProvider delayDuration={150}>
         <div className="flex items-center gap-2">

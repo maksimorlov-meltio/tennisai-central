@@ -164,7 +164,7 @@ describe("GET /api/players/:playerId/recommendations/strings", () => {
 
     expect(res.status).toBe(200);
     const d = res.body.data;
-    expect(d.version).toBe("v1");
+    expect(d.version).toBe("v2");
     expect(Date.parse(d.computedAt)).not.toBeNaN();
     expect(d.racketItemId).toBe("eq-1");
     expect(d.material.material).toBe("co_polyester");
@@ -276,8 +276,7 @@ describe("GET /api/players/:playerId/recommendations/strings", () => {
   it("asks the shared conditions service about the next entered tournament, and passes null physics through honestly", async () => {
     stubP1Strings();
     db.playerTournament.findFirst.mockResolvedValue({
-      tournamentId: "t-next",
-      tournament: { name: "Autumn Open", startDate: new Date("2026-10-10T00:00:00.000Z") },
+      tournament: { id: "t-next", surface: "Hard", indoorOutdoor: "outdoor", name: "Autumn Open", startDate: new Date("2026-10-10T00:00:00.000Z") },
     });
     asMock(loadConditions).mockResolvedValue({ physics: null });
     const res = await request(app).get(STRINGS).set("Authorization", bearer(PLAYER));
@@ -291,6 +290,63 @@ describe("GET /api/players/:playerId/recommendations/strings", () => {
     });
     const codes = res.body.data.reasons.map((r: { code: string }) => r.code);
     expect(codes).toContain("conditions_unavailable");
+  });
+
+  // Tournaments are one shared calendar: nothing in it is private to a user, so
+  // "a tournament the player cannot see" is one that does not exist.
+  it("404s a chosen tournament that does not exist, and never asks for its weather or falls back to another", async () => {
+    stubP1Strings();
+    db.tournament.findUnique.mockResolvedValue(null);
+    const res = await request(app).get(`${STRINGS}?tournamentId=t-ghost`).set("Authorization", bearer(PLAYER));
+    expect(res.status).toBe(404);
+    expect(res.body.message).toMatch(/Tournament not found/);
+    expect(asMock(loadConditions)).not.toHaveBeenCalled();
+    expect(db.playerTournament.findFirst).not.toHaveBeenCalled();
+  });
+
+  it("403s a stranger who names a real tournament, before reading it", async () => {
+    allowVia("none");
+    stubP1Strings();
+    const res = await request(app).get(`${STRINGS}?tournamentId=t-far`).set("Authorization", bearer(STRANGER));
+    expect(res.status).toBe(403);
+    expect(db.tournament.findUnique).not.toHaveBeenCalled();
+  });
+
+  it("answers for the CHOSEN tournament, entered or not, with its surface and the kind of weather data used", async () => {
+    stubP1Strings();
+    db.tournament.findUnique.mockResolvedValue({ id: "t-far", name: "Clay Cup", startDate: new Date("2027-05-10T00:00:00.000Z"), surface: "Clay", indoorOutdoor: "outdoor" });
+    asMock(loadConditions).mockResolvedValue({
+      physics: { airDensity: 1.2, densityVsReferencePct: 0.2, pressureHPa: 1013, speed: "neutral", bounce: "neutral", drivers: [] },
+      physicsBasis: "outdoor", altitudeAssumed: false, weather: { kind: "typical", basedOnYears: 5 },
+    });
+    const res = await request(app).get(`${STRINGS}?tournamentId=t-far`).set("Authorization", bearer(PLAYER));
+    expect(res.status).toBe(200);
+    expect(asMock(loadConditions)).toHaveBeenCalledWith(expect.anything(), "t-far");
+    expect(db.playerTournament.findFirst).not.toHaveBeenCalled();
+    expect(res.body.data.racketName).toBe("Wilson Pro Staff 97 v14");
+    expect(res.body.data.venue).toMatchObject({ tournamentId: "t-far", tournament: "Clay Cup", basis: "typical", basedOnYears: 5, insteadOfKg: 22.5 });
+    expect(res.body.data.venue.reasons.map((r: { code: string }) => r.code)).toContain("surface_clay_slower");
+  });
+
+  it("lets a consented guardian ask about a chosen tournament", async () => {
+    allowVia("guardian");
+    stubP1Strings();
+    db.tournament.findUnique.mockResolvedValue({ id: "t-1", name: "Open", startDate: new Date("2027-05-10T00:00:00.000Z"), surface: "Hard", indoorOutdoor: "outdoor" });
+    const res = await request(app).get(`${STRINGS}?tournamentId=t-1`).set("Authorization", bearer(GUARDIAN));
+    expect(res.status).toBe(200);
+  });
+
+  it("a chosen tournament with no conditions data — or a failed lookup — changes nothing and says so", async () => {
+    for (const fail of [false, true]) {
+      stubP1Strings();
+      db.tournament.findUnique.mockResolvedValue({ id: "t-1", name: "Open", startDate: new Date("2027-05-10T00:00:00.000Z"), surface: "Unknown", indoorOutdoor: "outdoor" });
+      if (fail) asMock(loadConditions).mockRejectedValue(new Error("down"));
+      else asMock(loadConditions).mockResolvedValue({ physics: null, physicsBasis: "outdoor", altitudeAssumed: true, weather: null });
+      const res = await request(app).get(`${STRINGS}?tournamentId=t-1`).set("Authorization", bearer(PLAYER));
+      expect(res.status).toBe(200);
+      expect(res.body.data.venue).toMatchObject({ deltaKg: 0, basis: null });
+      expect(res.body.data.venue.reasons.map((r: { code: string }) => r.code)).toEqual(expect.arrayContaining(["conditions_unavailable", "surface_unknown"]));
+    }
   });
 
   it("emits exactly one caution when the profile mentions an injury, and never carries the text", async () => {
@@ -355,7 +411,7 @@ describe("GET /api/players/:playerId/recommendations/tournaments", () => {
 
     expect(res.status).toBe(200);
     const d = res.body.data;
-    expect(d.version).toBe("v1");
+    expect(d.version).toBe("v2");
     expect(d.top.map((t: { tournamentId: string }) => t.tournamentId).sort()).toEqual(["t-a", "t-b"]);
     expect(d.totals).toMatchObject({ candidates: 2, scored: 2, hidden: 0 });
     expect(d.reasonsGlobal.map((r: { code: string }) => r.code)).toContain("origin_unknown");
@@ -450,7 +506,7 @@ describe("GET /api/players/:playerId/recommendations/money", () => {
 
     expect(res.status).toBe(200);
     const d = res.body.data;
-    expect(d.version).toBe("v1");
+    expect(d.version).toBe("v2");
     expect(d.window.kind).toBe("month");
     expect(d.window.days).toBe(30);
     expect(d.insights.length).toBeLessThanOrEqual(3);

@@ -229,7 +229,10 @@ describe("DELETE /api/connections/:id (revoke)", () => {
 // ── POST /api/connections + GET scoping ─────────────────────────────────────
 describe("POST /api/connections", () => {
   it("pins fromUserId to the token's user (a client cannot send a request AS someone else)", async () => {
-    db.user.findUnique.mockResolvedValue({ id: RECIPIENT });
+    db.user.findUnique.mockImplementation(async ({ where }: { where: { id: string } }) => ({
+      id: where.id,
+      role: where.id === SENDER ? "coach" : "player",
+    }));
     db.connectionRequest.findFirst.mockResolvedValue(null);
     db.connectionRequest.upsert.mockImplementation((args: { create: Record<string, unknown> }) =>
       Promise.resolve(connRow({ fromUserId: args.create.fromUserId, toUserId: args.create.toUserId })),
@@ -276,7 +279,10 @@ describe("POST /api/connections", () => {
   });
 
   it("409s when an active/pending link already exists in either direction", async () => {
-    db.user.findUnique.mockResolvedValue({ id: RECIPIENT });
+    db.user.findUnique.mockImplementation(async ({ where }: { where: { id: string } }) => ({
+      id: where.id,
+      role: where.id === SENDER ? "coach" : "player",
+    }));
     db.connectionRequest.findFirst.mockResolvedValue(connRow({ status: "active" }));
 
     const res = await request(app)

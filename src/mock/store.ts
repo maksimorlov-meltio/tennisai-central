@@ -11,7 +11,7 @@ import {
 import type {
   CalendarEvent,
   Team,
-  TrainingSession,
+  TrainingSession, PlayerSessionFeedback,
   TrainingRequest,
   TrainingRequestStatus,
   PlayerTournament,
@@ -218,6 +218,14 @@ class MockStore {
     this.trainings[idx] = { ...this.trainings[idx], ...updates };
     return clone(this.trainings[idx]);
   }
+  /** One check-in per player, as PATCH /trainings/:id/feedback keeps them. */
+  saveCheckIn(id: string, feedback: PlayerSessionFeedback) {
+    const session = this.trainings.find((t) => t.id === id);
+    if (!session) throw new Error("Training not found");
+    const by = feedback.submittedBy ?? (session.playerIds.length === 1 ? session.playerIds[0] : undefined);
+    const others = (session.sessionCheckIns ?? []).filter((c) => c.submittedBy !== by);
+    return this.updateTraining(id, { sessionCheckIns: [...others, { ...feedback, submittedBy: by }] });
+  }
   /**
    * Copy a session and its plan to a new date, leaving behind everything that
    * is a statement about the session that already happened: the register, the
@@ -233,7 +241,7 @@ class MockStore {
       createdAt: _createdAt,
       attendance: _attendance,
       review: _review,
-      playerSessionFeedback: _playerSessionFeedback,
+      sessionCheckIns: _sessionCheckIns,
       analysis: _analysis,
       seriesId: _seriesId,
       recurrence: _recurrence,

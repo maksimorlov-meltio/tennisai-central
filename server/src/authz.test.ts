@@ -155,6 +155,7 @@ describe("assertCanActOnPlayer", () => {
   it("allows via an active connection when there is no assignment", async () => {
     asMock(prisma.coachAssignment.findUnique).mockResolvedValue(null);
     asMock(prisma.connectionRequest.findFirst).mockResolvedValue({ id: "conn-1" });
+    asMock(prisma.user.findUnique).mockImplementation(async ({ where }) => ({ role: where.id === "u1" ? "coach" : "player" }));
     await expect(assertCanActOnPlayer("u1", "u2")).resolves.toBeUndefined();
     expect(asMock(prisma.guardianship.findUnique)).not.toHaveBeenCalled();
   });
@@ -198,9 +199,11 @@ describe("assertIsPlayerOrCoach", () => {
 
   it("allows a coach-role user linked by an active connection", async () => {
     asMock(prisma.coachAssignment.findUnique).mockResolvedValue(null);
-    asMock(prisma.user.findUnique).mockResolvedValue({ role: "coach" });
+    asMock(prisma.user.findUnique).mockImplementation(async ({ where }) => ({ role: where.id === "p1" ? "player" : "coach" }));
     asMock(prisma.connectionRequest.findFirst).mockResolvedValue({ id: "conn-1" });
     await expect(assertIsPlayerOrCoach("c1", "p1")).resolves.toBeUndefined();
+    // The same link to a colleague is not authority over them.
+    await expect(assertIsPlayerOrCoach("c1", "c2")).rejects.toMatchObject({ status: 403 });
   });
 
   it("403s a consenting guardian even with an active connection — the role is what excludes them", async () => {

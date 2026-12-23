@@ -484,3 +484,173 @@ export function computeAggregateStats(
 export function emptyAggregateStats(): AggregateMatchStats {
   return computeAggregateStats([]);
 }
+
+// ── Trends: the same pooled figures, bucketed over calendar time ───────────
+//
+// A bucket's percentage is stated only when the bucket holds enough to state
+// one; otherwise `value` is null and the counts say why. A run of buckets is a
+// trend only when TREND_MIN_BUCKETS of them qualify. Each metric picks its own
+// bucket size: months when enough months qualify, otherwise quarters.
+
+export type TrendMetricId =
+  | "winRatePct"
+  | "gamesWonPct"
+  | "firstServePct"
+  | "firstServeWonPct"
+  | "secondServeWonPct"
+  | "returnPointsWonPct";
+
+/** Win rate: matches with a recorded win or loss a bucket needs. */
+export const TREND_MIN_RESULTS = 5;
+/** Every other figure: games or points a bucket needs … */
+export const TREND_MIN_POINTS = 40;
+/** … from at least this many matches, so one long match is not "a month". */
+export const TREND_MIN_MATCHES = 2;
+/** Buckets with a stated value needed before the run is called a trend. */
+export const TREND_MIN_BUCKETS = 3;
+
+export type TrendGranularity = "month" | "quarter";
+/** Longest run returned, counted back from the last bucket that has data. */
+const TREND_SPAN: Record<TrendGranularity, number> = { month: 12, quarter: 8 };
+const MONTHS_IN: Record<TrendGranularity, number> = { month: 1, quarter: 3 };
+
+export interface TrendBucket {
+  /** First day of the bucket, "yyyy-MM-dd". */
+  start: string;
+  /** Percentage, or null when the bucket is empty or below the minimum. */
+  value: number | null;
+  /** Matches that contributed. */
+  matches: number;
+  /** The two sides of the percentage: matches, games or points. */
+  won: number;
+  total: number;
+}
+
+export interface TrendSeries {
+  metric: TrendMetricId;
+  granularity: TrendGranularity;
+  /** True when at least TREND_MIN_BUCKETS buckets have a value. */
+  enough: boolean;
+  /** Matches with the counts for this metric, whatever their date bucket. */
+  matches: number;
+  /** Oldest first, gaps included. Empty when the counts were never entered. */
+  buckets: TrendBucket[];
+}
+
+export interface MatchTrends {
+  minimum: { results: number; points: number; matches: number; buckets: number };
+  series: TrendSeries[];
+}
+
+export type TrendMatchRow = StatsMatchRow & {
+  scoreSets?: ReadonlyArray<{ player: number; opponent: number }>;
+};
+
+/**
+ * Games won and played, from the set scores. A "set" where a side reached 10
+ * is left out: it is almost always a match tie-break, whose points are not games.
+ */
+function gamesOf(row: TrendMatchRow): [number, number] | null {
+  let won = 0;
+  let total = 0;
+  for (const s of row.scoreSets ?? []) {
+    if (!isCount(s.player) || !isCount(s.opponent) || Math.max(s.player, s.opponent) >= 10) continue;
+    won += s.player;
+    total += s.player + s.opponent;
+  }
+  return total > 0 ? [won, total] : null;
+}
+
+const fromCounts = (numKey: CountKey, denKey: CountKey) => (row: TrendMatchRow): [number, number] | null => {
+  const n = row[numKey];
+  const d = row[denKey];
+  return isCount(n) && isCount(d) && d > 0 ? [n, d] : null;
+};
+
+/** One match's [won, total] for a metric, or null when it was not recorded. */
+const TREND_READERS: Record<TrendMetricId, (row: TrendMatchRow) => [number, number] | null> = {
+  winRatePct: (row) => {
+    const r = normalizeResult(row.result);
+    return r === null ? null : [r === "win" ? 1 : 0, 1];
+  },
+  gamesWonPct: gamesOf,
+  firstServePct: fromCounts("firstServesIn", "firstServeAttempts"),
+  firstServeWonPct: fromCounts("firstServePointsWon", "firstServesIn"),
+  secondServeWonPct: fromCounts("secondServePointsWon", "secondServePlayed"),
+  returnPointsWonPct: fromCounts("returnPointsWon", "returnPointsPlayed"),
+};
+
+interface TrendEntry {
+  /** Months since year 0, UTC — match dates are stored as UTC midnight. */
+  month: number;
+  won: number;
+  total: number;
+}
+
+function bucketize(metric: TrendMetricId, entries: readonly TrendEntry[], granularity: TrendGranularity): TrendBucket[] {
+  if (entries.length === 0) return [];
+  const size = MONTHS_IN[granularity];
+  const groups = new Map<number, { matches: number; won: number; total: number }>();
+  for (const e of entries) {
+    const key = Math.floor(e.month / size);
+    const g = groups.get(key) ?? { matches: 0, won: 0, total: 0 };
+    groups.set(key, { matches: g.matches + 1, won: g.won + e.won, total: g.total + e.total });
+  }
+  const last = Math.max(...groups.keys());
+  const first = Math.max(Math.min(...groups.keys()), last - TREND_SPAN[granularity] + 1);
+  const buckets: TrendBucket[] = [];
+  for (let key = first; key <= last; key += 1) {
+    const g = groups.get(key) ?? { matches: 0, won: 0, total: 0 };
+    const enough =
+      metric === "winRatePct"
+        ? g.total >= TREND_MIN_RESULTS
+        : g.total >= TREND_MIN_POINTS && g.matches >= TREND_MIN_MATCHES;
+    const month = key * size;
+    buckets.push({
+      start: new Date(Date.UTC(Math.floor(month / 12), month % 12, 1)).toISOString().slice(0, 10),
+      value: enough ? pctOf(g.won, g.total) : null,
+      ...g,
+    });
+  }
+  return buckets;
+}
+
+/**
+ * Bucket a player's matches over time. Undated matches and matches dated after
+ * tomorrow (a mistyped year would otherwise move the whole window) are left out.
+ */
+export function computeMatchTrends(rows: readonly TrendMatchRow[], now: Date): MatchTrends {
+  const latest = now.getTime() + 24 * 60 * 60 * 1000;
+  const dated = rows.filter((r) => toMillis(r.date) <= latest); // NaN compares false
+
+  const series = (Object.keys(TREND_READERS) as TrendMetricId[]).map((metric): TrendSeries => {
+    const entries: TrendEntry[] = [];
+    for (const row of dated) {
+      const pair = TREND_READERS[metric](row);
+      if (!pair) continue;
+      const d = new Date(row.date);
+      entries.push({ month: d.getUTCFullYear() * 12 + d.getUTCMonth(), won: pair[0], total: pair[1] });
+    }
+    const enough = (b: TrendBucket[]) => b.filter((x) => x.value !== null).length >= TREND_MIN_BUCKETS;
+    const months = bucketize(metric, entries, "month");
+    const byMonth = enough(months);
+    const buckets = byMonth ? months : bucketize(metric, entries, "quarter");
+    return {
+      metric,
+      granularity: byMonth ? "month" : "quarter",
+      enough: byMonth || enough(buckets),
+      matches: entries.length,
+      buckets,
+    };
+  });
+
+  return {
+    minimum: {
+      results: TREND_MIN_RESULTS,
+      points: TREND_MIN_POINTS,
+      matches: TREND_MIN_MATCHES,
+      buckets: TREND_MIN_BUCKETS,
+    },
+    series,
+  };
+}

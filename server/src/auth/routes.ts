@@ -124,6 +124,9 @@ const signupSchema = z
     }
   });
 
+/** The youngest age that may open a parent account. */
+export const PARENT_MIN_AGE = 18;
+
 const loginSchema = z.object({
   email: z.string().email(),
   password: z.string().min(1),
@@ -180,6 +183,15 @@ authRouter.post(
         throw new HttpError(400, "Please enter a real date of birth.");
       }
       isMinor = age < threshold;
+    }
+
+    // A parent account reads a child's record, so it has to belong to an adult
+    // — and say so with a date, not a tick.
+    if (data.role === "observer") {
+      const age = data.dateOfBirth === undefined ? null : ageFromIsoDate(data.dateOfBirth, todayUtc());
+      if (age === null || age < PARENT_MIN_AGE) {
+        throw new HttpError(400, `A parent account is for adults: you must be ${PARENT_MIN_AGE} or older.`);
+      }
     }
 
     // Below the threshold the account cannot be self-authorised, so a guardian

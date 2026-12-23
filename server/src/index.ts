@@ -14,6 +14,7 @@ import {
 } from "./tournaments/routes";
 import { teamsRouter } from "./teams/routes";
 import { connectionsRouter } from "./connections/routes";
+import { coachRouter } from "./coach/routes";
 import { usersRouter } from "./users/routes";
 import { trainingRequestsRouter } from "./trainingRequests/routes";
 import { calendarRouter } from "./calendar/routes";
@@ -30,6 +31,7 @@ import { trainingPlansRouter } from "./trainingPlans/routes";
 import { sessionsRouter } from "./sessions/routes";
 import { matchesRouter } from "./matches/routes";
 import { matchIssuesRouter } from "./matches/issues.routes";
+import { academiesRouter } from "./academies/routes";
 import { opponentsRouter } from "./opponents/routes";
 import { aiRouter } from "./ai/routes";
 import { conditionsRouter } from "./conditions/routes";
@@ -38,6 +40,8 @@ import { startTournamentSchedule } from "./tournaments/schedule";
 import { errorHandler } from "./http";
 import { healthRouter } from "./health";
 import { verifyMailTransport } from "./email/mailer";
+import { parentRouter } from "./parent/routes";
+import { parentReadOnly } from "./parent/readOnly";
 
 const app = express();
 
@@ -94,6 +98,8 @@ app.use("/api/health", healthRouter);
 
 // Coarse per-client throttle across every API router (mounted before them).
 app.use("/api", apiLimiter);
+// Parent accounts may not write to a player's records. Before every router.
+app.use("/api", parentReadOnly);
 
 // Machine-to-machine calendar ingest. Its own router because it authenticates
 // with a shared token, NOT a user session (see tournaments/feedRoutes.ts) — and
@@ -104,12 +110,14 @@ app.use("/api", apiLimiter);
 app.use("/api/feed", feedRouter);
 
 app.use("/api/auth", authLimiter, authRouter);
+app.use("/api/parent", parentRouter);
 app.use("/api/trainings", trainingsRouter);
 app.use("/api/tournaments", tournamentsRouter);
 app.use("/api/player-tournaments", playerTournamentsRouter);
 app.use("/api/hidden-tournaments", hiddenTournamentsRouter);
 app.use("/api/teams", teamsRouter);
 app.use("/api/connections", connectionsRouter);
+app.use("/api/coach", coachRouter);
 app.use("/api/users", usersRouter);
 app.use("/api/training-requests", trainingRequestsRouter);
 app.use("/api/calendar", calendarRouter);
@@ -124,6 +132,7 @@ app.use("/api/matches", matchesRouter);
 // every route carries its own requireAuth.
 app.use("/api", matchIssuesRouter);
 app.use("/api/opponents", opponentsRouter);
+app.use("/api/academies", academiesRouter);
 // Profile photos. Mounted at "/api" because they span /me/photo and
 // /players/:id/photo, and BEFORE profileRouter so /api/me/photo reaches its own
 // handler rather than falling through /api/me. Every route carries its own

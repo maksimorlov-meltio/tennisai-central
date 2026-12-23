@@ -94,9 +94,9 @@ Seventeen pull requests, #18 through #35, merged into `main`.
 
 ## 5. Known gaps, recorded rather than hidden
 
-- The parent's "review consent" checklist item is self-confirmed, because consent lives on the child's account and never reaches the parent's session.
-- The admin checklist has one item rather than two: creating an academy and assigning coaches have no interface yet.
-- The observer's "confirm attendance" quick action was not built: the endpoint is coach-only and a parent cannot read a child's trainings, so the action could never succeed.
+- The admin checklist has one item (create the academy). Inviting members and assigning coaches have screens, but have not been tried against a real database or seen in a browser. The admin dashboard's figures and tables are still sample data.
+- Parents are read-only. "Confirm attendance" is not built: the register is the coach's. A linked parent reads the child's trainings through `/api/parent` (2026-12-23).
+- A parent of a child below the age of consent is recognised by the guardian email on the child's account. Nothing writes a `Guardianship` row, so such a parent still cannot see the child's photo.
 - The tournament fit engine cannot use distance, because no profile field stores a home location.
 - The next-tournament card shows no "prepared" status, because nothing exposes preparation runs per tournament to the client.
 - The frontend's unused-variable lint rule is still off; enabling it costs 53 fixes and belongs in its own change.

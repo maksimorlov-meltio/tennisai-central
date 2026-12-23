@@ -73,12 +73,16 @@ export async function loadProfileFacts(prisma: PrismaClient, playerId: string, n
 export type StringsLoadResult =
   | { kind: "no_racket" }
   | { kind: "racket_not_found" }
-  | { kind: "ok"; racketItemId: string; input: StringsInput };
+  | { kind: "tournament_not_found" }
+  | { kind: "ok"; racketItemId: string; racketName: string; input: StringsInput };
 
 /**
  * Which frame: the one asked for (which must belong to THIS player — an id
  * from someone else's bag is a 404, not a 403, so it confirms nothing), else
  * the most recently strung racket, else the first racket item in the bag.
+ *
+ * Which event: the one asked for — any tournament in the shared calendar, the
+ * player need not be entered — else their next entered one.
  */
 export async function loadStringsInput(
   prisma: PrismaClient,
@@ -86,6 +90,7 @@ export async function loadStringsInput(
   prefs: StringPreferences,
   now: string,
   racketItemId?: string,
+  tournamentId?: string,
 ): Promise<StringsLoadResult> {
   const RACKET_INCLUDE = { product: { include: { racketSpec: true } } } as const;
 
@@ -112,17 +117,27 @@ export async function loadStringsInput(
     if (!racket) return { kind: "no_racket" };
   }
 
-  const [profile, setups, nextEntry, strings] = await Promise.all([
+  const EVENT_SELECT = { id: true, name: true, startDate: true, surface: true, indoorOutdoor: true } as const;
+  const loadEvent = async () =>
+    tournamentId
+      ? prisma.tournament.findUnique({ where: { id: tournamentId }, select: EVENT_SELECT })
+      : ((
+          await prisma.playerTournament.findFirst({
+            where: { playerId, status: { not: "withdrawn" }, tournament: { startDate: { gte: new Date(now) } } },
+            orderBy: { tournament: { startDate: "asc" } },
+            select: { tournament: { select: EVENT_SELECT } },
+          })
+        )?.tournament ?? null);
+
+  const eventRow = await loadEvent();
+  if (tournamentId && !eventRow) return { kind: "tournament_not_found" };
+
+  const [profile, setups, strings] = await Promise.all([
     loadProfileFacts(prisma, playerId, now),
     prisma.stringSetup.findMany({
       where: { playerId, racketItemId: racket.id },
       orderBy: { strungAt: "asc" },
       include: { mains: { select: { brand: true, model: true } } },
-    }),
-    prisma.playerTournament.findFirst({
-      where: { playerId, status: { not: "withdrawn" }, tournament: { startDate: { gte: new Date(now) } } },
-      orderBy: { tournament: { startDate: "asc" } },
-      select: { tournamentId: true, tournament: { select: { name: true, startDate: true } } },
     }),
     prisma.equipmentProduct.findMany({
       where: { category: "string", isActive: true, stringSpec: { isNot: null } },
@@ -150,13 +165,21 @@ export async function loadStringsInput(
   // The shared conditions service — the same physics the match-prep endpoint
   // shows. Null physics (no coordinates, weather unavailable) is passed through
   // as null and the engine says so; nothing is invented here.
-  let nextTournament: StringsInput["nextTournament"];
-  if (nextEntry) {
-    const conditions = await loadConditions(prisma, nextEntry.tournamentId).catch(() => null);
-    nextTournament = {
-      name: nextEntry.tournament.name,
-      startDate: iso(nextEntry.tournament.startDate),
+  let event: StringsInput["event"];
+  if (eventRow) {
+    const conditions = await loadConditions(prisma, eventRow.id).catch(() => null);
+    event = {
+      id: eventRow.id,
+      name: eventRow.name,
+      startDate: iso(eventRow.startDate),
+      surface: eventRow.surface,
+      indoorOutdoor: eventRow.indoorOutdoor,
       physics: conditions?.physics ?? null,
+      // Far-off events: the conditions service averages the same date over
+      // previous years and labels it "typical"; the label travels with it.
+      basis: conditions?.physicsBasis === "indoor" ? "indoor" : conditions?.weather?.kind,
+      basedOnYears: conditions?.physicsBasis === "indoor" ? undefined : conditions?.weather?.basedOnYears,
+      altitudeAssumed: conditions?.altitudeAssumed,
     };
   }
 
@@ -179,6 +202,7 @@ export async function loadStringsInput(
   return {
     kind: "ok",
     racketItemId: racket.id,
+    racketName,
     input: {
       now,
       profile: {
@@ -199,7 +223,7 @@ export async function loadStringsInput(
         bandKg: spec ? [spec.recommendedTensionMinKg, spec.recommendedTensionMaxKg] : undefined,
       },
       history,
-      nextTournament,
+      event,
       prefs,
       catalogue,
     },

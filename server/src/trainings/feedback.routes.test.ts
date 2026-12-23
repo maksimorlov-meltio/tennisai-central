@@ -41,6 +41,8 @@ const BOB = "user-bob";
 const STRANGER = "user-stranger";
 const TRAINING = "tr-1";
 
+type Stored = { byPlayer: Record<string, Record<string, unknown>> };
+
 function participant(playerId: string) {
   return {
     id: `p-${playerId}`,
@@ -91,6 +93,7 @@ function asRole(role: string) {
 function sessionExists(overrides: Parameters<typeof trainingRow>[0] = {}) {
   db.training.findUnique.mockResolvedValue(trainingRow(overrides));
   db.training.update.mockResolvedValue(trainingRow(overrides));
+  db.$transaction.mockImplementation((fn: (tx: unknown) => Promise<unknown>) => fn(db));
 }
 
 const validBody = {
@@ -120,10 +123,10 @@ describe("PATCH /api/trainings/:id/feedback — only a participant player may wr
 
     const arg = firstCallArg<{
       where: { id: string };
-      data: { playerSessionFeedback: Record<string, unknown> };
+      data: { playerSessionFeedback: Stored };
     }>(db.training.update);
     expect(arg.where).toEqual({ id: TRAINING });
-    expect(arg.data.playerSessionFeedback).toMatchObject({
+    expect(arg.data.playerSessionFeedback.byPlayer[ALICE]).toMatchObject({
       feeling: "good",
       energyLevel: 4,
       tags: ["Good pace", "Learned a lot"],
@@ -182,6 +185,7 @@ describe("PATCH /api/trainings/:id/feedback — only a participant player may wr
 
   it("404s a training that does not exist, without writing", async () => {
     asRole("player");
+    db.$transaction.mockImplementation((fn: (tx: unknown) => Promise<unknown>) => fn(db));
     db.training.findUnique.mockResolvedValue(null);
 
     const res = await request(app)
@@ -257,10 +261,10 @@ describe("PATCH /api/trainings/:id/feedback — one field and nothing else", () 
       .send(validBody);
 
     const arg = firstCallArg<{
-      data: { playerSessionFeedback: { submittedBy: string; submittedAt: string } };
+      data: { playerSessionFeedback: Stored };
     }>(db.training.update);
-    expect(arg.data.playerSessionFeedback.submittedBy).toBe(ALICE);
-    const stamped = Date.parse(arg.data.playerSessionFeedback.submittedAt);
+    expect(arg.data.playerSessionFeedback.byPlayer[ALICE].submittedBy).toBe(ALICE);
+    const stamped = Date.parse(arg.data.playerSessionFeedback.byPlayer[ALICE].submittedAt as string);
     expect(stamped).toBeGreaterThanOrEqual(before);
     expect(stamped).toBeLessThanOrEqual(Date.now());
   });
@@ -298,10 +302,8 @@ describe("PATCH /api/trainings/:id/feedback — one field and nothing else", () 
       .send({ feeling: "okay", energyLevel: 3 });
 
     expect(res.status).toBe(200);
-    const arg = firstCallArg<{ data: { playerSessionFeedback: Record<string, unknown> } }>(
-      db.training.update,
-    );
-    expect(arg.data.playerSessionFeedback).toMatchObject({
+    const arg = firstCallArg<{ data: { playerSessionFeedback: Stored } }>(db.training.update);
+    expect(arg.data.playerSessionFeedback.byPlayer[BOB]).toMatchObject({
       feeling: "okay",
       energyLevel: 3,
       tags: [],
@@ -309,13 +311,10 @@ describe("PATCH /api/trainings/:id/feedback — one field and nothing else", () 
   });
 });
 
-// ── The coach's route is unchanged ──────────────────────────────────────────
-describe("the owning coach still saves feedback through the general PATCH", () => {
-  it("200s a coach PATCHing /:id with playerSessionFeedback", async () => {
+// ── Nobody else writes a player's word ──────────────────────────────────────
+describe("the general PATCH cannot write a check-in", () => {
+  it("leaves the column alone when the owning coach sends one", async () => {
     db.user.findUnique.mockResolvedValue({ role: "coach", firstName: "Sam", lastName: "Coach" });
-    // The route loads the session with its participants and blocks in one read,
-    // and writes inside a transaction so a scoped change to a whole series is
-    // all-or-nothing.
     db.training.findUnique.mockResolvedValue(trainingRow());
     db.$transaction.mockImplementation((fn: (tx: unknown) => Promise<unknown>) => fn(db));
     db.training.update.mockResolvedValue(trainingRow());
@@ -323,12 +322,11 @@ describe("the owning coach still saves feedback through the general PATCH", () =
     const res = await request(app)
       .patch(`/api/trainings/${TRAINING}`)
       .set("Authorization", bearer(COACH))
-      .send({ playerSessionFeedback: { feeling: "great", energyLevel: 5, tags: [] } });
+      .send({ playerSessionFeedback: { feeling: "great", energyLevel: 5, tags: [], submittedBy: ALICE } });
 
     expect(res.status).toBe(200);
-    expect(res.body.message).toBe("Training updated");
     const arg = firstCallArg<{ data: Record<string, unknown> }>(db.training.update);
-    expect(arg.data.playerSessionFeedback).toMatchObject({ feeling: "great", energyLevel: 5 });
+    expect(arg.data.playerSessionFeedback).toBeUndefined();
   });
 });
 

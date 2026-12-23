@@ -13,6 +13,8 @@
 import type { RequestHandler } from "express";
 import { prisma } from "./db";
 import { HttpError, type AuthedRequest } from "./http";
+import { mayParentReadChild, parentReadableChildIds, roleOf } from "./parent/access";
+import { JOINED_MEMBERSHIP } from "./academies/membership";
 
 export type Role = "player" | "coach" | "observer" | "admin";
 
@@ -84,9 +86,11 @@ export async function assertGuardianOf(guardianId: string, juniorPlayerId: strin
  * membership, …). Allowed when:
  *   - the actor IS the target (acting on their own records), OR
  *   - an ACTIVE CoachAssignment(coachId=actor, playerId=target) exists, OR
- *   - an ACTIVE ConnectionRequest links the two in EITHER direction, OR
+ *   - an ACTIVE ConnectionRequest links the two in EITHER direction, the target
+ *     is a player and the actor is not (for a parent/observer actor the
+ *     connection alone is not enough: it must pass mayParentReadChild), OR
  *   - a CONSENTED Guardianship(guardianId=actor, juniorPlayerId=target) exists.
- * Throws 403 otherwise. Connection lookup mirrors trainingPlans `assertCanPlanFor`.
+ * Throws 403 otherwise.
  */
 export async function assertCanActOnPlayer(actorId: string, targetPlayerId: string): Promise<void> {
   if (actorId === targetPlayerId) return;
@@ -98,7 +102,7 @@ export async function assertCanActOnPlayer(actorId: string, targetPlayerId: stri
   });
   if (assignment?.status === "active") return;
 
-  // 2) Accepted/active connection in either direction (same shape as assertCanPlanFor).
+  // 2) Accepted/active connection in either direction.
   const connection = await prisma.connectionRequest.findFirst({
     where: {
       status: "active",
@@ -109,7 +113,13 @@ export async function assertCanActOnPlayer(actorId: string, targetPlayerId: stri
     },
     select: { id: true },
   });
-  if (connection) return;
+  if (connection) {
+    // A connection is authority over a PLAYER. Two connected coaches, or a coach
+    // and a parent, are acquaintances; and one player never acts for another.
+    const [actorRole, targetRole] = await Promise.all([roleOf(actorId), roleOf(targetPlayerId)]);
+    if (targetRole === "player" && (actorRole === "coach" || actorRole === "admin")) return;
+    if (actorRole === "observer" && (await mayParentReadChild(actorId, targetPlayerId))) return;
+  }
 
   // 3) Consented guardianship (observer/parent acting for a junior).
   const guardianship = await prisma.guardianship.findUnique({
@@ -126,7 +136,8 @@ export async function assertCanActOnPlayer(actorId: string, targetPlayerId: stri
  * Allowed when:
  *   - the actor IS the player, OR
  *   - an ACTIVE CoachAssignment(coachId=actor, playerId=target) exists, OR
- *   - the actor's role is `coach` AND an ACTIVE connection links the two.
+ *   - the actor's role is `coach`, the target's is `player` AND an ACTIVE
+ *     connection links the two.
  * A consenting guardian and a plain connection (observer, another player) are
  * deliberately refused — the same two rungs readablePlayerIds uses for a
  * coach, without the guardianship rung. Used for what a player and their
@@ -156,7 +167,8 @@ export async function assertIsPlayerOrCoach(actorId: string, targetPlayerId: str
       },
       select: { id: true },
     });
-    if (connection) return;
+    // As in assertCanActOnPlayer: a connected colleague is not their player.
+    if (connection && (await roleOf(targetPlayerId)) === "player") return;
   }
 
   throw new HttpError(403, "Only the player and their coach can do this");
@@ -172,9 +184,9 @@ export async function assertIsPlayerOrCoach(actorId: string, targetPlayerId: str
  * (`isMinorAccount` in auth/guardianConsent.ts owns that), so this file keeps
  * no clock and no calendar maths.
  *
- *   NOT a minor → `assertCanActOnPlayer`: the ordinary readable ladder — self,
- *                 an active coach assignment, an active connection either way,
- *                 or a consented guardian.
+ *   NOT a minor → `assertCanActOnPlayer`, or any active connection either way
+ *                 (a player sees their coach's picture without being able to
+ *                 act for them). A parent's connection must pass the helper.
  *
  *   A MINOR     → `assertIsPlayerOrCoach` (self, an active coach assignment, or
  *                 a coach holding an active connection) OR `assertGuardianOf`
@@ -199,7 +211,23 @@ export async function assertCanViewPlayerPhoto(
   if (actorId === targetPlayerId) return;
 
   if (!targetIsMinor) {
-    await assertCanActOnPlayer(actorId, targetPlayerId);
+    try {
+      await assertCanActOnPlayer(actorId, targetPlayerId);
+    } catch (err) {
+      if (!(err instanceof HttpError) || err.status !== 403) throw err;
+      if ((await roleOf(actorId)) === "observer") throw err;
+      const connection = await prisma.connectionRequest.findFirst({
+        where: {
+          status: "active",
+          OR: [
+            { fromUserId: actorId, toUserId: targetPlayerId },
+            { fromUserId: targetPlayerId, toUserId: actorId },
+          ],
+        },
+        select: { id: true },
+      });
+      if (!connection) throw err;
+    }
     return;
   }
 
@@ -215,11 +243,28 @@ export async function assertCanViewPlayerPhoto(
   await assertGuardianOf(actorId, targetPlayerId);
 }
 
-/** Two users must share at least one academy. Throws 403 otherwise. */
-export async function assertSameAcademy(userIdA: string, userIdB: string): Promise<void> {
+/**
+ * Academy management is authorised by the membership role in THAT academy, not
+ * by the global User.role. An unknown academy gets the same 403.
+ */
+export async function assertAcademyAdmin(userId: string, academyId: string): Promise<void> {
+  const membership = await prisma.academyMembership.findUnique({
+    where: { academyId_userId: { academyId, userId } },
+    select: { role: true },
+  });
+  if (membership?.role !== "admin") {
+    throw new HttpError(403, "Only an admin of this academy can do this");
+  }
+}
+
+/**
+ * Two users must share at least one academy — with `aRuns`, one that user A is
+ * an ADMIN of, not merely a member. Throws 403 otherwise.
+ */
+export async function assertSameAcademy(userIdA: string, userIdB: string, opts: { aRuns?: boolean } = {}): Promise<void> {
   const [a, b] = await Promise.all([
-    prisma.academyMembership.findMany({ where: { userId: userIdA }, select: { academyId: true } }),
-    prisma.academyMembership.findMany({ where: { userId: userIdB }, select: { academyId: true } }),
+    prisma.academyMembership.findMany({ where: { userId: userIdA, ...(opts.aRuns ? { role: "admin" } : JOINED_MEMBERSHIP) }, select: { academyId: true } }),
+    prisma.academyMembership.findMany({ where: { userId: userIdB, ...JOINED_MEMBERSHIP }, select: { academyId: true } }),
   ]);
   const academiesOfA = new Set(a.map((m) => m.academyId));
   if (!b.some((m) => academiesOfA.has(m.academyId))) {
@@ -234,10 +279,15 @@ export async function assertSameAcademy(userIdA: string, userIdB: string): Promi
  * side — a coach who can list a player's entries is a coach who hears about
  * them.
  *
+ * Only a player has coaches: a coach's own connections are colleagues, who are
+ * not told about their doings.
+ *
  * Tolerates a missing row set (the test harness returns undefined for
  * anything not mocked), so a fire-and-forget caller never logs a TypeError.
  */
 export async function coachIdsOfPlayer(playerId: string): Promise<string[]> {
+  const role = await roleOf(playerId);
+  if (role === "coach" || role === "admin" || role === "observer") return [];
   const [assignments, connections] = await Promise.all([
     prisma.coachAssignment.findMany({
       where: { playerId, status: "active" },
@@ -267,8 +317,8 @@ export async function coachIdsOfPlayer(playerId: string): Promise<string[]> {
  * Resolve every player id the current user is allowed to READ:
  *  - player: themselves
  *  - coach: themselves + actively-assigned players
- *  - observer (parent): consented juniors
- *  - admin: same-academy players
+ *  - observer (parent): linked children (see parent/access.ts)
+ *  - admin: players of the academies they run
  * Used to scope analytics reads without leaking cross-user data.
  */
 export async function readablePlayerIds(userId: string): Promise<string[]> {
@@ -310,16 +360,11 @@ export async function readablePlayerIds(userId: string): Promise<string[]> {
 
     return [userId, ...players.map((p) => p.id)];
   }
-  if (role === "observer") {
-    const links = await prisma.guardianship.findMany({
-      where: { guardianId: userId, parentalConsent: true },
-      select: { juniorPlayerId: true },
-    });
-    return links.map((l) => l.juniorPlayerId);
-  }
-  // admin → players in the same academy
+  if (role === "observer") return parentReadableChildIds(userId);
+  // admin → players of the academies they RUN. The membership role decides, not
+  // the account's: an admin demoted to coach there has only their assignments.
   const myAcademies = await prisma.academyMembership.findMany({
-    where: { userId },
+    where: { userId, role: "admin" },
     select: { academyId: true },
   });
   const members = await prisma.academyMembership.findMany({

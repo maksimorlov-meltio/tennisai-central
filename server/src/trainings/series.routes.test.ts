@@ -438,6 +438,7 @@ describe("Cancelling keeps the record; deleting is only for a session nobody mar
     // A player who reads "Training updated" and turns up to an empty court has
     // been told the wrong thing.
     asRole("coach");
+    connected();
     db.notification.create.mockResolvedValue({ id: "n-1" });
     db.training.findUnique.mockResolvedValue(trainingRow({ participants: [{ playerId: ALICE }] }));
     db.training.update.mockResolvedValue(trainingRow({ participants: [{ playerId: ALICE }] }));

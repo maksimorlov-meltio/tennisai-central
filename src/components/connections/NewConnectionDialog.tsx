@@ -23,6 +23,7 @@ import {
   Sparkles,
   CornerDownLeft,
 } from "lucide-react";
+import { LinkNotice } from "./LinkNotice";
 import type { UserRole } from "@/types";
 import type { SendResult } from "@/store/ConnectionStore";
 import { interleave, slot, t, useT } from "@/lib/i18n";
@@ -355,6 +356,7 @@ export function NewConnectionDialog({
                     </p>
                   </div>
                 </div>
+                {myRole === "player" && <LinkNotice role={lookupResult.role} />}
               </div>
             )}
 

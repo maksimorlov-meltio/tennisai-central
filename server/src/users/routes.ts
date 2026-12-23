@@ -1,6 +1,8 @@
 import { Router } from "express";
 import { z } from "zod";
 import { prisma } from "../db";
+import { getRole } from "../authz";
+import { standingWith } from "../connections/refusals";
 import { asyncHandler, requireAuth, ok, type AuthedRequest } from "../http";
 
 export const usersRouter = Router();
@@ -82,6 +84,12 @@ usersRouter.get(
         where: { publicId, role: { not: "admin" } },
         select: DIRECTORY_SELECT,
       });
+      // An adult this player refused gets what an unknown id gets, as they do
+      // from POST /connections; answering here would give that refusal away.
+      if (match?.role === "player" && match.id !== req.userId) {
+        const { refused } = await standingWith({ id: req.userId!, role: await getRole(req.userId!) }, match);
+        if (refused) return ok(res, []);
+      }
       return ok(res, match ? [match] : []);
     }
 

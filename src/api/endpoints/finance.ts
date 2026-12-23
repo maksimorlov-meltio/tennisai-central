@@ -8,9 +8,11 @@ import type {
   FinanceBudgetInput,
   FinanceEntry,
   FinanceEntryInput,
+  FinanceExpenseCategory,
   FinanceGrantLevel,
   FinanceInsights,
   FinanceSummary,
+  PlayerExpenses,
 } from "@/types";
 import { apiClient } from "@/api/client";
 import { mockStore } from "@/mock/store";
@@ -30,6 +32,33 @@ export const financeApi = {
     if (USE_MOCK) { await delay(); return { data: mockStore.getFinanceSummary(playerId) }; }
     const q = season ? `?season=${encodeURIComponent(season)}` : "";
     return apiClient.get(`/players/${playerId}/finance/summary${q}`);
+  },
+
+  /** Costs only — the one ledger call a linked coach may make. */
+  async getExpenses(playerId: string): Promise<ApiResponse<PlayerExpenses>> {
+    if (USE_MOCK) {
+      await delay();
+      const year = String(new Date().getFullYear());
+      const costs = mockStore.getFinanceEntries(playerId).filter((e) => (e.kind ?? "expense") === "expense");
+      const totals = new Map<string, PlayerExpenses["totals"][number]>();
+      for (const e of costs.filter((c) => c.date.startsWith(year))) {
+        const block = totals.get(e.currency) ?? { currency: e.currency, entries: 0, total: 0, byCategory: {} };
+        block.entries += 1;
+        block.total += e.amount;
+        block.byCategory[e.category] = (block.byCategory[e.category] ?? 0) + e.amount;
+        totals.set(e.currency, block);
+      }
+      return {
+        data: {
+          season: { label: year, start: `${year}-01-01`, end: `${year}-12-31` },
+          totals: [...totals.values()],
+          entries: costs
+            .sort((a, b) => b.date.localeCompare(a.date))
+            .map((e) => ({ id: e.id, category: e.category as FinanceExpenseCategory, description: e.description, amount: e.amount, currency: e.currency, date: e.date })),
+        },
+      };
+    }
+    return apiClient.get(`/players/${encodeURIComponent(playerId)}/finance/expenses`);
   },
 
   async createEntry(playerId: string, data: FinanceEntryInput): Promise<ApiResponse<FinanceEntry>> {

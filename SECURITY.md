@@ -255,6 +255,87 @@ means tests, a code reading, or an executed drill — not a third-party audit.
   has been rehearsed in a throwaway container, not executed against the
   production database.
 
+## Access reviews of 2026-12-23
+
+Two reviews of the same day's work, before any of it was deployed: the first of
+wave 1 (academies, parent access, the coach's player file, quick entry, strings),
+the second of what was merged after it (coach load, team overview and adding
+several members, match trends, session check-in). Both were code readings with
+route tests against a mocked database, done by a reviewing agent working for the
+people who wrote the code. Neither was external, and nothing was run against a
+real PostgreSQL, a browser or the live server. The tests are in
+`server/src/test/accessReview.routes.test.ts`.
+
+**Holes fixed, first review**
+
+- A parent's read-only guard could be walked past with an extra space in the
+  `Authorization` header.
+- A finance grant kept working after the link it was given over had ended.
+- An active connection counted as authority over anybody, including a colleague,
+  a parent or another player. It now counts over a player only.
+- The server did not enforce which roles may connect; only the client did.
+- A stranger could take on the consenting guardian's role by typing that email
+  address into their own profile. It now has to be verified.
+- What a string job cost, spending averages, and the free text of team events
+  reached parents who had no grant for it.
+- An academy admin demoted to coach kept an admin's reads.
+
+**Holes fixed, second review**
+
+- After a link ended, a coach could still write to the player: save a session
+  proposed earlier onto their training plan, reword an old calendar event or
+  answer an old training request (each of which sends the player the coach's
+  words as a notification), change or delete matches they had recorded,
+  and reword their own match notes.
+  All of these now need a live link. Reading a match one recorded does not.
+- Two connected coaches could read each other's match notes and save training
+  plans onto each other.
+- Editing, cancelling or deleting a training notified players whose link had
+  ended, with the session's new title. They are no longer told, and an edit takes
+  them off a session still to come; a session that is over, or where they were
+  marked or checked in, keeps their place.
+- A coach's private notes on a session or a calendar event, and the whole
+  attendance register with its notes, were in the response sent to every
+  participant, though the page did not show them. Notes now go only to whoever
+  owns the session or event, and a participant gets their own mark alone
+  (`server/src/trainings/privacy.routes.test.ts`).
+
+No route added after the first review was found to skip the shared helpers.
+
+**Mitigations added**
+
+- An adult whose request a player declines, or whose link a player ends, cannot
+  ask that player again for 90 days; a second decline is final. A request from
+  the player clears it. The adult gets the same answers as for an id that does
+  not exist (`server/src/connections/refusals.ts`).
+- When an adult becomes linked to a player under 18, the coaches that player
+  already has are told who (`server/src/connections/newAdultNotice.ts`).
+- Before deciding, the player is told what that adult will be able to see.
+
+**What these do not do.** A refusal is tied to an account, and sign-up is open:
+a refused adult can make another account and ask again. An adult who saw the
+player's id work before can infer that they were refused. Nobody is told when a
+player with no coach yet links their first adult. For a player of 14 or over,
+nothing verifies that a "parent" is one.
+
+**Known and not fixed**
+
+- When a coach edits a session that is already over, a former player who took part
+  still sees the new text in their own history. They are not notified. Their place
+  on it is kept because it is a record.
+- Coach load counts sessions from the 28 days before a member joined, and in an
+  academy with one player the per-coach counts are that player's.
+
+**Open decisions for the owner**
+
+1. **Should sign-up become invitation-only before families outside the first
+   group are let in?** This is the main one. Everything above slows down a
+   stranger with an account; an invitation is what stops them having one.
+2. Should a parent's link to a player of 14 or over need a second confirmation,
+   from the coach or from a guardian's verified email?
+3. May an academy assign a player a coach whom that player has declined or
+   removed? Today it may; the player is notified and can leave the academy.
+
 ## Keeping this file honest
 
 When you check something, add it under "checked" with where and how. When you

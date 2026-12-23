@@ -104,6 +104,8 @@ pre-verified. Set `APP_URL` to the real frontend origin in production so the lin
 | GET    | `/api/calendar/events` · `/:id` | Bearer | Events (recurring → occurrences)  |
 | POST/PATCH/DELETE | `/api/calendar/events` | Bearer | Create / update / delete an event |
 | GET/POST | `/api/players/:id/finance` (+`/summary`) | Bearer | Finance entries (self only)   |
+| GET    | `/api/players/:id/finance/expenses` | Bearer | Expense entries only, never income (view+ grant, or a linked coach; read-only) |
+| GET    | `/api/coach/players`         | Bearer + `coach` | The coach's players and when each last logged something |
 | GET/POST | `/api/players/:id/equipment` · PATCH/DELETE `/api/equipment/:id` | Bearer | Equipment (self) |
 | GET | `/api/notifications` · PATCH `/:id/read` · `/read-all` | Bearer | Notifications (self)       |
 | GET/PATCH | `/api/notification-preferences` | Bearer | Per-user notification settings   |

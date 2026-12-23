@@ -292,3 +292,15 @@ describe("what gets submitted", () => {
     expect(screen.queryByText(/didn't get the email/i)).toBeNull();
   });
 });
+
+describe("the parent role", () => {
+  it("is offered, asks no guardian of a parent, and refuses one under 18", async () => {
+    await renderPage();
+    fireEvent.click(screen.getByRole("button", { name: /follow your child/i }));
+    setDateOfBirth(dobForAge(15));
+    expect(guardianNameField()).toBeNull();
+    fireEvent.submit(screen.getByLabelText(/date of birth/i).closest("form") as HTMLFormElement);
+    expect(await screen.findByRole("alert")).toHaveTextContent(/18 or over/i);
+    expect(signUp).not.toHaveBeenCalled();
+  });
+});

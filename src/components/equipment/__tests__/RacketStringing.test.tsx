@@ -10,10 +10,11 @@ import { render, screen, cleanup, fireEvent } from "@testing-library/react";
 import type { EquipmentItem, RacquetSplitStats, StringSetup } from "@/types";
 
 const removeMutate = vi.fn();
+const updateMutate = vi.fn();
 vi.mock("@/hooks/api/queries", () => ({
   useDeleteStringSetup: () => ({ mutate: removeMutate, isPending: false }),
   useCreateStringSetup: () => ({ mutateAsync: vi.fn(), isPending: false }),
-  useUpdateStringSetup: () => ({ mutateAsync: vi.fn(), isPending: false }),
+  useUpdateStringSetup: () => ({ mutate: updateMutate, mutateAsync: vi.fn(), isPending: false }),
   useEquipment: () => ({ data: [] }),
   useStringSetups: () => ({ data: [] }),
 }));
@@ -39,6 +40,7 @@ function setup(overrides: Partial<StringSetup> & { id: string }): StringSetup {
 afterEach(() => {
   cleanup();
   removeMutate.mockClear();
+  updateMutate.mockClear();
 });
 
 describe("currentSetupFor", () => {
@@ -93,6 +95,44 @@ describe("RacketStringing", () => {
     // Removing an entry goes through the hook with the racket's owner.
     fireEvent.click(screen.getAllByRole("button", { name: /delete this stringing/i })[0]);
     expect(removeMutate).toHaveBeenCalledWith({ id: "now", playerId: "p1" });
+  });
+});
+
+describe("hours and the restring-due state", () => {
+  const show = (o: Partial<StringSetup>, canEdit = true) =>
+    render(<RacketStringing racket={RACKET} setups={[setup({ id: "now", ...o })]} canEdit={canEdit} />);
+
+  it("marks a due set, with the hours and the interval behind it", () => {
+    show({ hoursPlayed: 19, restring: { state: "due", dueAtHours: 18, basedOnJobs: 2 } });
+    expect(screen.getByTestId("restring-due")).toHaveTextContent("Restring due");
+    expect(screen.getByText(/19 h on this set · sets here last about 18 h/)).toBeInTheDocument();
+  });
+
+  it("shows no badge before then, and says what is missing instead of inventing an interval", () => {
+    show({ hoursPlayed: 5, restring: { state: "ok", dueAtHours: 18, basedOnJobs: 2 } });
+    expect(screen.queryByTestId("restring-due")).toBeNull();
+    cleanup();
+    show({ restring: { state: "unknown" } });
+    expect(screen.queryByTestId("restring-due")).toBeNull();
+    expect(screen.getByText(/No hours logged on this set · the reminder starts after two finished sets with hours/)).toBeInTheDocument();
+  });
+
+  it("saves typed hours (decimal comma included) and refuses nonsense", () => {
+    show({ hoursPlayed: 5 });
+    fireEvent.click(screen.getByRole("button", { name: "Update hours" }));
+    const input = screen.getByLabelText("Hours played on this set");
+    fireEvent.change(input, { target: { value: "-3" } });
+    expect(screen.getByRole("alert")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
+    fireEvent.change(input, { target: { value: "12,5" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    expect(updateMutate).toHaveBeenCalledWith({ id: "now", playerId: "p1", data: { hoursPlayed: 12.5 } }, expect.anything());
+  });
+
+  it("gives a read-only viewer the state but no edit", () => {
+    show({ hoursPlayed: 19, restring: { state: "due", dueAtHours: 18, basedOnJobs: 2 } }, false);
+    expect(screen.getByTestId("restring-due")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Update hours" })).toBeNull();
   });
 });
 

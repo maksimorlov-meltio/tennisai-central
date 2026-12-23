@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { questionsForRole, ROLE_ONBOARDING_TITLE } from "../questions";
+import { firstRunQuestions, optionText, questionsForRole, ROLE_ONBOARDING_TITLE } from "../questions";
+import en from "@/locales/en.json";
 import type { UserRole } from "@/types";
 
 const ROLES: UserRole[] = ["player", "coach", "observer", "admin"];
@@ -32,6 +33,20 @@ describe("onboarding questions", () => {
     const ids = questionsForRole("player").map((q) => q.id);
     for (const key of ["playingLevel", "dominantHand", "backhand", "preferredSurface", "goal"]) {
       expect(ids).toContain(key);
+    }
+  });
+
+  it("asks a new player only what the recommenders read; the rest stays in the profile", () => {
+    expect(firstRunQuestions("player").map((q) => q.id)).toEqual(["playingLevel", "preferredSurface"]);
+    expect(questionsForRole("player")).toHaveLength(7);
+    expect(firstRunQuestions("coach")).toEqual(questionsForRole("coach"));
+  });
+
+  it("has copy for every player prompt and choice", () => {
+    const t = (key: string) => key.split(".").reduce((node: unknown, k) => (node as Record<string, unknown>)?.[k], en) as string;
+    for (const q of questionsForRole("player")) {
+      expect(t(`onboarding.player.${q.id}.prompt`)).toBe(q.prompt);
+      for (const o of q.options ?? []) expect(optionText(t, "player", q, o)).toBe(o);
     }
   });
 });

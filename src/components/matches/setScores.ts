@@ -9,7 +9,7 @@
 // English copy, the quick sheet maps them through `t()`.
 // ============================================================
 
-import type { MatchSetScore } from "@/types";
+import type { MatchResult, MatchSetScore } from "@/types";
 
 /** What a player can type into one set row. Tiebreak is optional. */
 export interface SetRowInput {
@@ -54,4 +54,25 @@ export function parseSetRows(rows: SetRowInput[]): ParsedSetRows {
   }
   if (sets.length === 0) return { ok: false, error: "none" };
   return { ok: true, sets };
+}
+
+/** Is this a score a set can END on? Regular, fast4, pro set, or match tie-break. */
+function isFinishedSet(set: MatchSetScore, index: number): boolean {
+  const high = Math.max(set.player, set.opponent);
+  const low = Math.min(set.player, set.opponent);
+  if (high === 1) return low === 0 && index >= 2; // a deciding tie-break written 1-0
+  if (high === 7) return low === 5 || low === 6;
+  if (high === 9) return low === 7 || low === 8;
+  return (high === 4 || high === 6 || high === 8 || high >= 10) && high - low >= 2;
+}
+
+/**
+ * Win or loss, when the score alone says so: every set finished and one side
+ * ahead on sets. Anything else (3-2, one set each) is null and the form asks.
+ */
+export function resultFromSets(sets: MatchSetScore[]): MatchResult | null {
+  if (sets.length === 0 || !sets.every(isFinishedSet)) return null;
+  const won = sets.filter((s) => s.player > s.opponent).length;
+  const lost = sets.length - won;
+  return won === lost ? null : won > lost ? "win" : "loss";
 }

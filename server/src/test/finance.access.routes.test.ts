@@ -3,7 +3,8 @@
 //
 // What is proved here is the layer the owner decided on 2026-09-21: a parent
 // sees or changes a player's money only at the level the PLAYER granted, a
-// connected coach gets aggregates and nothing else, income and cost
+// connected coach gets aggregates from insights and — since 2026-12-23 —
+// expense entries read-only, never income, income and cost
 // categories cannot be mixed, and the budget warns at 80 % and 100 %. Every
 // refusal is asserted together with "and read no ledger row".
 // ============================================================================
@@ -67,8 +68,12 @@ function budgetRow(overrides: Record<string, unknown> = {}) {
   };
 }
 
-/** The parent holds `level`; nobody else holds anything. */
+/** The linked parent holds `level`; nobody else holds anything. */
 function grant(level: "view" | "add" | "full" | null) {
+  if (level) {
+    db.guardianship.findUnique.mockResolvedValue({ parentalConsent: true });
+    db.user.findUnique.mockResolvedValue({ role: "observer" });
+  }
   db.financeAccessGrant.findUnique.mockResolvedValue(level ? { level } : null);
 }
 
@@ -77,7 +82,9 @@ function connectedCoach() {
   db.financeAccessGrant.findUnique.mockResolvedValue(null);
   db.coachAssignment.findUnique.mockResolvedValue(null);
   db.connectionRequest.findFirst.mockResolvedValue({ id: "conn-1" });
-  db.user.findUnique.mockResolvedValue({ role: "coach", firstName: "Cal", lastName: "Coach" });
+  db.user.findUnique.mockImplementation(async ({ where }: { where: { id: string } }) =>
+    where.id === COACH ? { role: "coach", firstName: "Cal", lastName: "Coach" } : { role: "player" },
+  );
 }
 
 /** Let the delivery funnel run without blowing up on undefined rows. */
@@ -476,7 +483,7 @@ describe("insights", () => {
     expect(firstCallArg(db.financeEntry.findMany)).toMatchObject({ where: { playerId: PLAYER, kind: "expense" } });
   });
 
-  it("a connected coach still cannot read the ledger itself", async () => {
+  it("a connected coach still cannot read the full ledger, which includes income", async () => {
     connectedCoach();
     const res = await request(app).get(ENTRIES).set("Authorization", bearer(COACH));
     expect(res.status).toBe(403);
@@ -497,6 +504,114 @@ describe("insights", () => {
     db.user.findUnique.mockResolvedValue({ role: "player" });
     const res = await request(app).get(INSIGHTS).set("Authorization", bearer(STRANGER));
     expect(res.status).toBe(403);
+    expect(db.financeEntry.findMany).not.toHaveBeenCalled();
+  });
+});
+
+// ── A coach reads expenses (owner's decision, 2026-12-23) ───────────────────
+
+describe("a linked coach reads expense entries, read-only", () => {
+  const EXPENSES = `${ENTRIES}/expenses`;
+  const thisSeason = `${new Date().getUTCFullYear()}-01-15`;
+
+  function mixedLedger() {
+    // What a query that forgot its `kind` filter would return: the route must
+    // still not let the income through.
+    db.financeEntry.findMany.mockResolvedValue([
+      row({ id: "x1", amount: 320, date: thisSeason, createdById: PARENT, tournament: { id: "t-1", name: "Open A" }, tournamentId: "t-1" }),
+      row({ id: "x2", category: "food", amount: 30, date: "2020-02-02" }),
+      row({ id: "i1", kind: "income", category: "prize_money", description: "Prize", amount: 7777, date: thisSeason }),
+      row({ id: "i2", category: "sponsorship", description: "Sponsor", amount: 8888, date: thisSeason }),
+    ]);
+  }
+
+  it("connected: gets the expenses, a parent's included, and no trace of income or balance", async () => {
+    connectedCoach();
+    mixedLedger();
+    const res = await request(app).get(EXPENSES).set("Authorization", bearer(COACH));
+    expect(res.status).toBe(200);
+    const d = res.body.data;
+    expect(d.entries.map((e: { id: string }) => e.id)).toEqual(["x1", "x2"]);
+    expect(d.entries[0]).toEqual({
+      id: "x1", category: "travel", description: "Flight", amount: 320, currency: "EUR", date: thisSeason,
+      tournament: { id: "t-1", name: "Open A" },
+    });
+    expect(Object.keys(d).sort()).toEqual(["entries", "season", "totals"]);
+    // The season's own total: the 2020 row is listed but not counted.
+    expect(d.totals).toEqual([{ currency: "EUR", entries: 1, total: 320, byCategory: { travel: 320 } }]);
+    const raw = JSON.stringify(res.body);
+    for (const leak of ["7777", "8888", "income", "net", "balance", "Prize", "Sponsor", "budget"]) {
+      expect(raw).not.toContain(leak);
+    }
+    expect(firstCallArg(db.financeEntry.findMany)).toMatchObject({ where: { playerId: PLAYER, kind: "expense" } });
+  });
+
+  it("actively assigned without a connection: reads them too", async () => {
+    connectedCoach();
+    db.connectionRequest.findFirst.mockResolvedValue(null);
+    db.coachAssignment.findUnique.mockResolvedValue({ status: "active" });
+    mixedLedger();
+    expect((await request(app).get(EXPENSES).set("Authorization", bearer(COACH))).status).toBe(200);
+  });
+
+  it("not connected: refused, and no row is read", async () => {
+    connectedCoach();
+    db.connectionRequest.findFirst.mockResolvedValue(null);
+    const res = await request(app).get(EXPENSES).set("Authorization", bearer(COACH));
+    expect(res.status).toBe(403);
+    expect(db.financeEntry.findMany).not.toHaveBeenCalled();
+  });
+
+  it("the link ended: refused from the next request on", async () => {
+    connectedCoach();
+    // The mock answers like the table: the connection is revoked, so only a
+    // query that forgot to ask for `active` would find it.
+    db.connectionRequest.findFirst.mockImplementation(async (q: { where: { status?: string } }) =>
+      q.where.status === "active" ? null : { id: "conn-1", status: "revoked" },
+    );
+    db.coachAssignment.findUnique.mockResolvedValue({ status: "ended" });
+    const res = await request(app).get(EXPENSES).set("Authorization", bearer(COACH));
+    expect(res.status).toBe(403);
+    expect(db.financeEntry.findMany).not.toHaveBeenCalled();
+  });
+
+  it("coach of player A cannot read player B by changing the id", async () => {
+    connectedCoach();
+    db.connectionRequest.findFirst.mockImplementation(async (q: { where: { OR: Array<Record<string, string>> } }) =>
+      q.where.OR.some((p) => Object.values(p).includes(PLAYER)) ? { id: "conn-1" } : null,
+    );
+    mixedLedger();
+    expect((await request(app).get(EXPENSES).set("Authorization", bearer(COACH))).status).toBe(200);
+    db.financeEntry.findMany.mockClear();
+    const res = await request(app).get("/api/players/player-2/finance/expenses").set("Authorization", bearer(COACH));
+    expect(res.status).toBe(403);
+    expect(db.financeEntry.findMany).not.toHaveBeenCalled();
+  });
+
+  it("cannot add, change or remove an entry, nor set or read a budget, summary or grants", async () => {
+    connectedCoach();
+    // Even an entry stamped with the coach's own id is not theirs to touch.
+    db.financeEntry.findUnique.mockResolvedValue(row({ createdById: COACH }));
+    const as = (r: request.Test) => r.set("Authorization", bearer(COACH));
+    const entry = { category: "travel", description: "Flight", amount: 1, date: "2026-03-14" };
+    expect((await as(request(app).post(ENTRIES)).send(entry)).status).toBe(403);
+    expect((await as(request(app).patch("/api/finance/fin-1")).send({ amount: 1 })).status).toBe(403);
+    expect((await as(request(app).delete("/api/finance/fin-1"))).status).toBe(403);
+    expect((await as(request(app).put(BUDGET)).send({ lines: { travel: 1 } })).status).toBe(403);
+    expect((await as(request(app).get(BUDGET))).status).toBe(403);
+    expect((await as(request(app).get(SUMMARY))).status).toBe(403);
+    expect((await as(request(app).get(ACCESS))).status).toBe(403);
+    for (const write of [db.financeEntry.create, db.financeEntry.update, db.financeEntry.delete, db.financeBudget.upsert]) {
+      expect(write).not.toHaveBeenCalled();
+    }
+  });
+
+  it.each(["observer", "player", "admin"])("a connected %s without a grant gains nothing", async (role) => {
+    connectedCoach();
+    db.user.findUnique.mockResolvedValue({ role });
+    for (const url of [EXPENSES, ENTRIES, SUMMARY, INSIGHTS]) {
+      expect((await request(app).get(url).set("Authorization", bearer(PARENT))).status).toBe(403);
+    }
     expect(db.financeEntry.findMany).not.toHaveBeenCalled();
   });
 });

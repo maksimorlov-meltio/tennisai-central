@@ -1,7 +1,7 @@
 // Teams are migrated to the real backend (server/src/teams). Live whenever an
 // absolute API base is configured; otherwise the in-memory mock is used for
 // offline frontend work and tests.
-import type { Team, ConnectedPlayer, ApiResponse } from "@/types";
+import type { Team, TeamOverview, ConnectedPlayer, ApiResponse } from "@/types";
 import { apiClient } from "@/api/client";
 import { mockStore } from "@/mock/store";
 
@@ -39,9 +39,20 @@ export const teamsApi = {
     return apiClient.delete(`/teams/${id}`);
   },
 
-  async addTeamMember(teamId: string, player: ConnectedPlayer): Promise<ApiResponse<Team>> {
-    if (USE_MOCK) { await delay(); return { data: mockStore.addTeamMember(teamId, player), message: "Player added" }; }
-    return apiClient.post(`/teams/${teamId}/members`, { playerUserId: player.id });
+  /** Adds all of them or none of them. */
+  async addTeamMembers(teamId: string, players: ConnectedPlayer[]): Promise<ApiResponse<Team>> {
+    if (USE_MOCK) {
+      await delay();
+      for (const player of players) mockStore.addTeamMember(teamId, player);
+      return { data: mockStore.getTeam(teamId)!, message: "Players added" };
+    }
+    return apiClient.post(`/teams/${teamId}/members`, { playerUserIds: players.map((p) => p.id) });
+  },
+
+  /** The group in numbers. Counted from records, so there is nothing to show offline. */
+  async getOverview(teamId: string): Promise<ApiResponse<TeamOverview>> {
+    if (USE_MOCK) throw { status: 503, message: "Team numbers need the live API" };
+    return apiClient.get(`/teams/${teamId}/overview`);
   },
 
   async removeTeamMember(teamId: string, playerId: string): Promise<ApiResponse<Team>> {

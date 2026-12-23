@@ -7,7 +7,7 @@ import {
   Eye, EyeOff, LocateFixed, Loader2, Lock,
 } from "lucide-react";
 import { useAuth } from "@/auth/AuthContext";
-import { useConnections } from "@/store/ConnectionStore";
+import { useLinkedPlayers } from "@/hooks/api/parent";
 import { ReadOnlyBanner, ReadOnlyBadge, StatusBadge, EmptyState, LoadingState, ErrorState } from "@/components/ui/shared";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -102,7 +102,7 @@ function RemoveFromScheduleDialog({ open, onOpenChange, tournamentName, onConfir
 
 export default function TournamentsPage() {
   const { user } = useAuth();
-  const { connectedPlayers } = useConnections();
+  const connectedPlayers = useLinkedPlayers();
   const queryClient = useQueryClient();
   // `t` is already the tournament row inside the map callbacks below.
   const { t: tr, formatDate } = useT();

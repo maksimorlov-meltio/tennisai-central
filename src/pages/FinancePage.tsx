@@ -7,7 +7,8 @@
 //   full      a parent the player trusts with the whole ledger and the budget
 //   add       a parent who records costs; may correct or remove their own rows
 //   view      a parent who reads
-//   coach     a connected coach — the Insights tab only, in aggregate scope
+//   coach     a linked coach — the aggregate insights here; the expense entries
+//             they may read are on the player's file (/players/:id)
 //
 // MONEY IS NEVER CONVERTED. Every figure is shown in the currency it was
 // logged in; the budget compares only with spend in its own currency.
@@ -34,6 +35,8 @@ import { ReadOnlyBanner, ReadOnlyBadge, ErrorState, EmptyState } from "@/compone
 import { PageSkeleton } from "@/components/ui/PageSkeleton";
 import { DashboardCard } from "@/components/dashboard/DashboardCard";
 import { PlayerFilterSelect } from "@/components/PlayerFilterSelect";
+import { CoachVisibilityNote } from "@/components/CoachVisibilityNote";
+import { playerFileHref } from "@/components/coach/entityLinks";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -116,6 +119,7 @@ function EntryDialog({
   onSubmit: (data: FinanceEntryInput) => void;
 }) {
   const { t } = useT();
+  const { user } = useAuth();
   // Seeded once per mount. The callers give the dialog a `key` (the kind
   // being added, or the id being edited), so a different subject remounts
   // it — and a parent re-render, such as a refetch or a failed save flipping
@@ -176,6 +180,8 @@ function EntryDialog({
               <Input id="finance-date" type="date" value={form.date} onChange={(e) => setForm((f) => ({ ...f, date: e.target.value }))} />
             </div>
           </div>
+          {/* Income is not shown to the coach, so the note is for costs only. */}
+          {user?.role === "player" && form.kind === "expense" && <CoachVisibilityNote what="expense" />}
         </div>
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>{t("common.cancel")}</Button>
@@ -673,8 +679,9 @@ export default function FinancePage() {
   const otherPlayerId = selectedPlayerId && selectedPlayerId !== ALL_PLAYERS ? selectedPlayerId : connectedPlayers[0]?.id ?? "";
   const playerId = !user ? "" : role === "player" ? user.id : otherPlayerId;
 
-  // A coach never asks for the ledger: the server would refuse, and the
-  // aggregate insights are the whole of what a coach is shown.
+  // A coach never asks for the ledger or the summary: both carry income and
+  // the server refuses them. Expenses have their own route, read on the
+  // player's file.
   const { data: entries = [], isLoading, error, refetch } = useFinanceEntries(isCoach ? "" : playerId);
   const { data: summary, refetch: refetchSummary } = useFinanceSummary(isCoach ? "" : playerId);
   const createMut = useCreateFinanceEntry();
@@ -716,6 +723,9 @@ export default function FinancePage() {
           {header(true)}
           <div className="flex items-center gap-2 self-start">{playerSelect}</div>
         </div>
+        <Button asChild variant="outline" className="gap-1.5 self-start">
+          <Link to={playerFileHref(playerId)}>{t("coachFile.spending.openFromFinance")}</Link>
+        </Button>
         <InsightsTab playerId={playerId} aggregate />
       </div>
     );
@@ -755,6 +765,7 @@ export default function FinancePage() {
         </div>
       </div>
 
+      {access === "owner" && <p className="text-sm text-muted-foreground">{t("coachFile.playerNotice")}</p>}
       {isObserver && readOnly && <ReadOnlyBanner />}
       {isObserver && !readOnly && (
         <p className="rounded-lg border border-primary/20 bg-primary/5 px-4 py-2 text-sm text-foreground">{t(`finance.access.yours.${access}`)}</p>

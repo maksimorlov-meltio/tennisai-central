@@ -26,6 +26,9 @@ import { z } from "zod";
 import { prisma } from "../db";
 import { asyncHandler, requireAuth, ok, HttpError, type AuthedRequest } from "../http";
 import { assertCanActOnPlayer } from "../authz";
+import { resolveFinanceAccess } from "../finance/access";
+import { currentSetOf, restringStatus, type RestringStatus } from "../recommend/restringDue";
+import { notifyIfRestringDue, REMINDER_SELECT, type ReminderRow } from "./restringReminder";
 
 export const stringSetupsRouter = Router();
 
@@ -165,6 +168,18 @@ function present(s: SetupRow) {
   };
 }
 
+/** Whether the set now in each frame is due, keyed by that set's id. Derived, never stored. */
+function restringStatuses(rows: SetupRow[]): Map<string, RestringStatus> {
+  const byFrame = new Map<string, SetupRow[]>();
+  for (const r of rows) byFrame.set(r.racketItemId, [...(byFrame.get(r.racketItemId) ?? []), r]);
+  const out = new Map<string, RestringStatus>();
+  for (const frame of byFrame.values()) {
+    const current = currentSetOf(frame);
+    if (current) out.set(current.id, restringStatus(frame));
+  }
+  return out;
+}
+
 /** Both product ids, when given, must name a real catalogue row. */
 async function assertProductsExist(ids: Array<string | undefined>) {
   const wanted = ids.filter((id): id is string => Boolean(id));
@@ -272,7 +287,17 @@ stringSetupsRouter.get(
       orderBy: { strungAt: "desc" },
       include: { mains: PRODUCT_SUMMARY, crosses: PRODUCT_SUMMARY },
     });
-    return ok(res, (rows as SetupRow[]).map(present));
+    const statuses = restringStatuses(rows as SetupRow[]);
+    // What a job cost is money, and money follows the finance rules: a parent
+    // sees it only when the player granted them access.
+    const seesCost = (await resolveFinanceAccess(req.userId!, req.params.playerId)) !== null;
+    return ok(
+      res,
+      (rows as SetupRow[]).map((r) => ({
+        ...present(seesCost ? r : { ...r, costEur: null }),
+        restring: statuses.get(r.id),
+      })),
+    );
   }),
 );
 
@@ -330,11 +355,12 @@ stringSetupsRouter.post(
       }
       return row;
     });
+    if (d.hoursPlayed !== undefined) void notifyIfRestringDue(created, null);
     return ok(res, present(created as SetupRow), "String setup added", 201);
   }),
 );
 
-type Actionable = {
+type Actionable = ReminderRow & {
   playerId: string;
   mainsItemId?: string | null;
   crossesItemId?: string | null;
@@ -346,7 +372,7 @@ type Actionable = {
 async function actionableSetup(id: string, userId: string): Promise<Actionable> {
   const setup = (await prisma.stringSetup.findUnique({
     where: { id },
-    select: { playerId: true, mainsItemId: true, crossesItemId: true, mainsLengthM: true, crossesLengthM: true },
+    select: { ...REMINDER_SELECT, playerId: true, mainsItemId: true, crossesItemId: true, mainsLengthM: true, crossesLengthM: true },
   })) as Actionable | null;
   if (!setup) throw new HttpError(404, "String setup not found");
   await assertCanActOnPlayer(userId, setup.playerId);
@@ -377,6 +403,10 @@ stringSetupsRouter.patch(
       data: d,
       include: { mains: PRODUCT_SUMMARY, crosses: PRODUCT_SUMMARY },
     });
+    // Only these fields can make a set due.
+    if (d.hoursPlayed !== undefined || d.retiredAt || d.retiredReason || d.strungAt) {
+      void notifyIfRestringDue(updated, setup);
+    }
     return ok(res, present(updated as SetupRow), "String setup updated");
   }),
 );

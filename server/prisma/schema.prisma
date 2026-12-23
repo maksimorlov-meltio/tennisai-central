@@ -166,7 +166,7 @@ model Training {
   notes                 String?
   coachNotes            String?
   review                Json? // TrainingReview
-  playerSessionFeedback Json? // PlayerSessionFeedback
+  playerSessionFeedback Json? // one check-in per player; only trainings/sessionFeedback.ts reads it
   analysis              Json? // TrainingAnalysis
   createdAt             DateTime @default(now())
   updatedAt             DateTime @updatedAt
@@ -560,8 +560,8 @@ model FinanceBudget {
 //   full — add, plus edit or delete any entry and set the budget
 // Granted by the player only, revocable any time. The grantee is a parent
 // (observer) connected to the player or a consented guardian. Coaches are not
-// granted: a connected coach sees aggregates (cost per tournament, per
-// training hour) through the insights route and nothing else.
+// granted: a linked coach reads expense entries (never income) for as long as
+// the link is active. See src/finance/access.ts, decision of 2026-12-23.
 model FinanceAccessGrant {
   id        String   @id @default(cuid())
   playerId  String

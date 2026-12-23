@@ -224,15 +224,15 @@ export function PlayerDetailDrawer({ player, open, onOpenChange, readOnly, onCre
               <Button size="sm" variant="outline" className="gap-1.5 text-xs" asChild>
                 <Link to="/calendar"><Calendar className="h-3 w-3" /> {t("playerDetail.fullCalendar")} <ArrowRight className="ml-auto h-3 w-3" /></Link>
               </Button>
-              <Button size="sm" variant="outline" className="gap-1.5 text-xs" asChild>
+              {!readOnly && <Button size="sm" variant="outline" className="gap-1.5 text-xs" asChild>
                 <Link to="/trainings"><Dumbbell className="h-3 w-3" /> {t("playerDetail.allTrainings")} <ArrowRight className="ml-auto h-3 w-3" /></Link>
-              </Button>
+              </Button>}
               <Button size="sm" variant="outline" className="gap-1.5 text-xs" asChild>
                 <Link to="/tournaments"><Trophy className="h-3 w-3" /> {t("playerDetail.tournaments")} <ArrowRight className="ml-auto h-3 w-3" /></Link>
               </Button>
-              <Button size="sm" variant="outline" className="gap-1.5 text-xs" asChild>
+              {!readOnly && <Button size="sm" variant="outline" className="gap-1.5 text-xs" asChild>
                 <Link to="/teams"><Shield className="h-3 w-3" /> {t("playerDetail.teams")} <ArrowRight className="ml-auto h-3 w-3" /></Link>
-              </Button>
+              </Button>}
             </div>
           </div>
         </div>

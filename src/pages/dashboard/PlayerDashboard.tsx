@@ -6,6 +6,7 @@ import { GetStartedCard } from "@/components/dashboard/GetStartedCard";
 import { hasCoachCounterpart, isProfileComplete, playerItems } from "@/components/dashboard/firstRunItems";
 import { IncomingRequestsCard } from "@/components/dashboard/IncomingRequestsCard";
 import { StatisticsSummaryCard } from "@/components/dashboard/StatisticsSummaryCard";
+import { SessionCheckInNudge } from "@/components/dashboard/SessionCheckInNudge";
 import { NextTournamentCard } from "@/components/tournaments/NextTournamentCard";
 import { statCardClass, statLinkClass } from "@/components/dashboard/statLinkStyles";
 import { StatusBadge, ErrorState } from "@/components/ui/shared";
@@ -113,6 +114,8 @@ export default function PlayerDashboard() {
 
       {/* Anything waiting on a decision comes first. */}
       <IncomingRequestsCard />
+
+      <SessionCheckInNudge playerId={uid} />
 
       {/* Rendered only once the onboarding answers are known, so no tick can be wrong. */}
       {!loadingOnboarding && !errorOnboarding && (

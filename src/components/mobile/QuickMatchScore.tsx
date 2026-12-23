@@ -1,32 +1,43 @@
 // ============================================================
 // Player quick action — enter a match score walking off court.
 //
-// Opponent, date, surface, the sets, win/loss. That is all a player knows for
-// certain at the gate; format, indoor/outdoor and the detailed counts live on
-// the Matches page and can be added later. The set rules are the SAME parser
-// MatchForm uses (setScores.ts), the opponent resolution mirrors
-// MatchesPage.resolveOpponentId, and the save goes through the existing
-// `useCreateMatch` — nothing is duplicated, nothing new server-side.
+// The score is the only thing the save needs. Win or loss is read from it when
+// it can be, the opponent is one tap on somebody already played (or a typed
+// name), and what went wrong is asked AFTER the save (QuickMatchTags). Format,
+// indoor/outdoor and the detailed counts live on the Matches page.
+// The set rules are the SAME parser MatchForm uses (setScores.ts) and the save
+// goes through the existing `useCreateMatch`.
 // A failed save keeps every field as typed and says why inline.
 // ============================================================
 
-import { useMemo, useState } from "react";
+import { useRef, useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { MAX_SETS, parseSetRows, type SetRowInput, type SetRowsError } from "@/components/matches/setScores";
-import { useCreateMatch, useCreateOpponent, useOpponents } from "@/hooks/api/matches";
+import {
+  MAX_SETS,
+  parseSetRows,
+  resultFromSets,
+  type SetRowInput,
+  type SetRowsError,
+} from "@/components/matches/setScores";
+import { useCreateMatch, useCreateOpponent, useMatches, useOpponents } from "@/hooks/api/matches";
 import { useT } from "@/lib/i18n";
-import type { MatchResult, Surface } from "@/types";
-import { buildMatchPayload, toDateInput } from "@/components/mobile/quickActionsModel";
-import { QuickFormError, QuickSheetFooter } from "@/components/mobile/QuickSheetParts";
+import type { Match, MatchResult, Surface } from "@/types";
+import {
+  buildMatchPayload,
+  findOpponent,
+  opponentName,
+  splitOpponentName,
+  suggestOpponents,
+  toDateInput,
+} from "@/components/mobile/quickActionsModel";
+import { QuickChip, QuickFormError, QuickSheetFooter } from "@/components/mobile/QuickSheetParts";
 
-const NO_OPPONENT = "__none__";
-const NEW_OPPONENT = "__new__";
-const NO_RESULT = "__unrecorded__";
 const SURFACES: Surface[] = ["hard", "clay", "grass", "indoor"];
+const RESULTS: MatchResult[] = ["win", "loss"];
 
 /** Parser codes → this sheet's translated copy (MatchForm maps the same codes to its own). */
 const SET_ERROR_KEY: Record<SetRowsError, string> = {
@@ -38,33 +49,44 @@ const SET_ERROR_KEY: Record<SetRowsError, string> = {
 
 const emptyRow = (): SetRowInput => ({ player: "", opponent: "" });
 
-export function QuickMatchScore({ onDone }: { onDone: () => void }) {
+/** Two sets are waiting from the start; a third appears once they are split. */
+function withDecider(rows: SetRowInput[]): SetRowInput[] {
+  if (rows.length !== 2 || rows.some((r) => r.player === "" || r.opponent === "")) return rows;
+  const won = rows.filter((r) => Number(r.player) > Number(r.opponent)).length;
+  return won === 1 ? [...rows, emptyRow()] : rows;
+}
+
+export function QuickMatchScore({ onSaved }: { onSaved: (match: Match) => void }) {
   const { t } = useT();
   const { data: opponents = [] } = useOpponents();
+  const { data: matches = [] } = useMatches();
   const createMatch = useCreateMatch();
   const createOpponent = useCreateOpponent();
 
-  const opponentOptions = useMemo(
-    () =>
-      [...opponents].sort((a, b) =>
-        `${a.lastName} ${a.firstName}`.localeCompare(`${b.lastName} ${b.firstName}`),
-      ),
-    [opponents],
-  );
-
-  const [opponentChoice, setOpponentChoice] = useState(NO_OPPONENT);
-  const [newFirstName, setNewFirstName] = useState("");
-  const [newLastName, setNewLastName] = useState("");
+  const [opponentId, setOpponentId] = useState<string | null>(null);
+  const [typedName, setTypedName] = useState("");
   const [date, setDate] = useState(() => toDateInput(new Date()));
-  const [surface, setSurface] = useState<Surface>("hard");
-  const [sets, setSets] = useState<SetRowInput[]>([emptyRow()]);
-  const [result, setResult] = useState(NO_RESULT);
+  // Prefilled with the surface of the last match on file, until the player picks.
+  const [pickedSurface, setSurface] = useState<Surface | null>(null);
+  const lastSurface = [...matches].sort((a, b) => b.date.localeCompare(a.date))[0]?.surface;
+  const surface: Surface = pickedSurface ?? lastSurface ?? "hard";
+  const [sets, setSets] = useState<SetRowInput[]>(() => [emptyRow(), emptyRow()]);
+  // undefined: follow the score. A tap overrides it, and null means "leave it out".
+  const [pickedResult, setPickedResult] = useState<MatchResult | null | undefined>(undefined);
   const [error, setError] = useState<string | null>(null);
+  const boxes = useRef<(HTMLInputElement | null)[]>([]);
 
   const saving = createMatch.isPending || createOpponent.isPending;
+  const parsedNow = parseSetRows(sets);
+  const scoreResult = parsedNow.ok ? resultFromSets(parsedNow.sets) : null;
+  const result = pickedResult === undefined ? scoreResult : pickedResult;
 
-  const updateSet = (index: number, patch: Partial<SetRowInput>) =>
-    setSets((prev) => prev.map((row, i) => (i === index ? { ...row, ...patch } : row)));
+  const typeGames = (index: number, side: "player" | "opponent", value: string) => {
+    const wasEmpty = sets[index][side] === "";
+    setSets((prev) => withDecider(prev.map((row, i) => (i === index ? { ...row, [side]: value } : row))));
+    // 0 and 2-9 are complete as typed, so the cursor moves on. 1 may become 10.
+    if (wasEmpty && /^[02-9]$/.test(value)) boxes.current[index * 2 + (side === "player" ? 1 : 2)]?.focus();
+  };
   const addSet = () => setSets((prev) => (prev.length >= MAX_SETS ? prev : [...prev, emptyRow()]));
   const removeSet = (index: number) =>
     setSets((prev) => (prev.length <= 1 ? prev : prev.filter((_, i) => i !== index)));
@@ -73,10 +95,6 @@ export function QuickMatchScore({ onDone }: { onDone: () => void }) {
     event.preventDefault();
     if (saving) return;
 
-    if (opponentChoice === NEW_OPPONENT && (!newFirstName.trim() || !newLastName.trim())) {
-      setError(t("quick.player.errors.opponent"));
-      return;
-    }
     if (!date || Number.isNaN(Date.parse(date))) {
       setError(t("quick.player.errors.date"));
       return;
@@ -89,26 +107,16 @@ export function QuickMatchScore({ onDone }: { onDone: () => void }) {
     setError(null);
 
     try {
-      // A brand-new opponent is created first, exactly as MatchesPage does it.
-      let opponentId: string | null =
-        opponentChoice === NO_OPPONENT || opponentChoice === NEW_OPPONENT ? null : opponentChoice;
-      if (opponentChoice === NEW_OPPONENT) {
-        const created = await createOpponent.mutateAsync({
-          firstName: newFirstName.trim(),
-          lastName: newLastName.trim(),
-        });
-        opponentId = created.data.id;
+      let against = opponentId ?? (typedName.trim() ? findOpponent(opponents, typedName)?.id : undefined) ?? null;
+      if (!against && typedName.trim()) {
+        against = (await createOpponent.mutateAsync(splitOpponentName(typedName))).data.id;
+        // Kept, so a retry after a failed match save does not add them twice.
+        setOpponentId(against);
       }
-      await createMatch.mutateAsync(
-        buildMatchPayload({
-          opponentId,
-          date,
-          surface,
-          scoreSets: parsed.sets,
-          result: result === NO_RESULT ? null : (result as MatchResult),
-        }),
+      const res = await createMatch.mutateAsync(
+        buildMatchPayload({ opponentId: against, date, surface, scoreSets: parsed.sets, result }),
       );
-      onDone();
+      onSaved(res.data);
     } catch (err) {
       // The hooks have already toasted. Keep the input; say why here too.
       setError((err as { message?: string })?.message ?? t("quick.player.errors.save"));
@@ -116,72 +124,26 @@ export function QuickMatchScore({ onDone }: { onDone: () => void }) {
   };
 
   const setLabel = (index: number) => t("quick.player.set", { n: index + 1 });
+  const suggestions = suggestOpponents(opponents, matches, typedName);
+
+  const gamesBox = (row: SetRowInput, index: number, side: "player" | "opponent") => (
+    <Input
+      ref={(el) => {
+        boxes.current[index * 2 + (side === "player" ? 0 : 1)] = el;
+      }}
+      aria-label={`${setLabel(index)} — ${t(side === "player" ? "quick.player.you" : "quick.player.them")}`}
+      type="number"
+      min={0}
+      max={30}
+      inputMode="numeric"
+      className="text-center"
+      value={row[side]}
+      onChange={(e) => typeGames(index, side, e.target.value)}
+    />
+  );
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4 px-4">
-      <div className="space-y-1.5">
-        <Label htmlFor="quick-match-opponent">{t("quick.player.opponent")}</Label>
-        <Select value={opponentChoice} onValueChange={setOpponentChoice}>
-          <SelectTrigger id="quick-match-opponent">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value={NO_OPPONENT}>{t("quick.player.opponentNotRecorded")}</SelectItem>
-            {opponentOptions.map((o) => (
-              <SelectItem key={o.id} value={o.id}>
-                {o.firstName} {o.lastName}
-              </SelectItem>
-            ))}
-            <SelectItem value={NEW_OPPONENT}>{t("quick.player.opponentNew")}</SelectItem>
-          </SelectContent>
-        </Select>
-      </div>
-
-      {opponentChoice === NEW_OPPONENT && (
-        <div className="grid grid-cols-2 gap-3">
-          <div className="space-y-1.5">
-            <Label htmlFor="quick-match-new-first">{t("quick.player.newFirstName")}</Label>
-            <Input
-              id="quick-match-new-first"
-              value={newFirstName}
-              onChange={(e) => setNewFirstName(e.target.value)}
-              autoComplete="off"
-            />
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="quick-match-new-last">{t("quick.player.newLastName")}</Label>
-            <Input
-              id="quick-match-new-last"
-              value={newLastName}
-              onChange={(e) => setNewLastName(e.target.value)}
-              autoComplete="off"
-            />
-          </div>
-        </div>
-      )}
-
-      <div className="grid grid-cols-2 gap-3">
-        <div className="space-y-1.5">
-          <Label htmlFor="quick-match-date">{t("quick.player.date")}</Label>
-          <Input id="quick-match-date" type="date" value={date} onChange={(e) => setDate(e.target.value)} />
-        </div>
-        <div className="space-y-1.5">
-          <Label htmlFor="quick-match-surface">{t("quick.player.surface")}</Label>
-          <Select value={surface} onValueChange={(v) => setSurface(v as Surface)}>
-            <SelectTrigger id="quick-match-surface">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {SURFACES.map((s) => (
-                <SelectItem key={s} value={s}>
-                  {t(`quick.player.surfaces.${s}`)}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-      </div>
-
       <fieldset className="space-y-2">
         <div className="flex items-end justify-between gap-3">
           <legend className="contents">
@@ -211,26 +173,8 @@ export function QuickMatchScore({ onDone }: { onDone: () => void }) {
               <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                 {setLabel(index)}
               </span>
-              <Input
-                aria-label={`${setLabel(index)} — ${t("quick.player.you")}`}
-                type="number"
-                min={0}
-                max={30}
-                inputMode="numeric"
-                className="text-center"
-                value={row.player}
-                onChange={(e) => updateSet(index, { player: e.target.value })}
-              />
-              <Input
-                aria-label={`${setLabel(index)} — ${t("quick.player.them")}`}
-                type="number"
-                min={0}
-                max={30}
-                inputMode="numeric"
-                className="text-center"
-                value={row.opponent}
-                onChange={(e) => updateSet(index, { opponent: e.target.value })}
-              />
+              {gamesBox(row, index, "player")}
+              {gamesBox(row, index, "opponent")}
               <Button
                 type="button"
                 variant="ghost"
@@ -248,17 +192,73 @@ export function QuickMatchScore({ onDone }: { onDone: () => void }) {
       </fieldset>
 
       <div className="space-y-1.5">
-        <Label htmlFor="quick-match-result">{t("quick.player.result")}</Label>
-        <Select value={result} onValueChange={setResult}>
-          <SelectTrigger id="quick-match-result">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value={NO_RESULT}>{t("quick.player.resultNotRecorded")}</SelectItem>
-            <SelectItem value="win">{t("quick.player.win")}</SelectItem>
-            <SelectItem value="loss">{t("quick.player.loss")}</SelectItem>
-          </SelectContent>
-        </Select>
+        <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t("quick.player.result")}>
+          <span className="mr-1 text-sm font-medium">{t("quick.player.result")}</span>
+          {RESULTS.map((r) => (
+            <QuickChip key={r} selected={result === r} onClick={() => setPickedResult(result === r ? null : r)}>
+              {t(`quick.player.${r}`)}
+            </QuickChip>
+          ))}
+        </div>
+        {scoreResult && result === scoreResult && pickedResult === undefined && (
+          <p className="text-xs text-muted-foreground">{t("quickMatch.fromScore")}</p>
+        )}
+        {scoreResult && result && result !== scoreResult && (
+          <p className="text-xs text-muted-foreground">{t(`quickMatch.scoreSays.${scoreResult}`)}</p>
+        )}
+      </div>
+
+      <div className="space-y-2">
+        <Label htmlFor="quick-match-opponent">{t("quick.player.opponent")}</Label>
+        {suggestions.length > 0 && (
+          <div className="flex flex-wrap gap-2" role="group" aria-label={t("quickMatch.recentOpponents")}>
+            {suggestions.map((o) => (
+              <QuickChip
+                key={o.id}
+                selected={opponentId === o.id}
+                onClick={() => {
+                  setOpponentId(opponentId === o.id ? null : o.id);
+                  setTypedName("");
+                }}
+              >
+                {opponentName(o)}
+              </QuickChip>
+            ))}
+          </div>
+        )}
+        <Input
+          id="quick-match-opponent"
+          value={typedName}
+          onChange={(e) => {
+            setTypedName(e.target.value);
+            setOpponentId(null);
+          }}
+          placeholder={t(opponents.length > 0 ? "quickMatch.typeOther" : "quickMatch.typeName")}
+          maxLength={80}
+          autoComplete="off"
+        />
+      </div>
+
+      <div className="grid grid-cols-2 gap-3">
+        <div className="space-y-1.5">
+          <Label htmlFor="quick-match-date">{t("quick.player.date")}</Label>
+          <Input id="quick-match-date" type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+        </div>
+        <div className="space-y-1.5">
+          <Label htmlFor="quick-match-surface">{t("quick.player.surface")}</Label>
+          <Select value={surface} onValueChange={(v) => setSurface(v as Surface)}>
+            <SelectTrigger id="quick-match-surface">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {SURFACES.map((s) => (
+                <SelectItem key={s} value={s}>
+                  {t(`quick.player.surfaces.${s}`)}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
       </div>
 
       <p className="text-xs text-muted-foreground">{t("quick.player.details")}</p>
