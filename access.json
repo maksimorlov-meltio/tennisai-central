@@ -1,0 +1,112 @@
+[
+  {
+    "role": "player",
+    "route": "GET /players/p1/focus",
+    "status": 200
+  },
+  {
+    "role": "player",
+    "route": "GET /players/p1/briefing",
+    "status": 403,
+    "message": "You do not have permission to perform this action"
+  },
+  {
+    "role": "player",
+    "route": "GET /players/p1/match-facts",
+    "status": 200
+  },
+  {
+    "role": "player",
+    "route": "POST /players/p1/briefing/writeup",
+    "status": 403,
+    "message": "You do not have permission to perform this action"
+  },
+  {
+    "role": "coach",
+    "route": "GET /players/p1/focus",
+    "status": 403,
+    "message": "Only the player can see this"
+  },
+  {
+    "role": "coach",
+    "route": "GET /players/p1/briefing",
+    "status": 200
+  },
+  {
+    "role": "coach",
+    "route": "GET /players/p1/match-facts",
+    "status": 200
+  },
+  {
+    "role": "coach",
+    "route": "POST /players/p1/briefing/writeup",
+    "status": 503,
+    "message": "AI write-ups are not switched on for this server."
+  },
+  {
+    "role": "parent",
+    "route": "GET /players/p1/focus",
+    "status": 403,
+    "message": "Only the player can see this"
+  },
+  {
+    "role": "parent",
+    "route": "GET /players/p1/briefing",
+    "status": 403,
+    "message": "You do not have permission to perform this action"
+  },
+  {
+    "role": "parent",
+    "route": "GET /players/p1/match-facts",
+    "status": 403,
+    "message": "Only the player and their coach can do this"
+  },
+  {
+    "role": "parent",
+    "route": "POST /players/p1/briefing/writeup",
+    "status": 403,
+    "message": "Parent accounts are read-only"
+  },
+  {
+    "role": "admin",
+    "route": "GET /players/p1/focus",
+    "status": 403,
+    "message": "Only the player can see this"
+  },
+  {
+    "role": "admin",
+    "route": "GET /players/p1/briefing",
+    "status": 403,
+    "message": "You do not have permission to perform this action"
+  },
+  {
+    "role": "admin",
+    "route": "GET /players/p1/match-facts",
+    "status": 403,
+    "message": "Only the player and their coach can do this"
+  },
+  {
+    "role": "admin",
+    "route": "POST /players/p1/briefing/writeup",
+    "status": 403,
+    "message": "You do not have permission to perform this action"
+  },
+  {
+    "role": "signed-out",
+    "route": "GET /players/p1/focus",
+    "status": 401,
+    "message": "Not authenticated"
+  },
+  {
+    "role": "signed-out",
+    "route": "GET /players/p1/briefing",
+    "status": 401,
+    "message": "Not authenticated"
+  },
+  {
+    "role": "signed-out",
+    "route": "GET /players/p1/match-facts",
+    "status": 401,
+    "message": "Not authenticated"
+  }
+]

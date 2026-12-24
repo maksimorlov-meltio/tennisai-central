@@ -1,0 +1,22 @@
+⚠️  No mail transport is configured, and REQUIRE_EMAIL_VERIFICATION is off.
+   Signup is open but NO account email is sent: no verification, no welcome,
+   and no guardian-approval link — so under-age signup is REFUSED.
+   Set GMAIL_USER + GMAIL_APP_PASSWORD, or SMTP_HOST +
+   MAIL_FROM, then turn REQUIRE_EMAIL_VERIFICATION back on.
+[feed] utr-events: fetched 3051 events, kept 1690 as tournaments; skipped 1361 by event kind (match_play 1017, flex_league 130, dual_match 83, camp 71, clinic 45, group_play 8, paid_hit 7), 0 unusable, 0 repeated ids
+✅ Seeded 4 demo users (password: password123):
+   • player@test.com (player)
+   • coach@test.com (coach)
+   • observer@test.com (observer)
+   • admin@test.com (admin)
+✅ Seeded 2 demo trainings for coach c1 / player p1.
+✅ Imported 1716 tournaments (source: utr-events, with coordinates) + 2 entries for p1.
+✅ Seeded 1 team + 1 connection.
+✅ Seeded 1 training request + 1 calendar event.
+✅ Seeded 6 finance + 2 equipment + 1 notification for p1.
+✅ Seeded 44 catalogue products (racket: 13, string: 14, shoes: 9, accessories: 6, balls: 2) — 3 with lastVerifiedAt set (source actually retrieved), 41 left null.
+✅ Seeded 3 string setups for p1 on eq-1 (2 retired + 1 current).
+✅ Seeded 1 academy + 3 memberships + 1 coach assignment + 1 guardianship (consented).
+✅ Seeded 1 subscription + 2 opponents + 2 matches + 6 match issues for p1.
+✅ Seeded 1 default session template (warmup → technical → tactical → live → cooldown).
+✅ Imported 10 + updated 0 library drills (0 unchanged, 0 skipped).

@@ -1,0 +1,84 @@
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "tennisai", schema "public" at "localhost:5432"
+
+21 migrations found in prisma/migrations
+
+Applying migration `20260719000000_init`
+Applying migration `20260728000000_analytics_and_roles`
+Applying migration `20260728020000_user_onboarding`
+Applying migration `20260729000000_authz_indexes_and_consent`
+Applying migration `20260729010000_tournament_geo_and_hidden`
+Applying migration `20260731000000_recovery_notify_push`
+Applying migration `20260902061858_tournament_feed_fields`
+Applying migration `20260904073337_calendar_preferences`
+Applying migration `20260904101047_attendance_and_guardian_consent`
+Applying migration `20260904101311_guardian_consent_required_flag`
+Applying migration `20260904163610_gear_catalogue_and_string_setups`
+Applying migration `20260904165521_coaching_library`
+Applying migration `20260905171316_match_issues`
+Applying migration `20260906171730_coach_session_blocks_and_repeats`
+Applying migration `20260907085337_player_profile_photo`
+Applying migration `20260907180000_player_home_country`
+Applying migration `20260910120000_match_racket_link`
+Applying migration `20260921120000_finance_budget_income_access`
+Applying migration `20260921130000_notification_archived_at`
+Applying migration `20260921140000_equipment_photo_specs_string_length`
+Applying migration `20260921150000_string_inventory`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20260719000000_init/
+    └─ migration.sql
+  └─ 20260728000000_analytics_and_roles/
+    └─ migration.sql
+  └─ 20260728020000_user_onboarding/
+    └─ migration.sql
+  └─ 20260729000000_authz_indexes_and_consent/
+    └─ migration.sql
+  └─ 20260729010000_tournament_geo_and_hidden/
+    └─ migration.sql
+  └─ 20260731000000_recovery_notify_push/
+    └─ migration.sql
+  └─ 20260902061858_tournament_feed_fields/
+    └─ migration.sql
+  └─ 20260904073337_calendar_preferences/
+    └─ migration.sql
+  └─ 20260904101047_attendance_and_guardian_consent/
+    └─ migration.sql
+  └─ 20260904101311_guardian_consent_required_flag/
+    └─ migration.sql
+  └─ 20260904163610_gear_catalogue_and_string_setups/
+    └─ migration.sql
+  └─ 20260904165521_coaching_library/
+    └─ migration.sql
+  └─ 20260905171316_match_issues/
+    └─ migration.sql
+  └─ 20260906171730_coach_session_blocks_and_repeats/
+    └─ migration.sql
+  └─ 20260907085337_player_profile_photo/
+    └─ migration.sql
+  └─ 20260907180000_player_home_country/
+    └─ migration.sql
+  └─ 20260910120000_match_racket_link/
+    └─ migration.sql
+  └─ 20260921120000_finance_budget_income_access/
+    └─ migration.sql
+  └─ 20260921130000_notification_archived_at/
+    └─ migration.sql
+  └─ 20260921140000_equipment_photo_specs_string_length/
+    └─ migration.sql
+  └─ 20260921150000_string_inventory/
+    └─ migration.sql
+      
+All migrations have been successfully applied.
+┌─────────────────────────────────────────────────────────┐
+│  Update available 5.22.0 -> 8.0.1                       │
+│                                                         │
+│  This is a major update - please follow the guide at    │
+│  https://pris.ly/d/major-version-upgrade                │
+│                                                         │
+│  Run the following to update                            │
+│    npm i --save-dev prisma@latest                       │
+│    npm i @prisma/client@latest                          │
+└─────────────────────────────────────────────────────────┘

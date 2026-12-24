@@ -1,0 +1,16 @@
+⚠️  REQUIRE_EMAIL_VERIFICATION is on but no mail transport is configured.
+   Verification links cannot be delivered, so SIGNUP IS DISABLED until you
+   set GMAIL_USER + GMAIL_APP_PASSWORD (or SMTP_HOST + MAIL_FROM), or set
+   REQUIRE_EMAIL_VERIFICATION=false.
+
+🎾  TennisAI API listening on http://localhost:4001 [production]
+    Database:       PostgreSQL
+    Mail:           no transport (console fallback)
+    Signup:         CLOSED — verification on, no mail
+
+[feed] next calendar refresh in 11.1h (daily at 4:00 UTC)
+::1 - - [24/Dec/2026:16:54:09 +0000] "GET /api/health HTTP/1.1" 200 238 "-" "curl/8.5.0"
+10.3.14.127 - - [24/Dec/2026:16:57:15 +0000] "GET /api/health HTTP/1.1" 200 238 "-" "node"
+10.3.14.128 - - [24/Dec/2026:16:57:16 +0000] "POST /api/auth/signup HTTP/1.1" 503 186 "-" "node"
+10.3.14.129 - - [24/Dec/2026:16:57:16 +0000] "POST /api/auth/signup HTTP/1.1" 503 222 "-" "node"
+10.3.14.130 - - [24/Dec/2026:16:57:16 +0000] "GET /api/auth/signup-policy HTTP/1.1" 200 97 "-" "node"

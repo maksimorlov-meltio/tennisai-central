@@ -1,0 +1,2984 @@
+{
+  "nav": [],
+  "menus": [],
+  "flows": [],
+  "logins": [],
+  "fatal": [],
+  "scenarios": [
+    {
+      "section": "stats",
+      "id": "C3",
+      "name": "stats API record for 1 matches matches hand count",
+      "pass": true,
+      "detail": {
+        "got": {
+          "results": 1,
+          "wins": 1,
+          "sets": [
+            2,
+            2
+          ],
+          "games": [
+            12,
+            19
+          ],
+          "tb": [
+            0,
+            0
+          ],
+          "dec": [
+            0,
+            0
+          ]
+        },
+        "expected": {
+          "results": 1,
+          "wins": 1,
+          "sets": [
+            2,
+            2
+          ],
+          "games": [
+            12,
+            19
+          ],
+          "tb": [
+            0,
+            0
+          ],
+          "dec": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "section": "stats",
+      "id": "C3",
+      "name": "stats page 1 matches mobile: counts on screen",
+      "pass": true,
+      "detail": {
+        "wanted": [
+          "1 of 1",
+          "2 of 2",
+          "12 of 19"
+        ],
+        "text": "TennisAI Player Matches Stats Tournaments Statistics Computed from the 1 match you logged. Log match Your record Matches won 1 of 1 from 1 match Sets won 2 of 2 from 1 match Games won 12 of 19 from 1 match Last results, newest first W No tie-break or deciding set so far. 1 result was read from the score, because nobody picked win or loss. What went wrong most, lately Tags the player and the coach added after matches No tags yet. After you save a match, tap what needs work and it is counted here. By surface Hard won 1 of 1 What adds more here 4 more matches with a result for a win rate. Aces and double faults: tap them in right after you save your next score. First-serve and return percentages: ask someone to count one match from the side, then edit that match and add the counts. Results by racket and tension: pick the racket when you edit a match. Open Matches Recent matches Open a match"
+      }
+    },
+    {
+      "section": "stats",
+      "id": "R",
+      "name": "stats page 1 matches mobile: no overflow, console errors, raw keys or NaN",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "raw": [],
+        "console": [],
+        "failed": []
+      }
+    },
+    {
+      "section": "stats",
+      "id": "info",
+      "name": "stats 1 mobile",
+      "pass": true,
+      "detail": {
+        "notEnough": 0,
+        "text": "TennisAI Player Matches Stats Tournaments Statistics Computed from the 1 match you logged. Log match Your record Matches won 1 of 1 from 1 match Sets won 2 of 2 from 1 match Games won 12 of 19 from 1 match Last results, newest first W No tie-break or deciding set so far. 1 result was read from the score, because nobody picked win or loss. What went wrong most, lately Tags the player and the coach added after matches No tags yet. After you save a match, tap what needs work and it is counted here. By surface Hard won 1 of 1 What adds more here 4 more matches with a result for a win rate. Aces and double faults: tap them in right after you save your next score. First-serve and return percentages: ask someone to count one match from the side, then edit that match and add the counts. Results by racket and tension: pick the racket when you edit a match. Open Matches Recent matches Open a match to see the percentages computed from its own counts View all Opponent not recorded Dec 15, 2026 · Hard · Best of 3 6-3, 6-4 WIN from the score",
+        "shot": "shots/stats-1-matches-mobile.jpg"
+      }
+    },
+    {
+      "section": "stats",
+      "id": "C3",
+      "name": "stats page 1 matches desktop: counts on screen",
+      "pass": true,
+      "detail": {
+        "wanted": [
+          "1 of 1",
+          "2 of 2",
+          "12 of 19"
+        ],
+        "text": "Statistics Computed from the 1 match you logged. Log match Your record Matches won 1 of 1 from 1 match Sets won 2 of 2 from 1 match Games won 12 of 19 from 1 match Last results, newest first W No tie-break or deciding set so far. 1 result was read from the score, because nobody picked win or loss. What went wrong most, lately Tags the player and the coach added after matches No tags yet. After you save a match, tap what needs work and it is counted here. By surface Hard won 1 of 1 What adds more here 4 more matches with a result for a win rate. Aces and double faults: tap them in right after you save your next score. First-serve and return percentages: ask someone to count one match from the side, then edit that match and add the counts. Results by racket and tension: pick the racket when you edit a match. Open Matches Recent matches Open a match to see the percentages computed from its "
+      }
+    },
+    {
+      "section": "stats",
+      "id": "R",
+      "name": "stats page 1 matches desktop: no overflow, console errors, raw keys or NaN",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "raw": [],
+        "console": [],
+        "failed": []
+      }
+    },
+    {
+      "section": "stats",
+      "id": "info",
+      "name": "stats 1 desktop",
+      "pass": true,
+      "detail": {
+        "notEnough": 0,
+        "text": "Statistics Computed from the 1 match you logged. Log match Your record Matches won 1 of 1 from 1 match Sets won 2 of 2 from 1 match Games won 12 of 19 from 1 match Last results, newest first W No tie-break or deciding set so far. 1 result was read from the score, because nobody picked win or loss. What went wrong most, lately Tags the player and the coach added after matches No tags yet. After you save a match, tap what needs work and it is counted here. By surface Hard won 1 of 1 What adds more here 4 more matches with a result for a win rate. Aces and double faults: tap them in right after you save your next score. First-serve and return percentages: ask someone to count one match from the side, then edit that match and add the counts. Results by racket and tension: pick the racket when you edit a match. Open Matches Recent matches Open a match to see the percentages computed from its own counts View all Opponent not recorded Dec 15, 2026 · Hard · Best of 3 6-3, 6-4 WIN from the score",
+        "shot": "shots/stats-1-matches-desktop.jpg"
+      }
+    },
+    {
+      "section": "stats",
+      "id": "C3",
+      "name": "stats API record for 3 matches matches hand count",
+      "pass": true,
+      "detail": {
+        "got": {
+          "results": 3,
+          "wins": 2,
+          "sets": [
+            4,
+            7
+          ],
+          "games": [
+            38,
+            74
+          ],
+          "tb": [
+            1,
+            2
+          ],
+          "dec": [
+            1,
+            1
+          ]
+        },
+        "expected": {
+          "results": 3,
+          "wins": 2,
+          "sets": [
+            4,
+            7
+          ],
+          "games": [
+            38,
+            74
+          ],
+          "tb": [
+            1,
+            2
+          ],
+          "dec": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "section": "stats",
+      "id": "C3",
+      "name": "stats page 3 matches mobile: counts on screen",
+      "pass": true,
+      "detail": {
+        "wanted": [
+          "2 of 3",
+          "4 of 7",
+          "38 of 74"
+        ],
+        "text": "TennisAI Player Matches Stats Tournaments Statistics Computed from the 3 matches you logged (Dec 15, 2026 – Dec 17, 2026). Log match Your record Matches won 2 of 3 from 3 matches Sets won 4 of 7 from 3 matches Games won 38 of 74 from 3 matches Last results, newest first L W W Tie-breaks won 1 of 2 Deciding sets won 1 of 1 3 results were read from the score, because nobody picked win or loss. What went wrong most, lately Tags the player and the coach added after matches No tags yet. After you save a match, tap what needs work and it is counted here. By surface Hard won 1 of 2 Clay won 1 of 1 What adds more here 2 more matches with a result for a win rate. Aces and double faults: tap them in right after you save your next score. First-serve and return percentages: ask someone to count one match from the side, then edit that match and add the counts. Results by racket and tension: pick the "
+      }
+    },
+    {
+      "section": "stats",
+      "id": "R",
+      "name": "stats page 3 matches mobile: no overflow, console errors, raw keys or NaN",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "raw": [],
+        "console": [],
+        "failed": []
+      }
+    },
+    {
+      "section": "stats",
+      "id": "info",
+      "name": "stats 3 mobile",
+      "pass": true,
+      "detail": {
+        "notEnough": 0,
+        "text": "TennisAI Player Matches Stats Tournaments Statistics Computed from the 3 matches you logged (Dec 15, 2026 – Dec 17, 2026). Log match Your record Matches won 2 of 3 from 3 matches Sets won 4 of 7 from 3 matches Games won 38 of 74 from 3 matches Last results, newest first L W W Tie-breaks won 1 of 2 Deciding sets won 1 of 1 3 results were read from the score, because nobody picked win or loss. What went wrong most, lately Tags the player and the coach added after matches No tags yet. After you save a match, tap what needs work and it is counted here. By surface Hard won 1 of 2 Clay won 1 of 1 What adds more here 2 more matches with a result for a win rate. Aces and double faults: tap them in right after you save your next score. First-serve and return percentages: ask someone to count one match from the side, then edit that match and add the counts. Results by racket and tension: pick the racket when you edit a match. Open Matches Recent matches Open a match to see the percentages computed from its own counts View all Opponent not recorded Dec 17, 2026 · Hard · Best of 3 4-6, 6-7 LOSS from the score Opponent not recorded Dec 16, 2026 · Clay · Best of 3 7-6, 3-6, 6-4 WIN from the score Opponent not recorded Dec 15, 2026 · Hard · Best of 3 6-3, 6-4 WIN from the score",
+        "shot": "shots/stats-3-matches-mobile.jpg"
+      }
+    },
+    {
+      "section": "stats",
+      "id": "C3",
+      "name": "stats page 3 matches desktop: counts on screen",
+      "pass": true,
+      "detail": {
+        "wanted": [
+          "2 of 3",
+          "4 of 7",
+          "38 of 74"
+        ],
+        "text": "Statistics Computed from the 3 matches you logged (Dec 15, 2026 – Dec 17, 2026). Log match Your record Matches won 2 of 3 from 3 matches Sets won 4 of 7 from 3 matches Games won 38 of 74 from 3 matches Last results, newest first L W W Tie-breaks won 1 of 2 Deciding sets won 1 of 1 3 results were read from the score, because nobody picked win or loss. What went wrong most, lately Tags the player and the coach added after matches No tags yet. After you save a match, tap what needs work and it is counted here. By surface Hard won 1 of 2 Clay won 1 of 1 What adds more here 2 more matches with a result for a win rate. Aces and double faults: tap them in right after you save your next score. First-serve and return percentages: ask someone to count one match from the side, then edit that match and add the counts. Results by racket and tension: pick the racket when you edit a match. Open Matches"
+      }
+    },
+    {
+      "section": "stats",
+      "id": "R",
+      "name": "stats page 3 matches desktop: no overflow, console errors, raw keys or NaN",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "raw": [],
+        "console": [],
+        "failed": []
+      }
+    },
+    {
+      "section": "stats",
+      "id": "info",
+      "name": "stats 3 desktop",
+      "pass": true,
+      "detail": {
+        "notEnough": 0,
+        "text": "Statistics Computed from the 3 matches you logged (Dec 15, 2026 – Dec 17, 2026). Log match Your record Matches won 2 of 3 from 3 matches Sets won 4 of 7 from 3 matches Games won 38 of 74 from 3 matches Last results, newest first L W W Tie-breaks won 1 of 2 Deciding sets won 1 of 1 3 results were read from the score, because nobody picked win or loss. What went wrong most, lately Tags the player and the coach added after matches No tags yet. After you save a match, tap what needs work and it is counted here. By surface Hard won 1 of 2 Clay won 1 of 1 What adds more here 2 more matches with a result for a win rate. Aces and double faults: tap them in right after you save your next score. First-serve and return percentages: ask someone to count one match from the side, then edit that match and add the counts. Results by racket and tension: pick the racket when you edit a match. Open Matches Recent matches Open a match to see the percentages computed from its own counts View all Opponent not recorded Dec 17, 2026 · Hard · Best of 3 4-6, 6-7 LOSS from the score Opponent not recorded Dec 16, 2026 · Clay · Best of 3 7-6, 3-6, 6-4 WIN from the score Opponent not recorded Dec 15, 2026 · Hard · Best of 3 6-3, 6-4 WIN from the score",
+        "shot": "shots/stats-3-matches-desktop.jpg"
+      }
+    },
+    {
+      "section": "stats",
+      "id": "C3",
+      "name": "stats API record for 8 matches matches hand count",
+      "pass": true,
+      "detail": {
+        "got": {
+          "results": 7,
+          "wins": 3,
+          "sets": [
+            7,
+            17
+          ],
+          "games": [
+            80,
+            169
+          ],
+          "tb": [
+            2,
+            4
+          ],
+          "dec": [
+            2,
+            3
+          ]
+        },
+        "expected": {
+          "results": 7,
+          "wins": 3,
+          "sets": [
+            7,
+            17
+          ],
+          "games": [
+            80,
+            169
+          ],
+          "tb": [
+            2,
+            4
+          ],
+          "dec": [
+            2,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "section": "stats",
+      "id": "C3",
+      "name": "stats page 8 matches mobile: counts on screen",
+      "pass": true,
+      "detail": {
+        "wanted": [
+          "3 of 7",
+          "7 of 17",
+          "80 of 169"
+        ],
+        "text": "TennisAI Player Matches Stats Tournaments Statistics Computed from the 8 matches you logged (Dec 15, 2026 – Dec 22, 2026). Log match Your record Matches won 3 of 7 42.9% Sets won 7 of 17 from 7 matches Games won 80 of 169 from 8 matches Last results, newest first — L L L W L W W Tie-breaks won 2 of 4 Deciding sets won 2 of 3 7 results were read from the score, because nobody picked win or loss. 1 match has no result: the score does not say who won. What went wrong most, lately Tags the player and the coach added after matches No tags yet. After you save a match, tap what needs work and it is counted here. By surface Clay won 2 of 3 1 match has no result: the score does not say who won. Hard won 1 of 4 What adds more here 1 match has no result yet: edit it and pick win or loss. Aces and double faults: tap them in right after you save your next score. First-serve and return percentages: as"
+      }
+    },
+    {
+      "section": "stats",
+      "id": "R",
+      "name": "stats page 8 matches mobile: no overflow, console errors, raw keys or NaN",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "raw": [],
+        "console": [],
+        "failed": []
+      }
+    },
+    {
+      "section": "stats",
+      "id": "info",
+      "name": "stats 8 mobile",
+      "pass": true,
+      "detail": {
+        "notEnough": 0,
+        "text": "TennisAI Player Matches Stats Tournaments Statistics Computed from the 8 matches you logged (Dec 15, 2026 – Dec 22, 2026). Log match Your record Matches won 3 of 7 42.9% Sets won 7 of 17 from 7 matches Games won 80 of 169 from 8 matches Last results, newest first — L L L W L W W Tie-breaks won 2 of 4 Deciding sets won 2 of 3 7 results were read from the score, because nobody picked win or loss. 1 match has no result: the score does not say who won. What went wrong most, lately Tags the player and the coach added after matches No tags yet. After you save a match, tap what needs work and it is counted here. By surface Clay won 2 of 3 1 match has no result: the score does not say who won. Hard won 1 of 4 What adds more here 1 match has no result yet: edit it and pick win or loss. Aces and double faults: tap them in right after you save your next score. First-serve and return percentages: ask someone to count one match from the side, then edit that match and add the counts. Results by racket and tension: pick the racket when you edit a match. Open Matches Over time Month by month, or by quarter when a month has too few matches Matches won Games won Oct – Dec 2026 won 3 of 7 1 of the 3 periods a trend needs are ready. A percentage needs 5 matches with a result in the period. A trend needs 3 such periods. Recent matches Open a match to see the percentages computed from its own counts View all Opponent not recorded Dec 22, 2026 · Clay · Best of 3 3-2 NOT RECORDED Opponent not recorded Dec 21, 2026 · Hard · Best of 3 3-6, 6-3, 5-7 LOSS from the score Opponent not recorded Dec 20, 2026 · Clay · Best of 3 6-7, 4-6 LOSS from the score Opponent not recorded Dec 19, 2026 · Hard · Best of 3 2-6, 3-6 LOSS from the score Opponent not recorded Dec 18, 2026 · Clay · Best of 3 6-4, 4-6, 10-8 WIN from the score",
+        "shot": "shots/stats-8-matches-mobile.jpg"
+      }
+    },
+    {
+      "section": "stats",
+      "id": "C3",
+      "name": "stats page 8 matches desktop: counts on screen",
+      "pass": true,
+      "detail": {
+        "wanted": [
+          "3 of 7",
+          "7 of 17",
+          "80 of 169"
+        ],
+        "text": "Statistics Computed from the 8 matches you logged (Dec 15, 2026 – Dec 22, 2026). Log match Your record Matches won 3 of 7 42.9% Sets won 7 of 17 from 7 matches Games won 80 of 169 from 8 matches Last results, newest first — L L L W L W W Tie-breaks won 2 of 4 Deciding sets won 2 of 3 7 results were read from the score, because nobody picked win or loss. 1 match has no result: the score does not say who won. What went wrong most, lately Tags the player and the coach added after matches No tags yet. After you save a match, tap what needs work and it is counted here. By surface Clay won 2 of 3 1 match has no result: the score does not say who won. Hard won 1 of 4 What adds more here 1 match has no result yet: edit it and pick win or loss. Aces and double faults: tap them in right after you save your next score. First-serve and return percentages: ask someone to count one match from the side"
+      }
+    },
+    {
+      "section": "stats",
+      "id": "R",
+      "name": "stats page 8 matches desktop: no overflow, console errors, raw keys or NaN",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "raw": [],
+        "console": [],
+        "failed": []
+      }
+    },
+    {
+      "section": "stats",
+      "id": "info",
+      "name": "stats 8 desktop",
+      "pass": true,
+      "detail": {
+        "notEnough": 0,
+        "text": "Statistics Computed from the 8 matches you logged (Dec 15, 2026 – Dec 22, 2026). Log match Your record Matches won 3 of 7 42.9% Sets won 7 of 17 from 7 matches Games won 80 of 169 from 8 matches Last results, newest first — L L L W L W W Tie-breaks won 2 of 4 Deciding sets won 2 of 3 7 results were read from the score, because nobody picked win or loss. 1 match has no result: the score does not say who won. What went wrong most, lately Tags the player and the coach added after matches No tags yet. After you save a match, tap what needs work and it is counted here. By surface Clay won 2 of 3 1 match has no result: the score does not say who won. Hard won 1 of 4 What adds more here 1 match has no result yet: edit it and pick win or loss. Aces and double faults: tap them in right after you save your next score. First-serve and return percentages: ask someone to count one match from the side, then edit that match and add the counts. Results by racket and tension: pick the racket when you edit a match. Open Matches Over time Month by month, or by quarter when a month has too few matches Matches won Games won Oct – Dec 2026 won 3 of 7 1 of the 3 periods a trend needs are ready. A percentage needs 5 matches with a result in the period. A trend needs 3 such periods. Recent matches Open a match to see the percentages computed from its own counts View all Opponent not recorded Dec 22, 2026 · Clay · Best of 3 3-2 NOT RECORDED Opponent not recorded Dec 21, 2026 · Hard · Best of 3 3-6, 6-3, 5-7 LOSS from the score Opponent not recorded Dec 20, 2026 · Clay · Best of 3 6-7, 4-6 LOSS from the score Opponent not recorded Dec 19, 2026 · Hard · Best of 3 2-6, 3-6 LOSS from the score Opponent not recorded Dec 18, 2026 · Clay · Best of 3 6-4, 4-6, 10-8 WIN from the score",
+        "shot": "shots/stats-8-matches-desktop.jpg"
+      }
+    },
+    {
+      "section": "focus",
+      "id": "NEW",
+      "name": "focus route: repeated serve issue 3 of 4 losses, from the real database",
+      "pass": true,
+      "detail": {
+        "version": "focus/1",
+        "status": "ok",
+        "items": [
+          {
+            "code": "repeated_issue",
+            "confidence": "low",
+            "counts": {
+              "tagged": 3,
+              "of": 4
+            },
+            "tag": "serve"
+          }
+        ],
+        "missing": [
+          {
+            "code": "loss_tags",
+            "counts": {
+              "untagged": 1,
+              "of": 4
+            }
+          },
+          {
+            "code": "sessions",
+            "counts": {}
+          },
+          {
+            "code": "string_hours",
+            "counts": {}
+          },
+          {
+            "code": "tournament",
+            "counts": {}
+          }
+        ],
+        "totals": {
+          "matches": 8,
+          "wins": 3,
+          "losses": 4,
+          "sessions": 0,
+          "checkIns": 0,
+          "daysToTournament": null
+        }
+      }
+    },
+    {
+      "section": "focus",
+      "id": "NEW",
+      "name": "focus totals match the hand count (8 matches, 3 won, 4 lost)",
+      "pass": true,
+      "detail": {
+        "matches": 8,
+        "wins": 3,
+        "losses": 4,
+        "sessions": 0,
+        "checkIns": 0,
+        "daysToTournament": null
+      }
+    },
+    {
+      "section": "focus",
+      "id": "NEW",
+      "name": "coach briefing: same finding, writeup null without a provider key",
+      "pass": true,
+      "detail": {
+        "focus": {
+          "version": "focus/1",
+          "status": "ok",
+          "items": [
+            {
+              "code": "repeated_issue",
+              "confidence": "low",
+              "counts": {
+                "tagged": 3,
+                "of": 4
+              },
+              "tag": "serve"
+            }
+          ],
+          "missing": [
+            {
+              "code": "loss_tags",
+              "counts": {
+                "untagged": 1,
+                "of": 4
+              }
+            },
+            {
+              "code": "sessions",
+              "counts": {}
+            },
+            {
+              "code": "string_hours",
+              "counts": {}
+            },
+            {
+              "code": "tournament",
+              "counts": {}
+            }
+          ],
+          "totals": {
+            "matches": 8,
+            "wins": 3,
+            "losses": 4,
+            "sessions": 0,
+            "checkIns": 0,
+            "daysToTournament": null
+          }
+        },
+        "changes": null,
+        "writeup": null
+      }
+    },
+    {
+      "section": "focus",
+      "id": "NEW",
+      "name": "match-facts figures equal the stats endpoint; no names or free text",
+      "pass": true,
+      "detail": {
+        "record": {
+          "sets": {
+            "won": 7,
+            "total": 17,
+            "matches": 7
+          },
+          "games": {
+            "won": 80,
+            "total": 169,
+            "matches": 8
+          },
+          "tieBreaks": {
+            "won": 2,
+            "total": 4,
+            "matches": 4
+          },
+          "decidingSets": {
+            "won": 2,
+            "total": 3,
+            "matches": 3
+          },
+          "resultsFromScore": 7
+        },
+        "matches": 8
+      }
+    },
+    {
+      "section": "focus",
+      "id": "NEW",
+      "name": "briefing for a player with nothing logged says too little data",
+      "pass": true,
+      "detail": {
+        "version": "focus/1",
+        "status": "too_little_data",
+        "items": [],
+        "missing": [
+          {
+            "code": "match_results",
+            "counts": {
+              "have": 0
+            }
+          },
+          {
+            "code": "sessions",
+            "counts": {}
+          },
+          {
+            "code": "string_hours",
+            "counts": {}
+          },
+          {
+            "code": "tournament",
+            "counts": {}
+          }
+        ],
+        "totals": {
+          "matches": 0,
+          "wins": 0,
+          "losses": 0,
+          "sessions": 0,
+          "checkIns": 0,
+          "daysToTournament": null
+        }
+      }
+    },
+    {
+      "section": "focus",
+      "id": "NEW",
+      "name": "parent GET focus -> 403",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "message": "Only the player can see this"
+      }
+    },
+    {
+      "section": "focus",
+      "id": "NEW",
+      "name": "parent GET briefing -> 403",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "message": "You do not have permission to perform this action"
+      }
+    },
+    {
+      "section": "focus",
+      "id": "NEW",
+      "name": "parent GET match-facts -> 403",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "message": "Only the player and their coach can do this"
+      }
+    },
+    {
+      "section": "focus",
+      "id": "NEW",
+      "name": "linked coach GET focus -> 403",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "message": "Only the player can see this"
+      }
+    },
+    {
+      "section": "focus",
+      "id": "NEW",
+      "name": "unlinked coach GET briefing -> 403",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "message": "Only the player and their coach can do this"
+      }
+    },
+    {
+      "section": "focus",
+      "id": "NEW",
+      "name": "unlinked coach GET match-facts -> 403",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "message": "Only the player and their coach can do this"
+      }
+    },
+    {
+      "section": "focus",
+      "id": "NEW",
+      "name": "player GET briefing -> 403",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "message": "You do not have permission to perform this action"
+      }
+    },
+    {
+      "section": "focus",
+      "id": "NEW",
+      "name": "linked coach POST briefing/writeup -> 503",
+      "pass": true,
+      "detail": {
+        "status": 503,
+        "message": "AI write-ups are not switched on for this server."
+      }
+    },
+    {
+      "section": "focus",
+      "id": "NEW",
+      "name": "player dashboard mobile: What to work on card shows the finding",
+      "pass": true,
+      "detail": {
+        "card": " 0 TOURNAMENTS 0 UNREAD NOTIFICATIONS 2 What to work on Serve keeps coming up Serve was tagged after 3 of your last 4 losses. Worth asking your coach how to work on it. Early sign, from little data. Log next What went wrong: 1 of your last 4 losses have no tag. No session on record yet. Hours on your strings, and when a set broke or went dead. Your next tournament. Worked out by fixed rules from what you and your coach logged. It is not AI. Upcoming Schedule Next events on your calendar Full calendar No upcoming events yet. My Tournam",
+        "console": [],
+        "failed": [],
+        "raw": []
+      }
+    },
+    {
+      "section": "focus",
+      "id": "info",
+      "name": "focus card mobile",
+      "pass": true,
+      "detail": {
+        "shot": "shots/focus-card-mobile.jpg"
+      }
+    },
+    {
+      "section": "focus",
+      "id": "NEW",
+      "name": "coach player file mobile: briefing shows finding and says AI is off",
+      "pass": true,
+      "detail": {
+        "briefing": "s None logged Spent in 2026 None logged Briefing What to work on, from fixed rules over the logged data. Serve recurring Serve tagged after 3 of the last 4 losses. Confidence: low Last 180 days: 3 won, 4 lost. Rules, not AI. Since your last session No session of yours with this player in the last 120 days. Not being logged 1 of the last 4 losses have no issue tag. No session on record in the last 120 days. String hours or finished sets, so no restring date can be worked out. No upcoming tournament entered. Written briefings are not switched on for this server. Everything here works without them. Change over time Sessions you ran, the player's own feedback and their matches. Not enough data yet to compare: nothing is recorded for the 28 days before these. Change over time Last 28 days Sessions with you None recorded Turned up Not enough data yet Felt good or great Not enough data yet Average energy Not enough data yet Matches 3",
+        "console": [],
+        "failed": [],
+        "raw": []
+      }
+    },
+    {
+      "section": "focus",
+      "id": "NEW",
+      "name": "coach player file mobile: no write-up button while off",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "section": "focus",
+      "id": "R",
+      "name": "coach player file mobile: no horizontal overflow",
+      "pass": true,
+      "detail": {
+        "overflowX": 0
+      }
+    },
+    {
+      "section": "focus",
+      "id": "info",
+      "name": "briefing mobile",
+      "pass": true,
+      "detail": {
+        "shot": "shots/briefing-mobile.jpg"
+      }
+    },
+    {
+      "section": "focus",
+      "id": "NEW",
+      "name": "player dashboard desktop: What to work on card shows the finding",
+      "pass": true,
+      "detail": {
+        "card": " 0 TOURNAMENTS 0 UNREAD NOTIFICATIONS 2 What to work on Serve keeps coming up Serve was tagged after 3 of your last 4 losses. Worth asking your coach how to work on it. Early sign, from little data. Log next What went wrong: 1 of your last 4 losses have no tag. No session on record yet. Hours on your strings, and when a set broke or went dead. Your next tournament. Worked out by fixed rules from what you and your coach logged. It is not AI. Upcoming Schedule Next events on your calendar Full calendar No upcoming events yet. My Tournam",
+        "console": [],
+        "failed": [],
+        "raw": []
+      }
+    },
+    {
+      "section": "focus",
+      "id": "info",
+      "name": "focus card desktop",
+      "pass": true,
+      "detail": {
+        "shot": "shots/focus-card-desktop.jpg"
+      }
+    },
+    {
+      "section": "focus",
+      "id": "NEW",
+      "name": "coach player file desktop: briefing shows finding and says AI is off",
+      "pass": true,
+      "detail": {
+        "briefing": "s None logged Spent in 2026 None logged Briefing What to work on, from fixed rules over the logged data. Serve recurring Serve tagged after 3 of the last 4 losses. Confidence: low Last 180 days: 3 won, 4 lost. Rules, not AI. Since your last session No session of yours with this player in the last 120 days. Not being logged 1 of the last 4 losses have no issue tag. No session on record in the last 120 days. String hours or finished sets, so no restring date can be worked out. No upcoming tournament entered. Written briefings are not switched on for this server. Everything here works without them. Change over time Sessions you ran, the player's own feedback and their matches. Not enough data yet to compare: nothing is recorded for the 28 days before these. Change over time Last 28 days Sessions with you None recorded Turned up Not enough data yet Felt good or great Not enough data yet Average energy Not enough data yet Matches 3",
+        "console": [],
+        "failed": [],
+        "raw": []
+      }
+    },
+    {
+      "section": "focus",
+      "id": "NEW",
+      "name": "coach player file desktop: no write-up button while off",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "section": "focus",
+      "id": "R",
+      "name": "coach player file desktop: no horizontal overflow",
+      "pass": true,
+      "detail": {
+        "overflowX": 0
+      }
+    },
+    {
+      "section": "focus",
+      "id": "info",
+      "name": "briefing desktop",
+      "pass": true,
+      "detail": {
+        "shot": "shots/briefing-desktop.jpg"
+      }
+    },
+    {
+      "section": "finance",
+      "id": "B4",
+      "name": "dashboard finance card EUR47 mobile",
+      "pass": true,
+      "detail": {
+        "card": "re once matches are recorded. Log match Finance Season cost breakdown Details Stringing €47 Total €47 Equipment 0 items tracked Manage No equipment tracked yet. Next tournament The next event on your schedule Nothing on your schedule yet. Find a tournament Recent Notifications 0 unread View all No notifications yet.",
+        "want": [
+          "€47"
+        ],
+        "never": [
+          "€0"
+        ]
+      }
+    },
+    {
+      "section": "finance",
+      "id": "info",
+      "name": "finance card EUR47 mobile",
+      "pass": true,
+      "detail": {
+        "shot": "shots/finance-card-eur47-mobile.jpg"
+      }
+    },
+    {
+      "section": "finance",
+      "id": "info",
+      "name": "finance page EUR47 mobile",
+      "pass": true,
+      "detail": {
+        "text": "TennisAI Player Finance Money in and out for the season: costs, prize money and support, against a budget. Add Income Add Expense Your coach can see your expenses, but not your income. Overview Entries Budget Insights Access Season 2026 · 2026-01-01 to 2026-12-31 €0 Income €47 Costs -€47 Net Stringing · €47",
+        "shot": "shots/finance-page-eur47-mobile.jpg"
+      }
+    },
+    {
+      "section": "finance",
+      "id": "B4",
+      "name": "dashboard finance card mixed mobile",
+      "pass": true,
+      "detail": {
+        "card": "re once matches are recorded. Log match Finance Season cost breakdown Details Coaching €360 Entry fees €95 Accommodation €90 Stringing €28 Total in EUR €573 Also spent, not included in that total: $1,660 Equipment 0 items tracked Manage No equipment tracked yet. Next tournament The next event on your schedule Nothing on your schedule yet. Find a tournament Recent Notifications 1 1 unread View all New connection request Fparent2 Synthetic (observer) wants to connect with you. Dec 24",
+        "want": [
+          "€573",
+          "$1,660"
+        ],
+        "never": [
+          "€2,233",
+          "€1,660",
+          "€800"
+        ]
+      }
+    },
+    {
+      "section": "finance",
+      "id": "info",
+      "name": "finance card mixed mobile",
+      "pass": true,
+      "detail": {
+        "shot": "shots/finance-card-mixed-mobile.jpg"
+      }
+    },
+    {
+      "section": "finance",
+      "id": "info",
+      "name": "finance page mixed mobile",
+      "pass": true,
+      "detail": {
+        "text": "TennisAI Player 1 Finance Money in and out for the season: costs, prize money and support, against a budget. Add Income Add Expense Your coach can see your expenses, but not your income. Overview Entries Budget Insights Access Season 2026 · 2026-01-01 to 2026-12-31 EUR €0 Income €573 Costs -€573 Net Coaching · €360 Entry fees · €95 Accommodation · €90 Stringing · €28 USD $0 Income $1,660 Costs -$1,660 Net Training · $800 Travel · $640 Equipment · $220",
+        "shot": "shots/finance-page-mixed-mobile.jpg"
+      }
+    },
+    {
+      "section": "finance",
+      "id": "B4",
+      "name": "dashboard finance card last-year-only mobile",
+      "pass": true,
+      "detail": {
+        "card": "re once matches are recorded. Log match Finance Season cost breakdown Details No expenses recorded for 2026. Equipment 0 items tracked Manage No equipment tracked yet. Next tournament The next event on your schedule Nothing on your schedule yet. Find a tournament Recent Notifications 0 unread View all No notifications yet.",
+        "want": [],
+        "never": [
+          "€120"
+        ]
+      }
+    },
+    {
+      "section": "finance",
+      "id": "info",
+      "name": "finance card last-year-only mobile",
+      "pass": true,
+      "detail": {
+        "shot": "shots/finance-card-last-year-only-mobile.jpg"
+      }
+    },
+    {
+      "section": "finance",
+      "id": "info",
+      "name": "finance page last-year-only mobile",
+      "pass": true,
+      "detail": {
+        "text": "TennisAI Player Finance Money in and out for the season: costs, prize money and support, against a budget. Add Income Add Expense Your coach can see your expenses, but not your income. Overview Entries Budget Insights Access Season 2026 · 2026-01-01 to 2026-12-31 Nothing recorded in season 2026 yet. Earlier entries are under Entries.",
+        "shot": "shots/finance-page-last-year-only-mobile.jpg"
+      }
+    },
+    {
+      "section": "finance",
+      "id": "B4",
+      "name": "parent dashboard shows the child's two currencies mobile",
+      "pass": true,
+      "detail": {
+        "card": "modation €90 Stringing €28 Total in EUR €573 Also spent, not included in that total: $1,660 Recent Notifications 2 2 unread View all Finance access granted Mixed Synthetic gave you view access to their finances. Dec 24 Connection accepted Mixed Synthetic accepted your connection request. Dec 24"
+      }
+    },
+    {
+      "section": "finance",
+      "id": "B4",
+      "name": "dashboard finance card EUR47 desktop",
+      "pass": true,
+      "detail": {
+        "card": "re once matches are recorded. Log match Finance Season cost breakdown Details Stringing €47 Total €47 Equipment 0 items tracked Manage No equipment tracked yet. Next tournament The next event on your schedule Nothing on your schedule yet. Find a tournament Recent Notifications 0 unread View all No notifications yet.",
+        "want": [
+          "€47"
+        ],
+        "never": [
+          "€0"
+        ]
+      }
+    },
+    {
+      "section": "finance",
+      "id": "info",
+      "name": "finance card EUR47 desktop",
+      "pass": true,
+      "detail": {
+        "shot": "shots/finance-card-eur47-desktop.jpg"
+      }
+    },
+    {
+      "section": "finance",
+      "id": "info",
+      "name": "finance page EUR47 desktop",
+      "pass": true,
+      "detail": {
+        "text": "Finance Money in and out for the season: costs, prize money and support, against a budget. Add Income Add Expense Your coach can see your expenses, but not your income. Overview Entries Budget Insights Access Season 2026 · 2026-01-01 to 2026-12-31 €0 Income €47 Costs -€47 Net Stringing · €47",
+        "shot": "shots/finance-page-eur47-desktop.jpg"
+      }
+    },
+    {
+      "section": "finance",
+      "id": "B4",
+      "name": "dashboard finance card mixed desktop",
+      "pass": true,
+      "detail": {
+        "card": "re once matches are recorded. Log match Finance Season cost breakdown Details Coaching €360 Entry fees €95 Accommodation €90 Stringing €28 Total in EUR €573 Also spent, not included in that total: $1,660 Equipment 0 items tracked Manage No equipment tracked yet. Next tournament The next event on your schedule Nothing on your schedule yet. Find a tournament Recent Notifications 1 1 unread View all New connection request Fparent2 Synthetic (observer) wants to connect with you. Dec 24",
+        "want": [
+          "€573",
+          "$1,660"
+        ],
+        "never": [
+          "€2,233",
+          "€1,660",
+          "€800"
+        ]
+      }
+    },
+    {
+      "section": "finance",
+      "id": "info",
+      "name": "finance card mixed desktop",
+      "pass": true,
+      "detail": {
+        "shot": "shots/finance-card-mixed-desktop.jpg"
+      }
+    },
+    {
+      "section": "finance",
+      "id": "info",
+      "name": "finance page mixed desktop",
+      "pass": true,
+      "detail": {
+        "text": "Finance Money in and out for the season: costs, prize money and support, against a budget. Add Income Add Expense Your coach can see your expenses, but not your income. Overview Entries Budget Insights Access Season 2026 · 2026-01-01 to 2026-12-31 EUR €0 Income €573 Costs -€573 Net Coaching · €360 Entry fees · €95 Accommodation · €90 Stringing · €28 USD $0 Income $1,660 Costs -$1,660 Net Training · $800 Travel · $640 Equipment · $220",
+        "shot": "shots/finance-page-mixed-desktop.jpg"
+      }
+    },
+    {
+      "section": "finance",
+      "id": "B4",
+      "name": "dashboard finance card last-year-only desktop",
+      "pass": true,
+      "detail": {
+        "card": "re once matches are recorded. Log match Finance Season cost breakdown Details No expenses recorded for 2026. Equipment 0 items tracked Manage No equipment tracked yet. Next tournament The next event on your schedule Nothing on your schedule yet. Find a tournament Recent Notifications 0 unread View all No notifications yet.",
+        "want": [],
+        "never": [
+          "€120"
+        ]
+      }
+    },
+    {
+      "section": "finance",
+      "id": "info",
+      "name": "finance card last-year-only desktop",
+      "pass": true,
+      "detail": {
+        "shot": "shots/finance-card-last-year-only-desktop.jpg"
+      }
+    },
+    {
+      "section": "finance",
+      "id": "info",
+      "name": "finance page last-year-only desktop",
+      "pass": true,
+      "detail": {
+        "text": "Finance Money in and out for the season: costs, prize money and support, against a budget. Add Income Add Expense Your coach can see your expenses, but not your income. Overview Entries Budget Insights Access Season 2026 · 2026-01-01 to 2026-12-31 Nothing recorded in season 2026 yet. Earlier entries are under Entries.",
+        "shot": "shots/finance-page-last-year-only-desktop.jpg"
+      }
+    },
+    {
+      "section": "finance",
+      "id": "B4",
+      "name": "parent dashboard shows the child's two currencies desktop",
+      "pass": true,
+      "detail": {
+        "card": "modation €90 Stringing €28 Total in EUR €573 Also spent, not included in that total: $1,660 Recent Notifications 2 2 unread View all Finance access granted Mixed Synthetic gave you view access to their finances. Dec 24 Connection accepted Mixed Synthetic accepted your connection request. Dec 24"
+      }
+    },
+    {
+      "section": "finance",
+      "id": "B4",
+      "name": "demo player card names every currency it holds",
+      "pass": true,
+      "detail": {
+        "card": "· 50% win rate Log match Full breakdown Finance Season cost breakdown Details Coaching €450 Entry fees €95 Stringing €28 Total in EUR €573 Also spent, not included in that total: $1,660 Equipment 2 items tracked Manage Court FF 3 Shoes new Pro Staff 97 Racket good Next tournament The next event on your schedule Nothing on your schedule yet. Find a tournament Recent Notifications 1 1 unread View all Training Request Approved Your individual request for 2026-07-22 was approved Dec 24",
+        "perCurrency": [
+          [
+            "EUR",
+            573
+          ],
+          [
+            "USD",
+            1660
+          ]
+        ],
+        "main": "EUR"
+      }
+    },
+    {
+      "section": "access",
+      "id": "C7",
+      "name": "parent Finance before access mobile: says what to ask, no dead-end select prompt",
+      "pass": true,
+      "detail": {
+        "ms": 797,
+        "text": "TennisAI Parent 1 Finance Read-only Money in and out for the season: costs, prize money and support, against a budget. No access to this player's finances Only Accmobile can share this. Ask them to sign in, open Finance, choose the Access tab, pick “View” next to your name and press Grant.",
+        "console": 4,
+        "shot": "shots/parent-finance-no-access-mobile.jpg"
+      }
+    },
+    {
+      "section": "access",
+      "id": "C7",
+      "name": "parent dashboard before access mobile: says what to ask",
+      "pass": true,
+      "detail": {
+        "ms": 800,
+        "card": "akdown Details Accmobile Only Accmobile can share this. Ask them to sign in, open Finance, choose the Access tab, pick “View” next to your name and press Grant. Recent Notifications 1 1 unread View all Connection accepted Accmobile Synthetic accepted your connection request. Dec 24",
+        "shot": "shots/parent-dashboard-no-access-mobile.jpg"
+      }
+    },
+    {
+      "section": "access",
+      "id": "B5",
+      "name": "player with no expenses sees the Access tab mobile",
+      "pass": true,
+      "detail": {
+        "text": "TennisAI Player 1 Finance Money in and out for the season: costs, prize money and support, against a budget. Add Income Add Expense Your coach can see your expenses, but not your income. Overview Entries Budget Insights Access No expenses logged yet Track what tennis costs you — court time, coaching, travel, gear — and see the breakdown by category. Add an expense"
+      }
+    },
+    {
+      "section": "access",
+      "id": "B5",
+      "name": "Grant pressed with no expenses creates the grant mobile",
+      "pass": true,
+      "detail": {
+        "grants": [
+          {
+            "granteeId": "cmy1sym2t000113tftqq2kocy",
+            "name": "Accpmobile Synthetic",
+            "role": "observer",
+            "level": "view",
+            "updatedAt": "2026-12-24T16:55:31.658Z"
+          }
+        ],
+        "console": [],
+        "failed": []
+      }
+    },
+    {
+      "section": "access",
+      "id": "B5",
+      "name": "parent can then open the ledger mobile",
+      "pass": true,
+      "detail": {
+        "text": "TennisAI Parent 2 Finance Read-only Money in and out for the season: costs, prize money and support, against a budget. You have read-only access. You can view but not edit any data. No expenses logged yet Your child's tennis expenses appear here once they log them. You can view them but not edit them."
+      }
+    },
+    {
+      "section": "access",
+      "id": "C7",
+      "name": "parent Finance before access desktop: says what to ask, no dead-end select prompt",
+      "pass": true,
+      "detail": {
+        "ms": 798,
+        "text": "Finance Read-only Money in and out for the season: costs, prize money and support, against a budget. No access to this player's finances Only Accdesktop can share this. Ask them to sign in, open Finance, choose the Access tab, pick “View” next to your name and press Grant.",
+        "console": 4,
+        "shot": "shots/parent-finance-no-access-desktop.jpg"
+      }
+    },
+    {
+      "section": "access",
+      "id": "C7",
+      "name": "parent dashboard before access desktop: says what to ask",
+      "pass": true,
+      "detail": {
+        "ms": 799,
+        "card": "down Details Accdesktop Only Accdesktop can share this. Ask them to sign in, open Finance, choose the Access tab, pick “View” next to your name and press Grant. Recent Notifications 1 1 unread View all Connection accepted Accdesktop Synthetic accepted your connection request. Dec 24",
+        "shot": "shots/parent-dashboard-no-access-desktop.jpg"
+      }
+    },
+    {
+      "section": "access",
+      "id": "B5",
+      "name": "player with no expenses sees the Access tab desktop",
+      "pass": true,
+      "detail": {
+        "text": "Finance Money in and out for the season: costs, prize money and support, against a budget. Add Income Add Expense Your coach can see your expenses, but not your income. Overview Entries Budget Insights Access No expenses logged yet Track what tennis costs you — court time, coaching, travel, gear — and see the breakdown by category. Add an expense"
+      }
+    },
+    {
+      "section": "access",
+      "id": "B5",
+      "name": "Grant pressed with no expenses creates the grant desktop",
+      "pass": true,
+      "detail": {
+        "grants": [
+          {
+            "granteeId": "cmy1syyqb000f13tf2szjfeg0",
+            "name": "Accpdesktop Synthetic",
+            "role": "observer",
+            "level": "view",
+            "updatedAt": "2026-12-24T16:55:47.872Z"
+          }
+        ],
+        "console": [],
+        "failed": []
+      }
+    },
+    {
+      "section": "access",
+      "id": "B5",
+      "name": "parent can then open the ledger desktop",
+      "pass": true,
+      "detail": {
+        "text": "Finance Read-only Money in and out for the season: costs, prize money and support, against a budget. You have read-only access. You can view but not edit any data. No expenses logged yet Your child's tennis expenses appear here once they log them. You can view them but not edit them."
+      }
+    },
+    {
+      "section": "minors",
+      "id": "B3",
+      "name": "13-year-old signup form mobile: refusal shown up front, submit disabled, no guardian fields",
+      "pass": true,
+      "detail": {
+        "text": "T Tennis AI EN Create your account Choose your role to get started Under 14? Accounts for under-14s can't be opened on this server yet, because it cannot send the approval email to a parent or guardian. Please ask your coach. Player Track your game, stats, and tournaments Coach Manage players, teams, and training Parent Follow your child (read-only) First name Last name Email Date of birth Password At least 8 characters Both passwords match Confirm password I accept the Terms of Service and Privacy Policy Create account Already have an account? Sign in",
+        "shot": "shots/signup-13-refused-mobile.jpg"
+      }
+    },
+    {
+      "section": "minors",
+      "id": "B3",
+      "name": "13-year-old signup API mobile: 503 and says nothing was saved",
+      "pass": true,
+      "detail": {
+        "status": 503,
+        "body": {
+          "message": "Accounts for under-14s cannot be opened on this server yet, because it cannot send the approval email to a parent or guardian. Nothing has been saved. Please ask your coach.",
+          "code": "guardian_mail_unavailable"
+        }
+      }
+    },
+    {
+      "section": "minors",
+      "id": "B3",
+      "name": "13-year-old mobile: no row in the database",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "section": "minors",
+      "id": "B3",
+      "name": "13-year-old sign-in attempt mobile: no claim that mail was sent",
+      "pass": true,
+      "detail": {
+        "text": "T Tennis AI EN Back to home Welcome back Sign in to your account Invalid email or password Email Password Sign in Forgot your password? Create account"
+      }
+    },
+    {
+      "section": "minors",
+      "id": "C9",
+      "name": "signup success heading mobile does not say \"Check your email\"",
+      "pass": true,
+      "detail": {
+        "text": "T Tennis AI EN Account created You can sign in now. Go to login",
+        "shot": "shots/signup-success-mobile.jpg"
+      }
+    },
+    {
+      "section": "minors",
+      "id": "C10",
+      "name": "forgot password with no mail mobile",
+      "pass": true,
+      "detail": {
+        "text": "T Tennis AI EN Reset isn't available yet This server cannot send email, so it can't send a reset link. Your coach can't reset your password in the app either. Whoever runs this TennisAI server can make you a reset link: ask your coach to contact them. Back to login",
+        "shot": "shots/forgot-no-mail-mobile.jpg"
+      }
+    },
+    {
+      "section": "minors",
+      "id": "B3",
+      "name": "13-year-old signup form desktop: refusal shown up front, submit disabled, no guardian fields",
+      "pass": true,
+      "detail": {
+        "text": "T Tennis AI EN The whole season, on one court. Create your account Choose your role to get started Under 14? Accounts for under-14s can't be opened on this server yet, because it cannot send the approval email to a parent or guardian. Please ask your coach. Player Track your game, stats, and tournaments Coach Manage players, teams, and training Parent Follow your child (read-only) First name Last name Email Date of birth Password At least 8 characters Both passwords match Confirm password I accept the Terms of Service and Privacy Policy Create account Already have an account? Sign in",
+        "shot": "shots/signup-13-refused-desktop.jpg"
+      }
+    },
+    {
+      "section": "minors",
+      "id": "B3",
+      "name": "13-year-old signup API desktop: 503 and says nothing was saved",
+      "pass": true,
+      "detail": {
+        "status": 503,
+        "body": {
+          "message": "Accounts for under-14s cannot be opened on this server yet, because it cannot send the approval email to a parent or guardian. Nothing has been saved. Please ask your coach.",
+          "code": "guardian_mail_unavailable"
+        }
+      }
+    },
+    {
+      "section": "minors",
+      "id": "B3",
+      "name": "13-year-old desktop: no row in the database",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "section": "minors",
+      "id": "B3",
+      "name": "13-year-old sign-in attempt desktop: no claim that mail was sent",
+      "pass": true,
+      "detail": {
+        "text": "T Tennis AI EN The whole season, on one court. Back to home Welcome back Sign in to your account Invalid email or password Email Password Sign in Forgot your password? Create account"
+      }
+    },
+    {
+      "section": "minors",
+      "id": "C9",
+      "name": "signup success heading desktop does not say \"Check your email\"",
+      "pass": true,
+      "detail": {
+        "text": "T Tennis AI EN The whole season, on one court. Account created You can sign in now. Go to login",
+        "shot": "shots/signup-success-desktop.jpg"
+      }
+    },
+    {
+      "section": "minors",
+      "id": "C10",
+      "name": "forgot password with no mail desktop",
+      "pass": true,
+      "detail": {
+        "text": "T Tennis AI EN The whole season, on one court. Reset isn't available yet This server cannot send email, so it can't send a reset link. Your coach can't reset your password in the app either. Whoever runs this TennisAI server can make you a reset link: ask your coach to contact them. Back to login",
+        "shot": "shots/forgot-no-mail-desktop.jpg"
+      }
+    },
+    {
+      "section": "minors",
+      "id": "B3",
+      "name": "locked child, link never-sent: sign-in message is true",
+      "pass": true,
+      "detail": {
+        "text": "T Tennis AI EN Back to home Welcome back Sign in to your account This account can't be used yet This account needs a parent or guardian's approval, but no approval email has been sent to them. It cannot be approved from inside the app. Ask your coach to contact whoever runs TennisAI. Email Password Sign in Forgot your password? Create account",
+        "shot": "shots/login-locked-never-sent.jpg"
+      }
+    },
+    {
+      "section": "minors",
+      "id": "B3",
+      "name": "locked child, link expired: sign-in message is true",
+      "pass": true,
+      "detail": {
+        "text": "T Tennis AI EN Back to home Welcome back Sign in to your account This account can't be used yet This account still needs a parent or guardian's approval, and the link we emailed them has expired. A new one cannot be sent from inside the app. Ask your coach to contact whoever runs TennisAI. Email Password Sign in Forgot your password? Create account",
+        "shot": "shots/login-locked-expired.jpg"
+      }
+    },
+    {
+      "section": "trainingsAndConnections",
+      "id": "C1",
+      "name": "coach Trainings mobile opens where the session is",
+      "pass": true,
+      "detail": {
+        "selected": [
+          "Past"
+        ],
+        "text": "TennisAI Coach 1 Trainings 1 Session Builder Training plans Training requests Trainings Create and manage training sessions for your connected players. Create Training All Players All Types Upcoming Past All Needs review session Individual Training Unreviewed No register Dec 24, 2:56 PM – 3:56 PM Tplayer",
+        "shot": "shots/trainings-default-coach-mobile.jpg"
+      }
+    },
+    {
+      "section": "trainingsAndConnections",
+      "id": "C4",
+      "name": "coach Connections mobile shows own ID and Copy copies it",
+      "pass": true,
+      "detail": {
+        "clip": "TAI-C-1OY7DF",
+        "id": "TAI-C-1OY7DF",
+        "shot": "shots/connections-id-coach-mobile.jpg"
+      }
+    },
+    {
+      "section": "trainingsAndConnections",
+      "id": "C1",
+      "name": "player Trainings mobile opens where the session is",
+      "pass": true,
+      "detail": {
+        "selected": [
+          "Past"
+        ],
+        "text": "TennisAI Player 3 Trainings Training plans Training requests Trainings View your assigned training sessions. All Types Upcoming Past All Needs review session Individual Training Give feedback Dec 24, 2:56 PM – 3:56 PM No players",
+        "shot": "shots/trainings-default-player-mobile.jpg"
+      }
+    },
+    {
+      "section": "trainingsAndConnections",
+      "id": "C4",
+      "name": "player Connections mobile shows own ID and Copy copies it",
+      "pass": true,
+      "detail": {
+        "clip": "TAI-P-SQ55J2",
+        "id": "TAI-P-SQ55J2",
+        "shot": "shots/connections-id-player-mobile.jpg"
+      }
+    },
+    {
+      "section": "trainingsAndConnections",
+      "id": "C11",
+      "name": "player with two coaches can send to the second mobile",
+      "pass": true,
+      "detail": {
+        "offered": true,
+        "received": 1,
+        "shot": "shots/request-second-coach-mobile.jpg"
+      }
+    },
+    {
+      "section": "trainingsAndConnections",
+      "id": "C1",
+      "name": "coach Trainings desktop opens where the session is",
+      "pass": true,
+      "detail": {
+        "selected": [
+          "Past"
+        ],
+        "text": "Trainings Create and manage training sessions for your connected players. Create Training All Players All Types Upcoming Past All Needs review session Individual Training Unreviewed No register Dec 24, 2:56 PM – 3:56 PM Tplayer",
+        "shot": "shots/trainings-default-coach-desktop.jpg"
+      }
+    },
+    {
+      "section": "trainingsAndConnections",
+      "id": "C4",
+      "name": "coach Connections desktop shows own ID and Copy copies it",
+      "pass": true,
+      "detail": {
+        "clip": "TAI-C-1OY7DF",
+        "id": "TAI-C-1OY7DF",
+        "shot": "shots/connections-id-coach-desktop.jpg"
+      }
+    },
+    {
+      "section": "trainingsAndConnections",
+      "id": "C1",
+      "name": "player Trainings desktop opens where the session is",
+      "pass": true,
+      "detail": {
+        "selected": [
+          "Past"
+        ],
+        "text": "Trainings View your assigned training sessions. All Types Upcoming Past All Needs review session Individual Training Give feedback Dec 24, 2:56 PM – 3:56 PM No players",
+        "shot": "shots/trainings-default-player-desktop.jpg"
+      }
+    },
+    {
+      "section": "trainingsAndConnections",
+      "id": "C4",
+      "name": "player Connections desktop shows own ID and Copy copies it",
+      "pass": true,
+      "detail": {
+        "clip": "TAI-P-SQ55J2",
+        "id": "TAI-P-SQ55J2",
+        "shot": "shots/connections-id-player-desktop.jpg"
+      }
+    },
+    {
+      "section": "trainingsAndConnections",
+      "id": "C11",
+      "name": "player with two coaches can send to the second desktop",
+      "pass": true,
+      "detail": {
+        "offered": true,
+        "received": 2,
+        "shot": "shots/request-second-coach-desktop.jpg"
+      }
+    },
+    {
+      "section": "matchForm",
+      "id": "C2",
+      "name": "desktop match form fills the result from a finished score and stores it",
+      "pass": true,
+      "detail": {
+        "shown": "Win",
+        "stored": "win"
+      }
+    },
+    {
+      "section": "matchForm",
+      "id": "NEW",
+      "name": "aces/double-fault steppers: 4 up 1 down = 3 aces, one minus = 0 double faults",
+      "pass": true,
+      "detail": {
+        "stats": {
+          "aces": 3,
+          "doubleFaults": 0
+        },
+        "console": [],
+        "failed": []
+      }
+    },
+    {
+      "section": "restore",
+      "id": "B2",
+      "name": "session check answering 429 (mobile): kept, explained, recovers",
+      "pass": true,
+      "detail": {
+        "held": true,
+        "token": true,
+        "url": "http://localhost:5180/dashboard/player",
+        "text": "We couldn't check your sign-in The server is receiving a lot of requests from your network right now. You have not been signed out. We'll keep trying. Try now Sign out",
+        "shot": "shots/restore-429-mobile.jpg"
+      }
+    },
+    {
+      "section": "restore",
+      "id": "B2",
+      "name": "session check answering 500 (mobile): kept, explained, recovers",
+      "pass": true,
+      "detail": {
+        "held": true,
+        "token": true,
+        "url": "http://localhost:5180/dashboard/player",
+        "text": "We couldn't check your sign-in The server had a problem answering. You have not been signed out. We'll keep trying. Try now Sign out",
+        "shot": "shots/restore-500-mobile.jpg"
+      }
+    },
+    {
+      "section": "restore",
+      "id": "B2",
+      "name": "session check answering offline (mobile): kept, explained, recovers",
+      "pass": true,
+      "detail": {
+        "held": true,
+        "token": true,
+        "url": "http://localhost:5180/dashboard/player",
+        "text": "We couldn't check your sign-in There seems to be no connection to the server. You have not been signed out. We'll keep trying. Try now Sign out",
+        "shot": "shots/restore-offline-mobile.jpg"
+      }
+    },
+    {
+      "section": "restore",
+      "id": "B2",
+      "name": "session check answering 401 (mobile) signs out",
+      "pass": true,
+      "detail": {
+        "url": "http://localhost:5180/login"
+      }
+    },
+    {
+      "section": "restore",
+      "id": "B2",
+      "name": "session check answering 429 (desktop): kept, explained, recovers",
+      "pass": true,
+      "detail": {
+        "held": true,
+        "token": true,
+        "url": "http://localhost:5180/dashboard/player",
+        "text": "We couldn't check your sign-in The server is receiving a lot of requests from your network right now. You have not been signed out. We'll keep trying. Try now Sign out",
+        "shot": "shots/restore-429-desktop.jpg"
+      }
+    },
+    {
+      "section": "restore",
+      "id": "B2",
+      "name": "session check answering 500 (desktop): kept, explained, recovers",
+      "pass": true,
+      "detail": {
+        "held": true,
+        "token": true,
+        "url": "http://localhost:5180/dashboard/player",
+        "text": "We couldn't check your sign-in The server had a problem answering. You have not been signed out. We'll keep trying. Try now Sign out",
+        "shot": "shots/restore-500-desktop.jpg"
+      }
+    },
+    {
+      "section": "restore",
+      "id": "B2",
+      "name": "session check answering offline (desktop): kept, explained, recovers",
+      "pass": true,
+      "detail": {
+        "held": true,
+        "token": true,
+        "url": "http://localhost:5180/dashboard/player",
+        "text": "We couldn't check your sign-in There seems to be no connection to the server. You have not been signed out. We'll keep trying. Try now Sign out",
+        "shot": "shots/restore-offline-desktop.jpg"
+      }
+    },
+    {
+      "section": "restore",
+      "id": "B2",
+      "name": "session check answering 401 (desktop) signs out",
+      "pass": true,
+      "detail": {
+        "url": "http://localhost:5180/login"
+      }
+    },
+    {
+      "section": "sharedTablet",
+      "id": "SEC",
+      "name": "control mobile: coach had data on screen and a stored draft",
+      "pass": true,
+      "detail": {
+        "before": [
+          "tennisai:draft:session-builder"
+        ]
+      }
+    },
+    {
+      "section": "sharedTablet",
+      "id": "SEC",
+      "name": "mobile: sign-out is immediate even if the server never answers, drafts and token gone",
+      "pass": true,
+      "detail": {
+        "url": "http://localhost:5180/login",
+        "left": []
+      }
+    },
+    {
+      "section": "sharedTablet",
+      "id": "SEC",
+      "name": "mobile: player on the same tab never sees anything of the coach's",
+      "pass": true,
+      "detail": {
+        "leaks": [],
+        "shot": "shots/shared-tablet-mobile.jpg"
+      }
+    },
+    {
+      "section": "sharedTablet",
+      "id": "SEC",
+      "name": "control desktop: coach had data on screen and a stored draft",
+      "pass": true,
+      "detail": {
+        "before": [
+          "tennisai:draft:session-builder"
+        ]
+      }
+    },
+    {
+      "section": "sharedTablet",
+      "id": "SEC",
+      "name": "desktop: sign-out is immediate even if the server never answers, drafts and token gone",
+      "pass": true,
+      "detail": {
+        "url": "http://localhost:5180/login",
+        "left": []
+      }
+    },
+    {
+      "section": "sharedTablet",
+      "id": "SEC",
+      "name": "desktop: player on the same tab never sees anything of the coach's",
+      "pass": true,
+      "detail": {
+        "leaks": [],
+        "shot": "shots/shared-tablet-desktop.jpg"
+      }
+    },
+    {
+      "section": "afterSecurity",
+      "id": "SEC",
+      "name": "profile email change still works with no mail, and the new address signs in",
+      "pass": true,
+      "detail": {
+        "patch": 200,
+        "login": 200,
+        "body": "{\"data\":{\"id\":\"cmy1t2h2i000012c0j30qol85\",\"email\":\"changed-smy1swiks@e2e.test\",\"publicId\":\"TAI-P-1D9O57\",\"role\":\"player\",\"firstName\":\"Mailchange\",\"lastName\":\"Synthetic\",\"emailVerified\":false,\"onboardi"
+      }
+    },
+    {
+      "section": "afterSecurity",
+      "id": "SEC",
+      "name": "AI status reports itself off",
+      "pass": true,
+      "detail": {
+        "configured": false,
+        "provider": null
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/ phone: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-phone-landing.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "NEW",
+      "name": "/ phone: ball animates and page stays responsive",
+      "pass": true,
+      "detail": {
+        "ball": true,
+        "moved": true,
+        "fps": 60,
+        "longTasks": 0,
+        "worstLongTaskMs": 0,
+        "ballBox": [
+          114,
+          261,
+          14
+        ],
+        "motion": "rally"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/ phone: every control can be clicked",
+      "pass": true,
+      "detail": {
+        "blocked": []
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "landing phone: every in-page anchor has a target",
+      "pass": true,
+      "detail": {
+        "anchors": []
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/login phone: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-phone-login.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "NEW",
+      "name": "/login phone: ball animates and page stays responsive",
+      "pass": true,
+      "detail": {
+        "ball": true,
+        "moved": true,
+        "fps": 60,
+        "longTasks": 0,
+        "worstLongTaskMs": 0,
+        "ballBox": [
+          444,
+          45,
+          16
+        ],
+        "motion": "rally"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/login phone: every control can be clicked",
+      "pass": true,
+      "detail": {
+        "blocked": []
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/signup phone: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-phone-signup.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "NEW",
+      "name": "/signup phone: ball animates and page stays responsive",
+      "pass": true,
+      "detail": {
+        "ball": true,
+        "moved": true,
+        "fps": 60,
+        "longTasks": 0,
+        "worstLongTaskMs": 0,
+        "ballBox": [
+          444,
+          45,
+          16
+        ],
+        "motion": "rally"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/signup phone: every control can be clicked",
+      "pass": true,
+      "detail": {
+        "blocked": []
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/forgot-password phone: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-phone-forgot-password.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/reset-password phone: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-phone-reset-password.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/verify-email phone: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-phone-verify-email.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/guardian-consent phone: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-phone-guardian-consent.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/privacy phone: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-phone-privacy.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/terms phone: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-phone-terms.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/status phone: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-phone-status.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/nope phone: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-phone-nope.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/ phone in Spanish: no overflow or raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "raw": [],
+        "shot": "shots/public-es-phone-landing.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/login phone in Spanish: no overflow or raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "raw": [],
+        "shot": "shots/public-es-phone-login.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/signup phone in Spanish: no overflow or raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "raw": [],
+        "shot": "shots/public-es-phone-signup.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/ small: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-small-landing.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "NEW",
+      "name": "/ small: ball animates and page stays responsive",
+      "pass": true,
+      "detail": {
+        "ball": true,
+        "moved": true,
+        "fps": 60,
+        "longTasks": 0,
+        "worstLongTaskMs": 0,
+        "ballBox": [
+          81,
+          257,
+          14
+        ],
+        "motion": "rally"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/ small: every control can be clicked",
+      "pass": true,
+      "detail": {
+        "blocked": []
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "landing small: every in-page anchor has a target",
+      "pass": true,
+      "detail": {
+        "anchors": []
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/login small: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-small-login.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "NEW",
+      "name": "/login small: ball animates and page stays responsive",
+      "pass": true,
+      "detail": {
+        "ball": true,
+        "moved": true,
+        "fps": 60,
+        "longTasks": 0,
+        "worstLongTaskMs": 0,
+        "ballBox": [
+          409,
+          45,
+          16
+        ],
+        "motion": "rally"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/login small: every control can be clicked",
+      "pass": true,
+      "detail": {
+        "blocked": []
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/signup small: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-small-signup.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "NEW",
+      "name": "/signup small: ball animates and page stays responsive",
+      "pass": true,
+      "detail": {
+        "ball": true,
+        "moved": true,
+        "fps": 60,
+        "longTasks": 0,
+        "worstLongTaskMs": 0,
+        "ballBox": [
+          409,
+          45,
+          16
+        ],
+        "motion": "rally"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/signup small: every control can be clicked",
+      "pass": true,
+      "detail": {
+        "blocked": []
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/forgot-password small: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-small-forgot-password.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/reset-password small: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-small-reset-password.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/verify-email small: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-small-verify-email.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/guardian-consent small: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-small-guardian-consent.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/privacy small: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-small-privacy.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/terms small: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-small-terms.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/status small: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-small-status.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/nope small: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-small-nope.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/ small in Spanish: no overflow or raw keys",
+      "pass": false,
+      "detail": {
+        "overflowX": 5,
+        "raw": [],
+        "shot": "shots/public-es-small-landing.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/login small in Spanish: no overflow or raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "raw": [],
+        "shot": "shots/public-es-small-login.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/signup small in Spanish: no overflow or raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "raw": [],
+        "shot": "shots/public-es-small-signup.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/ landscape: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-landscape-landing.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "NEW",
+      "name": "/ landscape: ball animates and page stays responsive",
+      "pass": true,
+      "detail": {
+        "ball": true,
+        "moved": true,
+        "fps": 61,
+        "longTasks": 0,
+        "worstLongTaskMs": 0,
+        "ballBox": [
+          339,
+          300,
+          15
+        ],
+        "motion": "rally"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/ landscape: every control can be clicked",
+      "pass": true,
+      "detail": {
+        "blocked": []
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "landing landscape: every in-page anchor has a target",
+      "pass": true,
+      "detail": {
+        "anchors": []
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/login landscape: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-landscape-login.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "NEW",
+      "name": "/login landscape: ball animates and page stays responsive",
+      "pass": true,
+      "detail": {
+        "ball": true,
+        "moved": true,
+        "fps": 60,
+        "longTasks": 0,
+        "worstLongTaskMs": 0,
+        "ballBox": [
+          505,
+          -72,
+          23
+        ],
+        "motion": "rally"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/login landscape: every control can be clicked",
+      "pass": true,
+      "detail": {
+        "blocked": []
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/signup landscape: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-landscape-signup.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "NEW",
+      "name": "/signup landscape: ball animates and page stays responsive",
+      "pass": true,
+      "detail": {
+        "ball": true,
+        "moved": true,
+        "fps": 60,
+        "longTasks": 0,
+        "worstLongTaskMs": 0,
+        "ballBox": [
+          505,
+          -72,
+          23
+        ],
+        "motion": "rally"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/signup landscape: every control can be clicked",
+      "pass": true,
+      "detail": {
+        "blocked": []
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/forgot-password landscape: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-landscape-forgot-password.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/reset-password landscape: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-landscape-reset-password.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/verify-email landscape: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-landscape-verify-email.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/guardian-consent landscape: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-landscape-guardian-consent.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/privacy landscape: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-landscape-privacy.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/terms landscape: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-landscape-terms.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/status landscape: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-landscape-status.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/nope landscape: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-landscape-nope.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/ landscape in Spanish: no overflow or raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "raw": [],
+        "shot": "shots/public-es-landscape-landing.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/login landscape in Spanish: no overflow or raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "raw": [],
+        "shot": "shots/public-es-landscape-login.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/signup landscape in Spanish: no overflow or raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "raw": [],
+        "shot": "shots/public-es-landscape-signup.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/ desktop: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-desktop-landing.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "NEW",
+      "name": "/ desktop: ball animates and page stays responsive",
+      "pass": true,
+      "detail": {
+        "ball": true,
+        "moved": true,
+        "fps": 60,
+        "longTasks": 0,
+        "worstLongTaskMs": 0,
+        "ballBox": [
+          849,
+          557,
+          25
+        ],
+        "motion": "rally"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/ desktop: every control can be clicked",
+      "pass": true,
+      "detail": {
+        "blocked": []
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "landing desktop: every in-page anchor has a target",
+      "pass": true,
+      "detail": {
+        "anchors": []
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/login desktop: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-desktop-login.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "NEW",
+      "name": "/login desktop: ball animates and page stays responsive",
+      "pass": true,
+      "detail": {
+        "ball": true,
+        "moved": true,
+        "fps": 61,
+        "longTasks": 0,
+        "worstLongTaskMs": 0,
+        "ballBox": [
+          692,
+          -266,
+          28
+        ],
+        "motion": "rally"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/login desktop: every control can be clicked",
+      "pass": true,
+      "detail": {
+        "blocked": []
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/signup desktop: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-desktop-signup.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "NEW",
+      "name": "/signup desktop: ball animates and page stays responsive",
+      "pass": true,
+      "detail": {
+        "ball": true,
+        "moved": true,
+        "fps": 61,
+        "longTasks": 0,
+        "worstLongTaskMs": 0,
+        "ballBox": [
+          692,
+          -266,
+          28
+        ],
+        "motion": "rally"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/signup desktop: every control can be clicked",
+      "pass": true,
+      "detail": {
+        "blocked": []
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/forgot-password desktop: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-desktop-forgot-password.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/reset-password desktop: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-desktop-reset-password.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/verify-email desktop: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-desktop-verify-email.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/guardian-consent desktop: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-desktop-guardian-consent.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/privacy desktop: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-desktop-privacy.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/terms desktop: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-desktop-terms.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/status desktop: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-desktop-status.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/nope desktop: renders, no overflow, no console errors, no raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "console": [],
+        "failed": [],
+        "raw": [],
+        "shot": "shots/public-desktop-nope.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/ desktop in Spanish: no overflow or raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "raw": [],
+        "shot": "shots/public-es-desktop-landing.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/login desktop in Spanish: no overflow or raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "raw": [],
+        "shot": "shots/public-es-desktop-login.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "R",
+      "name": "/signup desktop in Spanish: no overflow or raw keys",
+      "pass": true,
+      "detail": {
+        "overflowX": 0,
+        "raw": [],
+        "shot": "shots/public-es-desktop-signup.jpg"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "NEW",
+      "name": "/ with reduced motion: ball stands still",
+      "pass": true,
+      "detail": {
+        "motion": "still"
+      }
+    },
+    {
+      "section": "publicPages",
+      "id": "NEW",
+      "name": "/login with reduced motion: ball stands still",
+      "pass": true,
+      "detail": {
+        "motion": "still"
+      }
+    }
+  ],
+  "routes": [],
+  "probes": [
+    {
+      "name": "phone dashboard width: player-with-activity",
+      "ok": true,
+      "notes": [],
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "outermost": [],
+      "widest": [
+        {
+          "scroll": 408,
+          "text": "Probecoach Synthetic scheduled \"Probe session\" for Thu 24 Dec, 14:59."
+        },
+        {
+          "scroll": 344,
+          "text": "Probeparent Synthetic (observer) wants to connect with you."
+        },
+        {
+          "scroll": 326,
+          "text": "Probecoach Synthetic (coach) wants to connect with you."
+        }
+      ],
+      "shot": "shots/probe-dashboard-player-with-activity.jpg"
+    },
+    {
+      "name": "phone dashboard width: player-brand-new",
+      "ok": true,
+      "notes": [],
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "outermost": [],
+      "widest": [],
+      "shot": "shots/probe-dashboard-player-brand-new.jpg"
+    },
+    {
+      "name": "phone dashboard width: parent",
+      "ok": true,
+      "notes": [],
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "outermost": [],
+      "widest": [
+        {
+          "scroll": 327,
+          "text": "Probeplayer Synthetic accepted your connection request."
+        }
+      ],
+      "shot": "shots/probe-dashboard-parent.jpg"
+    },
+    {
+      "name": "phone dashboard width: coach",
+      "ok": true,
+      "notes": [],
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "outermost": [],
+      "widest": [
+        {
+          "scroll": 147,
+          "text": "Probe session"
+        }
+      ],
+      "shot": "shots/probe-dashboard-coach.jpg"
+    },
+    {
+      "name": "phone quick actions open: player-brand-new",
+      "ok": true,
+      "notes": [
+        "Session check-in: real tap worked",
+        "Enter a match score: real tap worked"
+      ],
+      "shot": "shots/probe-quick-actions-player-brand-new.jpg"
+    },
+    {
+      "name": "phone quick actions open: player-with-activity",
+      "ok": true,
+      "notes": [
+        "Session check-in: real tap worked",
+        "Enter a match score: real tap worked"
+      ],
+      "shot": "shots/probe-quick-actions-player-with-activity.jpg"
+    },
+    {
+      "name": "four real taps: brand-new",
+      "ok": true,
+      "notes": [
+        "Session check-in: real tap worked",
+        "Enter a match score: real tap worked",
+        "Log a string job: real tap worked",
+        "Add an expense: real tap worked"
+      ],
+      "control": null,
+      "layoutWidth": 390,
+      "shot": "shots/probe-taps-brand-new.jpg"
+    },
+    {
+      "name": "four real taps: with-activity",
+      "ok": true,
+      "notes": [
+        "Session check-in: real tap worked",
+        "Enter a match score: real tap worked",
+        "Log a string job: real tap worked",
+        "Add an expense: real tap worked"
+      ],
+      "control": null,
+      "layoutWidth": 390,
+      "shot": "shots/probe-taps-with-activity.jpg"
+    },
+    {
+      "name": "four real taps: with-activity-old-overflow-forced-back",
+      "ok": true,
+      "notes": [
+        "CONTROL: tap on Log is blocked, as expected"
+      ],
+      "control": "min-width forced back to auto",
+      "layoutWidth": 517
+    },
+    {
+      "name": "quick action: Session check-in",
+      "ok": true,
+      "notes": [
+        "Session check-in: real tap worked"
+      ],
+      "said": "Saved Energy and how it felt. Saved 1 session on your schedule so far this week. First check-in on file. With a second one we can set them side by side. Add more if you want Too easy Too hard Good pace Learned a lot Need more practice Fun session Felt tired Great coaching Too long Too short Want more of this Felt confused Note (optional) Add to check-in Your coach can see this check-in. Done",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 3,
+      "shot": "shots/probe-quick-session-check-in.jpg",
+      "dialog": "Saved Energy and how it felt. Saved 1 session on your schedule so far this week. First check-in on file. With a second one we can set them side by side. Add more if you want Too easy Too hard Good pace Learned a lot Need more practice Fun session Felt tired Great coaching Too long Too short Want more of this Felt confused Note (optional) Add to check-in Your coach can see this check-in. Done"
+    },
+    {
+      "name": "quick action: Enter a match score",
+      "ok": true,
+      "notes": [
+        "Enter a match score: real tap worked"
+      ],
+      "said": "Saved Opponent, sets, result. Saved First match on file. With a second result on Hard we can show your record there. What needs work? Optional, up to 3. You and your coach can see these. Serve Return Forehand Backhand Net play Footwork Fitness Mental Tactics Conditions Remember your aces and double faults? Optional. Leave the dash if you did not count. Aces — Double faults — Done",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 9,
+      "shot": "shots/probe-quick-enter-a-match-score.jpg",
+      "dialog": "Saved Opponent, sets, result. Saved First match on file. With a second result on Hard we can show your record there. What needs work? Optional, up to 3. You and your coach can see these. Serve Return Forehand Backhand Net play Footwork Fitness Mental Tactics Conditions Remember your aces and double faults? Optional. Leave the dash if you did not count. Aces — Double faults — Done"
+    },
+    {
+      "name": "quick action: Log a string job",
+      "ok": true,
+      "notes": [
+        "Log a string job: real tap worked"
+      ],
+      "said": "Saved Racket, string, tension. Saved First string job on file for this racket. At the next one we can show how long this set stayed in. Your coach can see your string jobs. Done",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 6,
+      "shot": "shots/probe-quick-log-a-string-job.jpg",
+      "dialog": "Saved Racket, string, tension. Saved First string job on file for this racket. At the next one we can show how long this set stayed in. Your coach can see your string jobs. Done"
+    },
+    {
+      "name": "quick action: Add an expense",
+      "ok": true,
+      "notes": [
+        "Add an expense: real tap worked"
+      ],
+      "said": "Saved Amount and what it was for. Saved First expense on file. The next one starts a monthly total. Set a season budget on Finance to see spending against your plan. Your coach can see this expense. Done",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 4,
+      "shot": "shots/probe-quick-add-an-expense.jpg",
+      "dialog": "Saved Amount and what it was for. Saved First expense on file. The next one starts a monthly total. Set a season budget on Finance to see spending against your plan. Your coach can see this expense. Done"
+    },
+    {
+      "name": "coach player file after quick actions",
+      "ok": true,
+      "notes": [],
+      "found": {
+        "opponentName": true,
+        "expense47": true,
+        "tension": true,
+        "checkIn": true
+      },
+      "text": "All players Probeplayer Synthetic Last logged now, Dec 24, 2026 · expense Actions Last session Awful Dec 24 Last match Win 6-3 · Dec 24 Oldest strings Today Spent in 2026 €47 Briefing What to work on, from fixed rules over the logged data. Not enough logged by or about Probeplayer to say anything yet. Last 180 days: 1 won, 0 lost. Rules, not AI. Since your last session Session on Dec 24. Matches logged since: 1 (1 won, 0 lost). Check-in for that session · Awful · energy 4/5 Not being logged Match results: 1 in the last 180 days; three are needed. String hours or finished sets, so no restring date can be worked out. No upcoming tournament entered. Written briefings are not switched on for this server. Everything here works without them. Change over time Sessions you ran, the player's own feedback and their matches. Not enough data yet to compare: nothing is recorded for the 28 days before these. Change over time Last 28 days Sessions with you 1 Turned up Not enough data yet Felt good or great Not enough data yet Average energy Not enough data yet Matches 1 won, 0 lost Over time Month by month, or by quarter when a month has too few matches Matches won Games won Oct – Dec 2026 won 1 of 1 0 of the 3 periods a trend needs are ready. A percentage needs 5 matches with a result in the period. A trend needs 3 such periods. MATCH RESULTS Matches won 1 of 1 from 1 match Sets won 1 of 1 from 1 match Games won 6 of 9 from 1 match Last results, newest first W No tie-break or deciding set so far. OPPONENTS PLAYED Riley Rival Last played Dec 24, 2026 won 1 of 1 BY SURFACE Hard won 1 of 1 Recent sessions Sessions you ran with this player. All sessions Probe session Thu, Dec 24 Awful · energy 4/5 Recent matches Riley Rival Dec 24, 2026 · Hard · Best of 3 6-3 WIN What went wrong most, lately Tags the player and the coach added after matches No tags yet. Open a match and tap what went wrong. You and the player can both add tags. Rackets and strings Probe Racket condition not logged Strung today · hours played not logged 22.5 kg · 50 lb strung Dec 24, 2026 Restring 1 stringing No hours logged on this set · the reminder starts after two finished sets with hours Update hours Rest of the bag No shoes, strings or other gear added yet. Spending Expenses only, read-only. Income is not shown to you. 2026 so far €47.00 Entry fees · €47.00 Entry fees Entry fees · Dec 24, 2026 €47.00",
+      "shot": "shots/probe-coach-player-file.jpg"
+    },
+    {
+      "name": "session builder: generate and save to the player's plan",
+      "ok": true,
+      "notes": [],
+      "generatedApiCalls": 0,
+      "screen": "Session Builder Set your preferences and generate a structured, best-practice tennis session — with exactly what to do and how to do it. Coach preferences Tune the session, then generate Session goal Technical development Focus areas (1–3) Serve Return Forehand Backhand Net / Volley Movement & Footwork Fitness & Conditioning Tactics & Patterns Mental & Competitive Level Intermediate Intensity Medium Duration 90 min Surface / court Hard Clay Grass Indoor Format Individual Players Generate session Technical development — Serve, Forehand (intermediate) A 90-minute individual technical session on hard for a intermediate player, focused on Serve, Forehand. Structured warm-up → technical → tactical → live-ball → cool-down. Save to plan Add to a training 90 min Medium intensity Hard Individual Serve Forehand Warm-up & activation 11 min Raise heart rate, groove timing and protect against injury before intensity rises. Dynamic movement prep 11 min · physical What: Two lengths of the court each: jog, high knees, heel-flicks, side-shuffles, walking lunges with rotation, then arm circles and wrist mobility. How: Raise heart rate gradually — no sprinting yet. Emphasise range of motion in hips, ",
+      "shot": "shots/probe-session-builder.jpg",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 1,
+      "playerPlans": 1
+    },
+    {
+      "name": "player opens the saved training plan",
+      "ok": true,
+      "notes": [],
+      "screen": "TennisAI Player 3 Trainings Training plans Training requests Training plans Sessions your coach saved for you. Tick each drill off as you complete it. Technical development — Serve, Forehand (intermediate) ASSIGNED TO YOU For You · by Probecoach Synthetic Saved Dec 24, 2026 8 drills 0 of 8 drills done 0%",
+      "shot": "shots/probe-player-plan.jpg"
+    },
+    {
+      "name": "player requests a training, coach approves",
+      "ok": true,
+      "notes": [],
+      "playerSees": "TennisAI Player 3 Trainings Training plans Training requests Training Requests 1 Request training sessions from your coach. Request Training All Pending (1) Approved Rescheduled Declined PS Individual Training Pending 2026-12-29 10:00 – 11:00 Probecoach Synthetic",
+      "coachSees": "Training Requests Review and respond to player training requests. All Pending Approved Rescheduled Declined PS Probeplayer Synthetic Approved 2026-12-29 10:00 – 11:00",
+      "shot": "shots/probe-request-approved.jpg",
+      "coachCalendar": "Calendar Manage your schedule and connected player events. 2 events Export this month Add Event Month Week Day December 2026 Today Types All players Players: Probeplayer Synthetic December 2026 M T W T F S S 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 1 2 3 Today UPCOMING Training: Probeplayer Synthetic Tue 29 Dec · 10:00 AM EVENT TYPES Training 2 Tournament 0 Match 0 Travel 0 Recovery 0 TOURNAMENT CALENDARS ITF 0 ITF Junior 0 WTA 0 ATP 0 UTR 1684 USTA 0 Showing only your own sessions. Pick a calendar to add tournaments. STATUS Confirmed — solid Tentative / Requested — dashed outline Completed — dimmed Cancelled — dashed & struck through Tournaments are coloured by federation; the left bar & dot show the player/team. MON TUE WED THU FRI SAT SUN 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 Probeplayer: Probe session 25 26 27 28 29 Probeplayer: Training: Probeplayer Synthetic 30 31 1 2 3"
+    },
+    {
+      "name": "player finds a second coach by ID",
+      "ok": true,
+      "notes": [
+        "lower-case ID accepted"
+      ]
+    },
+    {
+      "name": "coach creates a training on the Trainings page",
+      "ok": true,
+      "notes": [],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 3,
+      "screen": "Trainings Create and manage training sessions for your connected players. Create Training All Players All Types Upcoming Past All Probe session Individual Training Unreviewed No register 😫 Dec 24, 2:59 PM – 3:59 PM Probeplayer UI made session Individual Training Medium Unreviewed No register Dec 23, 10:00 AM – 11:00 AM Probeplayer",
+      "shot": "shots/probe-training-created.jpg"
+    },
+    {
+      "name": "coach opens the past session and takes the register",
+      "ok": true,
+      "notes": [],
+      "detail": "Training Detail UI made session Individual Training Medium Wednesday, Dec 23 · 10:00 AM – 11:00 AM Probeplayer Synthetic Session plan No plan was written for this session. Attendance Register not taken Nobody has been marked yet. Tap a state for each player — it saves as you go. Probeplayer Synthetic Not marked Present Late Excused Absent Session Summary Analyze Generate a structured performance summary of this session. Review Session Edit Duplicate Cancel session Close",
+      "shot": "shots/probe-session-detail.jpg",
+      "console": [
+        "Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}."
+      ],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 2,
+      "after": "Training Detail UI made session Individual Training Medium Wednesday, Dec 23 · 10:00 AM – 11:00 AM Probeplayer Synthetic Session plan No plan was written for this session. Attendance Probeplayer Synthetic Present Present Late Excused Absent Session Summary Analyze Generate a structured performance summary of this session. Review Session Edit Duplicate Cancel session Close",
+      "stored": "[{\"playerId\":\"cmy1t4g460001y9vrql4a08sq\",\"status\":\"present\",\"markedAt\":\"2026-12-24T17:01:57.324Z\",\"markedBy\":\"cmy1t4fl20000y9vri0pajkhp\"}]"
+    },
+    {
+      "name": "coach adds a calendar event",
+      "ok": true,
+      "notes": [],
+      "form": "New Event Title Type Training Status Confirmed Assign to Player My Schedule Start End Location Description Recurrence Frequency None (single event) Coach Notes (private) Cancel Add Event Close",
+      "submitDisabled": false,
+      "console": [
+        "Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}."
+      ],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 2,
+      "screen": "Calendar Manage your schedule and connected player events. 4 events Export this month Add Event Month Week Day December 2026 Today Types All players Players: Probeplayer Synthetic December 2026 M T W T F S S 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 1 2 3 Today UPCOMING UI event Sat 26 Dec · 10:00 AM Training: Probeplayer Synthetic Tue 29 Dec · 10:00 AM EVENT TYPES Training 4 Tournament 0 Match 0 Travel 0 Recovery 0 TOURNAMENT CALENDARS ITF 0 ITF Junior 0 WTA 0 ATP 0 UTR 1684 USTA 0 Showing only your own sessions. Pick a calendar to add tournaments. STATUS Confirmed — solid Tentative / Requested — dashed outline Completed — dimmed Cancelled — dashed & struck through Tournaments are coloured by federation; the left bar & dot show the player/team. MON TUE WED THU FRI SAT SUN 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 Probeplayer: UI made session 24 Probeplayer: Probe session 25 26 UI event 27 28 29 Probeplayer: Training: Probeplayer Synthetic 30 31 1 2 3"
+    },
+    {
+      "name": "player adds a tournament from its page",
+      "ok": true,
+      "notes": [],
+      "form": "Add to the calendar UTR WOMEN’S TOUR 2500 · Givat HaShlosha, Israel 3 Jan – 7 Jan 2027 Entries close in 6 days Entry deadline Dec 29, 2026 Status Registered — Entry is in Cancel Add to calendar Close",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 2,
+      "screen": "TennisAI Player 6 Matches Stats Tournaments All tournaments UTR UTR 1-16 via UTR · checked 8 minutes ago UTR WOMEN’S TOUR 2500 Givat HaShlosha, Israel Add to my calendar Entries close in 6 days Sunday, January 3 – Thursday, January 7, 2027 · entries close Dec 29 Playing conditions SURFACE Not available INDOOR / OUTDOOR Outdoor ALTITUDE 32 m (from map coordinates) OFFICIAL BALL Not recorded WEATHER Live forecast 18.8°C (9.1–21.1°C) 53% humidity A forecast for January 3, 2027. Forecasts exist only about two weeks ahead. Source: Open-Meteo forecast HOW THE BALL WILL PLAY Ball speed through the air will feel normal with a normal bounce. Air density 1.199 kg/m³ (0% vs a mild sea-level day) · calculated, not estimated by AI STRINGS FOR THIS EVENT Rough guide For this event, keep your usual 22.5 kg · 50 lb. Probe Racket, mains. If the crosses are strung differently, change them by the same amount. The air is close to a mild day at sea level: no change for it. The surface is not recorded, or there is no rule for it, so nothing was adjusted for it. Air: from the weather forecast. Prepare for this match A model reads the conditions above and recent training, and suggests tactics, warm-up and",
+      "entries": 1,
+      "shot": "shots/probe-player-tournament.jpg"
+    },
+    {
+      "name": "linked parent opens Finance and waits 20 s",
+      "ok": true,
+      "notes": [],
+      "apiCalls": 3,
+      "denied": [
+        "403 /api/players/cmy1t4g460001y9vrql4a08sq/finance",
+        "403 /api/players/cmy1t4g460001y9vrql4a08sq/finance/summary",
+        "403 /api/players/cmy1t4g460001y9vrql4a08sq/finance"
+      ],
+      "console": [
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+      ],
+      "screen": "Finance Read-only Money in and out for the season: costs, prize money and support, against a budget. No access to this player's finances Only Probeplayer can share this. Ask them to sign in, open Finance, choose the Access tab, pick “View” next to your name and press Grant.",
+      "skeletons": 0,
+      "shot": "shots/probe-parent-finance-after-20s.jpg"
+    },
+    {
+      "name": "player grants the parent finance access, parent reloads Finance",
+      "ok": true,
+      "notes": [],
+      "screen": "Finance Read-only Money in and out for the season: costs, prize money and support, against a budget. You have read-only access. You can view but not edit any data. Overview Entries Budget Insights Season 2026 · 2026-01-01 to 2026-12-31 €0 Income €47 Costs -€47 Net Entry fees · €47",
+      "shot": "shots/probe-parent-finance-granted.jpg"
+    }
+  ]
+}

@@ -1,0 +1,6771 @@
+{
+  "total": 712,
+  "bad": 2,
+  "results": [
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/health",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/auth/signup-policy",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/me/profile",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/me/onboarding",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/me/player-profile",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/me/calendar-preferences",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/notifications",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/notification-preferences",
+      "status": 200,
+      "ms": 8,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/push/public-key",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/connections",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/users/directory",
+      "status": 200,
+      "ms": 22,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/users/directory?publicId=TAI-P-001",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/countries",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/hidden-tournaments",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/ai/status",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/ai/usage",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/tournaments",
+      "status": 200,
+      "ms": 125,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/tournaments?page=1&pageSize=20",
+      "status": 200,
+      "ms": 93,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/tournaments/facets",
+      "status": 200,
+      "ms": 11,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/tournaments/scope",
+      "status": 200,
+      "ms": 18,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/tournaments/utr-events-413118",
+      "status": 404,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/tournaments/utr-events-413118/conditions",
+      "status": 200,
+      "ms": 153,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/player-tournaments",
+      "status": 200,
+      "ms": 11,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/catalogue",
+      "status": 200,
+      "ms": 13,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/catalogue/facets",
+      "status": 200,
+      "ms": 10,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/catalogue/prod-adidas-adizero-ubersonic-4-1",
+      "status": 200,
+      "ms": 8,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/trainings",
+      "status": 200,
+      "ms": 9,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/trainings/t-seed-2",
+      "status": 200,
+      "ms": 7,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/calendar/events",
+      "status": 200,
+      "ms": 8,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/calendar/events/cal-1",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/training-requests",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/training-requests/treq-1",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/training-plans",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/teams",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/opponents",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/coach/players",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/academies/assigned-players",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/academies/mine",
+      "status": 200,
+      "ms": 10,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/academies/acad-1",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/academies/acad-1/load",
+      "status": 403,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/parent/children",
+      "status": 403,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/parent/children/p1/trainings",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/focus",
+      "status": 200,
+      "ms": 9,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/briefing",
+      "status": 403,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts",
+      "status": 200,
+      "ms": 8,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts?matches=1",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts?matches=20",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts?matches=0",
+      "status": 400,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts?matches=abc",
+      "status": 400,
+      "ms": 2,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts?matches=100000",
+      "status": 400,
+      "ms": 2,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/no-such-player/focus",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/no-such-player/briefing",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/no-such-player/match-facts",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "POST",
+      "path": "/api/players/p1/briefing/writeup",
+      "status": 403,
+      "ms": 7,
+      "verdict": "ok",
+      "label": "AI write-up",
+      "expect": "any",
+      "body": {
+        "language": "en"
+      }
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/matches",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/matches?playerId=p1&limit=5",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/matches/stats?playerId=p1&recent=5",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/matches/stats/trends?playerId=p1",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/matches/stats",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/matches/stats/trends",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/matches/match-seed-2",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/matches/match-seed-2/issues",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/matches/match-seed-2/issues/summary",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/match-issues/summary",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/finance",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/finance/summary",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/finance/expenses",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/finance/budget",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/finance/insights?window=month",
+      "status": 200,
+      "ms": 7,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/finance/insights?window=season",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/finance/insights?window=year",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/finance/access",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/home-country",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/string-setups",
+      "status": 200,
+      "ms": 7,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/equipment",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/recommendations/strings",
+      "status": 200,
+      "ms": 15,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/recommendations/tournaments",
+      "status": 200,
+      "ms": 50,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/recommendations/money",
+      "status": 200,
+      "ms": 7,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/photo",
+      "status": 404,
+      "ms": 11,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/health",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/auth/signup-policy",
+      "status": 200,
+      "ms": 2,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/me/profile",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/me/onboarding",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/me/player-profile",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/me/calendar-preferences",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/notifications",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/notification-preferences",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/push/public-key",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/connections",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/users/directory",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/users/directory?publicId=TAI-P-001",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/countries",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/hidden-tournaments",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/ai/status",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/ai/usage",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/tournaments",
+      "status": 200,
+      "ms": 93,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/tournaments?page=1&pageSize=20",
+      "status": 200,
+      "ms": 89,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/tournaments/facets",
+      "status": 200,
+      "ms": 9,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/tournaments/scope",
+      "status": 200,
+      "ms": 7,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/tournaments/utr-events-413118",
+      "status": 404,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/tournaments/utr-events-413118/conditions",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/player-tournaments",
+      "status": 200,
+      "ms": 8,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/catalogue",
+      "status": 200,
+      "ms": 8,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/catalogue/facets",
+      "status": 200,
+      "ms": 8,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/catalogue/prod-adidas-adizero-ubersonic-4-1",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/trainings",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/trainings/t-seed-2",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/calendar/events",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/calendar/events/cal-1",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/training-requests",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/training-requests/treq-1",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/training-plans",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/teams",
+      "status": 200,
+      "ms": 8,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/teams/team-1",
+      "status": 200,
+      "ms": 8,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/teams/team-1/overview",
+      "status": 200,
+      "ms": 12,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/opponents",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/opponents/opp-seed-1",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/coach/players",
+      "status": 200,
+      "ms": 9,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/academies/assigned-players",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/academies/mine",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/academies/acad-1",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/academies/acad-1/load",
+      "status": 200,
+      "ms": 7,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/parent/children",
+      "status": 403,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/parent/children/p1/trainings",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/focus",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/briefing",
+      "status": 200,
+      "ms": 9,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/c1/focus",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/c1/briefing",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/c1/match-facts",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts?matches=1",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts?matches=20",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts?matches=0",
+      "status": 400,
+      "ms": 2,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts?matches=abc",
+      "status": 400,
+      "ms": 2,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts?matches=100000",
+      "status": 400,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/no-such-player/focus",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/no-such-player/briefing",
+      "status": 403,
+      "ms": 7,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/no-such-player/match-facts",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "POST",
+      "path": "/api/players/p1/briefing/writeup",
+      "status": 503,
+      "ms": 8,
+      "verdict": "ok",
+      "label": "AI write-up",
+      "expect": "any",
+      "body": {
+        "language": "en"
+      }
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/matches",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/matches?playerId=p1&limit=5",
+      "status": 200,
+      "ms": 7,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/matches/stats?playerId=p1&recent=5",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/matches/stats/trends?playerId=p1",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/matches/match-seed-1",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/matches/match-seed-1/issues",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/matches/match-seed-1/issues/summary",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/match-issues/summary",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/finance",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/finance/summary",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/finance/expenses",
+      "status": 200,
+      "ms": 8,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/finance/budget",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/finance/insights?window=month",
+      "status": 200,
+      "ms": 8,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/finance/insights?window=season",
+      "status": 200,
+      "ms": 8,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/finance/insights?window=year",
+      "status": 200,
+      "ms": 7,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/finance/access",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/home-country",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/string-setups",
+      "status": 200,
+      "ms": 9,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/equipment",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/recommendations/strings",
+      "status": 200,
+      "ms": 12,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/recommendations/tournaments",
+      "status": 200,
+      "ms": 51,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/recommendations/money",
+      "status": 403,
+      "ms": 7,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/photo",
+      "status": 404,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/health",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/auth/signup-policy",
+      "status": 200,
+      "ms": 2,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/me/profile",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/me/onboarding",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/me/player-profile",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/me/calendar-preferences",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/notifications",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/notification-preferences",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/push/public-key",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/connections",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/users/directory",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/users/directory?publicId=TAI-P-001",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/countries",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/hidden-tournaments",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/ai/status",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/ai/usage",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/tournaments",
+      "status": 200,
+      "ms": 85,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/tournaments?page=1&pageSize=20",
+      "status": 200,
+      "ms": 88,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/tournaments/facets",
+      "status": 200,
+      "ms": 10,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/tournaments/scope",
+      "status": 200,
+      "ms": 7,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/tournaments/utr-events-413118",
+      "status": 404,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/tournaments/utr-events-413118/conditions",
+      "status": 200,
+      "ms": 7,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/player-tournaments",
+      "status": 200,
+      "ms": 8,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/catalogue",
+      "status": 200,
+      "ms": 7,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/catalogue/facets",
+      "status": 200,
+      "ms": 7,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/catalogue/prod-adidas-adizero-ubersonic-4-1",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/trainings",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/calendar/events",
+      "status": 200,
+      "ms": 7,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/calendar/events/cal-1",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/training-requests",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/training-plans",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/teams",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/opponents",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/coach/players",
+      "status": 403,
+      "ms": 2,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/academies/assigned-players",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/academies/mine",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/academies/acad-1",
+      "status": 403,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/academies/acad-1/load",
+      "status": 403,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/parent/children",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/parent/children/p1/trainings",
+      "status": 200,
+      "ms": 8,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/focus",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/briefing",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/o1/focus",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/o1/briefing",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/o1/match-facts",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts?matches=1",
+      "status": 403,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts?matches=20",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts?matches=0",
+      "status": 400,
+      "ms": 2,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts?matches=abc",
+      "status": 400,
+      "ms": 2,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts?matches=100000",
+      "status": 400,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/no-such-player/focus",
+      "status": 403,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/no-such-player/briefing",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/no-such-player/match-facts",
+      "status": 403,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "POST",
+      "path": "/api/players/p1/briefing/writeup",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "label": "AI write-up",
+      "expect": "any",
+      "body": {
+        "language": "en"
+      }
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/matches",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/matches?playerId=p1&limit=5",
+      "status": 200,
+      "ms": 9,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/matches/stats?playerId=p1&recent=5",
+      "status": 200,
+      "ms": 8,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/matches/stats/trends?playerId=p1",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/matches/match-seed-1",
+      "status": 200,
+      "ms": 8,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/matches/match-seed-1/issues",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/matches/match-seed-1/issues/summary",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/match-issues/summary",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/finance",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/finance/summary",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/finance/expenses",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/finance/budget",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/finance/insights?window=month",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/finance/insights?window=season",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/finance/insights?window=year",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/finance/access",
+      "status": 403,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/home-country",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/string-setups",
+      "status": 200,
+      "ms": 9,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/equipment",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/recommendations/strings",
+      "status": 200,
+      "ms": 13,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/recommendations/tournaments",
+      "status": 200,
+      "ms": 50,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/recommendations/money",
+      "status": 200,
+      "ms": 7,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/photo",
+      "status": 404,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/health",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/auth/signup-policy",
+      "status": 200,
+      "ms": 2,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/me/profile",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/me/onboarding",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/me/player-profile",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/me/calendar-preferences",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/notifications",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/notification-preferences",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/push/public-key",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/connections",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/users/directory",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/users/directory?publicId=TAI-P-001",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/countries",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/hidden-tournaments",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/ai/status",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/ai/usage",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/tournaments",
+      "status": 200,
+      "ms": 92,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/tournaments?page=1&pageSize=20",
+      "status": 200,
+      "ms": 88,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/tournaments/facets",
+      "status": 200,
+      "ms": 10,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/tournaments/scope",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/tournaments/utr-events-413118",
+      "status": 404,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/tournaments/utr-events-413118/conditions",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/player-tournaments",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/catalogue",
+      "status": 200,
+      "ms": 7,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/catalogue/facets",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/catalogue/prod-adidas-adizero-ubersonic-4-1",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/trainings",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/calendar/events",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/training-requests",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/training-plans",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/teams",
+      "status": 200,
+      "ms": 2,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/opponents",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/coach/players",
+      "status": 403,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/academies/assigned-players",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/academies/mine",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/academies/acad-1",
+      "status": 403,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/academies/acad-1/load",
+      "status": 403,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/parent/children",
+      "status": 403,
+      "ms": 2,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/parent/children/p1/trainings",
+      "status": 403,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/focus",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/briefing",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/a1/focus",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/a1/briefing",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/a1/match-facts",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts?matches=1",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts?matches=20",
+      "status": 403,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts?matches=0",
+      "status": 400,
+      "ms": 2,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts?matches=abc",
+      "status": 400,
+      "ms": 2,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts?matches=100000",
+      "status": 400,
+      "ms": 2,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/no-such-player/focus",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/no-such-player/briefing",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/no-such-player/match-facts",
+      "status": 403,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "POST",
+      "path": "/api/players/p1/briefing/writeup",
+      "status": 403,
+      "ms": 9,
+      "verdict": "ok",
+      "label": "AI write-up",
+      "expect": "any",
+      "body": {
+        "language": "en"
+      }
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/matches",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/matches?playerId=p1&limit=5",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/matches/stats?playerId=p1&recent=5",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/matches/stats/trends?playerId=p1",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/matches/match-seed-1",
+      "status": 404,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/matches/match-seed-1/issues",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/matches/match-seed-1/issues/summary",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/match-issues/summary",
+      "status": 403,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/finance",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/finance/summary",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/finance/expenses",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/finance/budget",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/finance/insights?window=month",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/finance/insights?window=season",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/finance/insights?window=year",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/finance/access",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/home-country",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/string-setups",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/equipment",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/recommendations/strings",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/recommendations/tournaments",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/recommendations/money",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/photo",
+      "status": 403,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "POST",
+      "path": "/api/trainings",
+      "status": 201,
+      "ms": 19,
+      "verdict": "ok",
+      "label": "create training",
+      "expect": "2xx",
+      "body": {
+        "title": "E2E session",
+        "trainingType": "individual",
+        "playerIds": [
+          "p1"
+        ],
+        "startDate": "2026-12-24T13:53:34.647Z",
+        "endDate": "2026-12-24T14:53:34.647Z",
+        "location": "Court 1",
+        "goal": "serve",
+        "intensity": "medium",
+        "coachNotes": "private",
+        "blocks": [
+          {
+            "kind": "warmup",
+            "title": "Warm up",
+            "minutes": 10
+          }
+        ]
+      }
+    },
+    {
+      "role": "coach",
+      "method": "PATCH",
+      "path": "/api/trainings/cmy1swcvz000agww7421cwun9",
+      "status": 200,
+      "ms": 18,
+      "verdict": "ok",
+      "label": "edit training",
+      "expect": "2xx",
+      "body": {
+        "title": "E2E session edited"
+      }
+    },
+    {
+      "role": "coach",
+      "method": "PATCH",
+      "path": "/api/trainings/cmy1swcvz000agww7421cwun9/attendance",
+      "status": 200,
+      "ms": 15,
+      "verdict": "ok",
+      "label": "attendance",
+      "expect": "2xx",
+      "body": {
+        "marks": [
+          {
+            "playerId": "p1",
+            "status": "present"
+          }
+        ]
+      }
+    },
+    {
+      "role": "player",
+      "method": "PATCH",
+      "path": "/api/trainings/cmy1swcvz000agww7421cwun9/feedback",
+      "status": 200,
+      "ms": 11,
+      "verdict": "ok",
+      "label": "player check-in",
+      "expect": "2xx",
+      "body": {
+        "feeling": "good",
+        "energyLevel": 4,
+        "tags": []
+      }
+    },
+    {
+      "role": "coach",
+      "method": "POST",
+      "path": "/api/trainings/cmy1swcvz000agww7421cwun9/analysis",
+      "status": 200,
+      "ms": 13,
+      "verdict": "ok",
+      "label": "analysis",
+      "expect": "2xx",
+      "body": {
+        "summary": "ok"
+      }
+    },
+    {
+      "role": "coach",
+      "method": "POST",
+      "path": "/api/trainings/cmy1swcvz000agww7421cwun9/duplicate",
+      "status": 201,
+      "ms": 13,
+      "verdict": "ok",
+      "label": "duplicate training",
+      "expect": "2xx",
+      "body": {
+        "startDate": "2026-12-26T16:53:34.723Z"
+      }
+    },
+    {
+      "role": "coach",
+      "method": "DELETE",
+      "path": "/api/trainings/cmy1swcvz000agww7421cwun9",
+      "status": 409,
+      "ms": 11,
+      "verdict": "unexpected-4xx",
+      "label": "delete training",
+      "expect": "2xx",
+      "response": "{\"message\":\"The register has been taken for this session, so it cannot be deleted. Cancel it instead — that keeps the register and the notes.\"}"
+    },
+    {
+      "role": "coach",
+      "method": "POST",
+      "path": "/api/trainings",
+      "status": 201,
+      "ms": 21,
+      "verdict": "ok",
+      "label": "recurring training",
+      "expect": "2xx",
+      "body": {
+        "title": "E2E weekly",
+        "trainingType": "individual",
+        "playerIds": [
+          "p1"
+        ],
+        "startDate": "2026-12-25T16:53:34.747Z",
+        "endDate": "2026-12-25T17:53:34.747Z",
+        "recurrence": {
+          "freq": "weekly",
+          "byWeekday": [
+            5
+          ],
+          "until": "2027-01-23"
+        }
+      }
+    },
+    {
+      "role": "coach",
+      "method": "POST",
+      "path": "/api/calendar/events",
+      "status": 201,
+      "ms": 8,
+      "verdict": "ok",
+      "label": "create calendar event",
+      "expect": "2xx",
+      "body": {
+        "title": "E2E event",
+        "type": "training",
+        "startDate": "2026-12-25T16:53:34.768Z",
+        "endDate": "2026-12-25T17:53:34.768Z",
+        "playerId": "p1"
+      }
+    },
+    {
+      "role": "coach",
+      "method": "PATCH",
+      "path": "/api/calendar/events/cmy1swcza001fgww7pzan7bz6",
+      "status": 200,
+      "ms": 9,
+      "verdict": "ok",
+      "label": "edit calendar event",
+      "expect": "2xx",
+      "body": {
+        "title": "E2E event 2"
+      }
+    },
+    {
+      "role": "coach",
+      "method": "DELETE",
+      "path": "/api/calendar/events/cmy1swcza001fgww7pzan7bz6",
+      "status": 200,
+      "ms": 8,
+      "verdict": "ok",
+      "label": "delete calendar event",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "POST",
+      "path": "/api/training-requests",
+      "status": 201,
+      "ms": 10,
+      "verdict": "ok",
+      "label": "request training",
+      "expect": "2xx",
+      "body": {
+        "coachId": "c1",
+        "preferredDate": "2026-12-31",
+        "preferredStartTime": "10:00",
+        "preferredEndTime": "11:00",
+        "trainingType": "individual"
+      }
+    },
+    {
+      "role": "coach",
+      "method": "POST",
+      "path": "/api/training-requests/cmy1swczz001ngww78808jq6d/approve",
+      "status": 200,
+      "ms": 14,
+      "verdict": "ok",
+      "label": "approve training request",
+      "expect": "2xx",
+      "body": {}
+    },
+    {
+      "role": "player",
+      "method": "POST",
+      "path": "/api/training-requests",
+      "status": 201,
+      "ms": 9,
+      "verdict": "ok",
+      "label": "request training",
+      "expect": "2xx",
+      "body": {
+        "coachId": "c1",
+        "preferredDate": "2026-12-31",
+        "preferredStartTime": "10:00",
+        "preferredEndTime": "11:00",
+        "trainingType": "individual"
+      }
+    },
+    {
+      "role": "coach",
+      "method": "POST",
+      "path": "/api/training-requests/cmy1swd0m001vgww7wtfgjecb/reject",
+      "status": 200,
+      "ms": 10,
+      "verdict": "ok",
+      "label": "reject training request",
+      "expect": "2xx",
+      "body": {
+        "coachMessage": "no"
+      }
+    },
+    {
+      "role": "player",
+      "method": "POST",
+      "path": "/api/training-requests",
+      "status": 201,
+      "ms": 8,
+      "verdict": "ok",
+      "label": "request training",
+      "expect": "2xx",
+      "body": {
+        "coachId": "c1",
+        "preferredDate": "2026-12-31",
+        "preferredStartTime": "10:00",
+        "preferredEndTime": "11:00",
+        "trainingType": "individual"
+      }
+    },
+    {
+      "role": "coach",
+      "method": "POST",
+      "path": "/api/training-requests/cmy1swd150021gww7yz8mpzsz/reschedule",
+      "status": 200,
+      "ms": 10,
+      "verdict": "ok",
+      "label": "reschedule training request",
+      "expect": "2xx",
+      "body": {
+        "proposedDate": "2027-01-01",
+        "proposedStartTime": "10:00",
+        "proposedEndTime": "11:00"
+      }
+    },
+    {
+      "role": "player",
+      "method": "POST",
+      "path": "/api/training-requests",
+      "status": 201,
+      "ms": 8,
+      "verdict": "ok",
+      "label": "request training",
+      "expect": "2xx",
+      "body": {
+        "coachId": "c1",
+        "preferredDate": "2026-12-31",
+        "preferredStartTime": "10:00",
+        "preferredEndTime": "11:00",
+        "trainingType": "individual"
+      }
+    },
+    {
+      "role": "player",
+      "method": "POST",
+      "path": "/api/training-requests/cmy1swd1o0027gww75emggulx/cancel",
+      "status": 200,
+      "ms": 10,
+      "verdict": "ok",
+      "label": "cancel training request",
+      "expect": "2xx",
+      "body": {}
+    },
+    {
+      "role": "coach",
+      "method": "POST",
+      "path": "/api/training-plans",
+      "status": 201,
+      "ms": 10,
+      "verdict": "ok",
+      "label": "create training plan",
+      "expect": "2xx",
+      "body": {
+        "playerId": "p1",
+        "title": "E2E plan",
+        "weekOf": "2026-12-24",
+        "drills": [
+          {
+            "objective": "Serve",
+            "category": "technical",
+            "instructions": "Serve 50",
+            "successCriteria": "30 in"
+          }
+        ]
+      }
+    },
+    {
+      "role": "player",
+      "method": "PATCH",
+      "path": "/api/training-plans/cmy1swd25002cgww7q87mb4j0/drills/cmy1swd25002dgww7br58w4e8",
+      "status": 200,
+      "ms": 7,
+      "verdict": "ok",
+      "label": "tick a drill",
+      "expect": "2xx",
+      "body": {
+        "completionStatus": "done"
+      }
+    },
+    {
+      "role": "coach",
+      "method": "POST",
+      "path": "/api/sessions/propose",
+      "status": 422,
+      "ms": 20,
+      "verdict": "unexpected-4xx",
+      "label": "session builder: propose",
+      "expect": "2xx",
+      "body": {
+        "constraints": {
+          "totalMinutes": 90,
+          "players": 1,
+          "courts": 1,
+          "format": "singles",
+          "equipmentAvailable": [
+            "balls",
+            "cones",
+            "targets"
+          ]
+        },
+        "playerIds": [
+          "p1"
+        ],
+        "includeReviewed": true
+      },
+      "response": "{\"message\":\"The eligible drills cannot be stretched or shortened to 90 minutes within ±5 % (closest: 15).\",\"code\":\"time_budget_unfit\"}"
+    },
+    {
+      "role": "coach",
+      "method": "INFO",
+      "path": "/api/sessions/propose",
+      "status": 200,
+      "verdict": "ok",
+      "label": "session proposal shape",
+      "response": "null"
+    },
+    {
+      "role": "coach",
+      "method": "POST",
+      "path": "/api/teams",
+      "status": 201,
+      "ms": 8,
+      "verdict": "ok",
+      "label": "create team",
+      "expect": "2xx",
+      "body": {
+        "name": "E2E team"
+      }
+    },
+    {
+      "role": "coach",
+      "method": "POST",
+      "path": "/api/teams/cmy1swd36002fgww72ukwuuqk/members",
+      "status": 200,
+      "ms": 18,
+      "verdict": "ok",
+      "label": "add team member",
+      "expect": "2xx",
+      "body": {
+        "playerUserIds": [
+          "p1"
+        ]
+      }
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/teams/cmy1swd36002fgww72ukwuuqk/overview",
+      "status": 200,
+      "ms": 13,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "coach",
+      "method": "PATCH",
+      "path": "/api/teams/cmy1swd36002fgww72ukwuuqk",
+      "status": 200,
+      "ms": 12,
+      "verdict": "ok",
+      "label": "rename team",
+      "expect": "2xx",
+      "body": {
+        "name": "E2E team 2"
+      }
+    },
+    {
+      "role": "coach",
+      "method": "DELETE",
+      "path": "/api/teams/cmy1swd36002fgww72ukwuuqk/members/p1",
+      "status": 200,
+      "ms": 7,
+      "verdict": "ok",
+      "label": "remove team member",
+      "expect": "2xx"
+    },
+    {
+      "role": "coach",
+      "method": "DELETE",
+      "path": "/api/teams/cmy1swd36002fgww72ukwuuqk",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "label": "delete team",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "POST",
+      "path": "/api/opponents",
+      "status": 201,
+      "ms": 6,
+      "verdict": "ok",
+      "label": "create opponent",
+      "expect": "2xx",
+      "body": {
+        "firstName": "Syn",
+        "lastName": "Opponent"
+      }
+    },
+    {
+      "role": "player",
+      "method": "POST",
+      "path": "/api/matches",
+      "status": 201,
+      "ms": 10,
+      "verdict": "ok",
+      "label": "create match",
+      "expect": "2xx",
+      "body": {
+        "date": "2026-12-23",
+        "surface": "hard",
+        "indoorOutdoor": "outdoor",
+        "format": "best_of_3",
+        "result": "win",
+        "scoreSets": [
+          {
+            "player": 6,
+            "opponent": 2
+          }
+        ],
+        "opponentId": "cmy1swd4x002jgww7od6i18uz"
+      }
+    },
+    {
+      "role": "player",
+      "method": "PATCH",
+      "path": "/api/matches/cmy1swd54002lgww7e1l6yi4o",
+      "status": 200,
+      "ms": 9,
+      "verdict": "ok",
+      "label": "edit match",
+      "expect": "2xx",
+      "body": {
+        "competition": "E2E Cup"
+      }
+    },
+    {
+      "role": "player",
+      "method": "POST",
+      "path": "/api/matches/cmy1swd54002lgww7e1l6yi4o/issues",
+      "status": 201,
+      "ms": 9,
+      "verdict": "ok",
+      "label": "tag a match",
+      "expect": "2xx",
+      "body": {
+        "tag": "serve",
+        "note": "e2e"
+      }
+    },
+    {
+      "role": "player",
+      "method": "PATCH",
+      "path": "/api/match-issues/cmy1swd5o002ngww708wz0mpv",
+      "status": 200,
+      "ms": 7,
+      "verdict": "ok",
+      "label": "edit tag",
+      "expect": "2xx",
+      "body": {
+        "note": "edited"
+      }
+    },
+    {
+      "role": "player",
+      "method": "DELETE",
+      "path": "/api/match-issues/cmy1swd5o002ngww708wz0mpv",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "label": "delete tag",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "DELETE",
+      "path": "/api/matches/cmy1swd54002lgww7e1l6yi4o",
+      "status": 200,
+      "ms": 8,
+      "verdict": "ok",
+      "label": "delete match",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "PATCH",
+      "path": "/api/opponents/cmy1swd4x002jgww7od6i18uz",
+      "status": 200,
+      "ms": 7,
+      "verdict": "ok",
+      "label": "edit opponent",
+      "expect": "2xx",
+      "body": {
+        "weakestStroke": "backhand"
+      }
+    },
+    {
+      "role": "player",
+      "method": "DELETE",
+      "path": "/api/opponents/cmy1swd4x002jgww7od6i18uz",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "label": "delete opponent",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "POST",
+      "path": "/api/players/p1/equipment",
+      "status": 201,
+      "ms": 6,
+      "verdict": "ok",
+      "label": "add equipment",
+      "expect": "2xx",
+      "body": {
+        "category": "racket",
+        "name": "E2E racket"
+      }
+    },
+    {
+      "role": "player",
+      "method": "PATCH",
+      "path": "/api/equipment/cmy1swd6t002pgww7fskaw2y9",
+      "status": 200,
+      "ms": 8,
+      "verdict": "ok",
+      "label": "edit equipment",
+      "expect": "2xx",
+      "body": {
+        "condition": "good"
+      }
+    },
+    {
+      "role": "player",
+      "method": "POST",
+      "path": "/api/players/p1/string-setups",
+      "status": 201,
+      "ms": 9,
+      "verdict": "ok",
+      "label": "add string job",
+      "expect": "2xx",
+      "body": {
+        "racketItemId": "cmy1swd6t002pgww7fskaw2y9",
+        "mainsCustomName": "Syn string",
+        "tensionMainsKg": 23,
+        "strungAt": "2026-12-23"
+      }
+    },
+    {
+      "role": "player",
+      "method": "PATCH",
+      "path": "/api/string-setups/cmy1swd78002sgww7xmdhy9f0",
+      "status": 200,
+      "ms": 8,
+      "verdict": "ok",
+      "label": "edit string job",
+      "expect": "2xx",
+      "body": {
+        "hoursPlayed": 3
+      }
+    },
+    {
+      "role": "player",
+      "method": "DELETE",
+      "path": "/api/string-setups/cmy1swd78002sgww7xmdhy9f0",
+      "status": 200,
+      "ms": 7,
+      "verdict": "ok",
+      "label": "delete string job",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "DELETE",
+      "path": "/api/equipment/cmy1swd6t002pgww7fskaw2y9",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "label": "delete equipment",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "POST",
+      "path": "/api/players/p1/finance",
+      "status": 201,
+      "ms": 7,
+      "verdict": "ok",
+      "label": "add expense",
+      "expect": "2xx",
+      "body": {
+        "category": "stringing",
+        "description": "E2E",
+        "amount": 20,
+        "date": "2026-12-24"
+      }
+    },
+    {
+      "role": "player",
+      "method": "PATCH",
+      "path": "/api/finance/cmy1swd81002vgww7ggkwvi76",
+      "status": 200,
+      "ms": 8,
+      "verdict": "ok",
+      "label": "edit expense",
+      "expect": "2xx",
+      "body": {
+        "amount": 21
+      }
+    },
+    {
+      "role": "player",
+      "method": "DELETE",
+      "path": "/api/finance/cmy1swd81002vgww7ggkwvi76",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "label": "delete expense",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "PUT",
+      "path": "/api/players/p1/finance/budget",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "label": "set budget",
+      "expect": "2xx",
+      "body": {
+        "lines": {
+          "coaching": 1000
+        }
+      }
+    },
+    {
+      "role": "player",
+      "method": "PUT",
+      "path": "/api/players/p1/finance/access/o1",
+      "status": 200,
+      "ms": 10,
+      "verdict": "ok",
+      "label": "grant finance access (level=view)",
+      "expect": "2xx",
+      "body": {
+        "level": "view"
+      }
+    },
+    {
+      "role": "player",
+      "method": "DELETE",
+      "path": "/api/players/p1/finance/access/o1",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "label": "remove finance access",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "PUT",
+      "path": "/api/players/p1/home-country",
+      "status": 200,
+      "ms": 8,
+      "verdict": "ok",
+      "label": "home country",
+      "expect": "2xx",
+      "body": {
+        "homeCountry": "ES"
+      }
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/tournaments",
+      "status": 200,
+      "ms": 87,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "POST",
+      "path": "/api/player-tournaments",
+      "status": 201,
+      "ms": 12,
+      "verdict": "ok",
+      "label": "plan a tournament",
+      "expect": "2xx",
+      "body": {
+        "tournamentId": "utr-events-413118",
+        "playerId": "p1",
+        "status": "planned"
+      }
+    },
+    {
+      "role": "player",
+      "method": "PATCH",
+      "path": "/api/player-tournaments/cmy1swdbx0037gww78ciagtmq",
+      "status": 200,
+      "ms": 12,
+      "verdict": "ok",
+      "label": "change tournament status",
+      "expect": "2xx",
+      "body": {
+        "status": "registered"
+      }
+    },
+    {
+      "role": "player",
+      "method": "DELETE",
+      "path": "/api/player-tournaments/cmy1swdbx0037gww78ciagtmq",
+      "status": 200,
+      "ms": 7,
+      "verdict": "ok",
+      "label": "remove tournament entry",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "POST",
+      "path": "/api/hidden-tournaments",
+      "status": 201,
+      "ms": 8,
+      "verdict": "ok",
+      "label": "hide tournament",
+      "expect": "2xx",
+      "body": {
+        "tournamentId": "utr-events-413118"
+      }
+    },
+    {
+      "role": "player",
+      "method": "DELETE",
+      "path": "/api/hidden-tournaments/utr-events-413118",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "label": "unhide tournament",
+      "expect": "2xx"
+    },
+    {
+      "role": "coach",
+      "method": "POST",
+      "path": "/api/tournaments",
+      "status": 201,
+      "ms": 7,
+      "verdict": "ok",
+      "label": "coach adds a tournament",
+      "expect": "2xx",
+      "body": {
+        "name": "E2E Local Open",
+        "city": "Linares",
+        "country": "ES",
+        "startDate": "2027-01-13",
+        "endDate": "2027-01-15",
+        "surface": "Clay",
+        "indoorOutdoor": "outdoor",
+        "level": "local",
+        "category": "U18"
+      }
+    },
+    {
+      "role": "player",
+      "method": "PATCH",
+      "path": "/api/me/profile",
+      "status": 200,
+      "ms": 8,
+      "verdict": "ok",
+      "label": "edit profile",
+      "expect": "2xx",
+      "body": {
+        "firstName": "Alex"
+      }
+    },
+    {
+      "role": "player",
+      "method": "PUT",
+      "path": "/api/me/onboarding",
+      "status": 200,
+      "ms": 8,
+      "verdict": "ok",
+      "label": "save onboarding",
+      "expect": "2xx",
+      "body": {
+        "answers": {
+          "playingLevel": "advanced"
+        }
+      }
+    },
+    {
+      "role": "player",
+      "method": "PUT",
+      "path": "/api/me/calendar-preferences",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "label": "calendar preferences",
+      "expect": "2xx",
+      "body": {
+        "federations": []
+      }
+    },
+    {
+      "role": "player",
+      "method": "PUT",
+      "path": "/api/notification-preferences",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "label": "notification preferences",
+      "expect": "2xx",
+      "body": {
+        "emailEnabled": true
+      }
+    },
+    {
+      "role": "player",
+      "method": "PATCH",
+      "path": "/api/notifications/read-all",
+      "status": 200,
+      "ms": 7,
+      "verdict": "ok",
+      "label": "mark all read",
+      "expect": "2xx",
+      "body": {}
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/notifications",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "PATCH",
+      "path": "/api/notifications/cmy1swd1i0025gww7dvldf6dr/archive",
+      "status": 200,
+      "ms": 8,
+      "verdict": "ok",
+      "label": "archive notification",
+      "expect": "2xx",
+      "body": {}
+    },
+    {
+      "role": "player",
+      "method": "PATCH",
+      "path": "/api/notifications/cmy1swd1i0025gww7dvldf6dr/unarchive",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "label": "unarchive notification",
+      "expect": "2xx",
+      "body": {}
+    },
+    {
+      "role": "player",
+      "method": "DELETE",
+      "path": "/api/notifications/cmy1swd1i0025gww7dvldf6dr",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "label": "delete notification",
+      "expect": "2xx"
+    },
+    {
+      "role": "admin",
+      "method": "POST",
+      "path": "/api/academies",
+      "status": 201,
+      "ms": 9,
+      "verdict": "ok",
+      "label": "admin creates academy",
+      "expect": "2xx",
+      "body": {
+        "name": "E2E Admin Academy"
+      }
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/health",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/auth/signup-policy",
+      "status": 200,
+      "ms": 1,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/me/profile",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/me/onboarding",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/me/player-profile",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/me/calendar-preferences",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/notifications",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/notification-preferences",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/push/public-key",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/connections",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/users/directory",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/users/directory?publicId=TAI-P-001",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/countries",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/hidden-tournaments",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/ai/status",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/ai/usage",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/tournaments",
+      "status": 200,
+      "ms": 92,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/tournaments?page=1&pageSize=20",
+      "status": 200,
+      "ms": 80,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/tournaments/facets",
+      "status": 200,
+      "ms": 8,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/tournaments/scope",
+      "status": 200,
+      "ms": 8,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/tournaments/utr-events-413118",
+      "status": 404,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/tournaments/utr-events-413118/conditions",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/player-tournaments",
+      "status": 200,
+      "ms": 7,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/catalogue",
+      "status": 200,
+      "ms": 7,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/catalogue/facets",
+      "status": 200,
+      "ms": 7,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/catalogue/prod-adidas-adizero-ubersonic-4-1",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/trainings",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/trainings/cmy1swcyt001agww7kv49xqbe",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/calendar/events",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/calendar/events/cal-1",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/training-requests",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/training-requests/cmy1swd1o0027gww75emggulx",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/training-plans",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/training-plans/cmy1swd25002cgww7q87mb4j0",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/teams",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/opponents",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/coach/players",
+      "status": 403,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/academies/assigned-players",
+      "status": 200,
+      "ms": 2,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/academies/mine",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/academies/acad-1",
+      "status": 403,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/academies/acad-1/load",
+      "status": 403,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/parent/children",
+      "status": 403,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/parent/children/p1/trainings",
+      "status": 403,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/focus",
+      "status": 200,
+      "ms": 7,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/briefing",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts?matches=1",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts?matches=20",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts?matches=0",
+      "status": 400,
+      "ms": 2,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts?matches=abc",
+      "status": 400,
+      "ms": 2,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts?matches=100000",
+      "status": 400,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/no-such-player/focus",
+      "status": 403,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/no-such-player/briefing",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/no-such-player/match-facts",
+      "status": 403,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "POST",
+      "path": "/api/players/p1/briefing/writeup",
+      "status": 403,
+      "ms": 6,
+      "verdict": "ok",
+      "label": "AI write-up",
+      "expect": "any",
+      "body": {
+        "language": "en"
+      }
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/matches",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/matches?playerId=p1&limit=5",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/matches/stats?playerId=p1&recent=5",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/matches/stats/trends?playerId=p1",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/matches/stats",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/matches/stats/trends",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/matches/match-seed-2",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/matches/match-seed-2/issues",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/matches/match-seed-2/issues/summary",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/match-issues/summary",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/finance",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/finance/summary",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/finance/expenses",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/finance/budget",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/finance/insights?window=month",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/finance/insights?window=season",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/finance/insights?window=year",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/finance/access",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/home-country",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/string-setups",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/equipment",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/recommendations/strings",
+      "status": 200,
+      "ms": 10,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/recommendations/tournaments",
+      "status": 200,
+      "ms": 42,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/recommendations/money",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "player",
+      "method": "GET",
+      "path": "/api/players/p1/photo",
+      "status": 404,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/health",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/auth/signup-policy",
+      "status": 200,
+      "ms": 2,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/me/profile",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/me/onboarding",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/me/player-profile",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/me/calendar-preferences",
+      "status": 200,
+      "ms": 2,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/notifications",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/notification-preferences",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/push/public-key",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/connections",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/users/directory",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/users/directory?publicId=TAI-P-001",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/countries",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/hidden-tournaments",
+      "status": 200,
+      "ms": 2,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/ai/status",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/ai/usage",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/tournaments",
+      "status": 200,
+      "ms": 91,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/tournaments?page=1&pageSize=20",
+      "status": 200,
+      "ms": 89,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/tournaments/facets",
+      "status": 200,
+      "ms": 8,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/tournaments/scope",
+      "status": 200,
+      "ms": 8,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/tournaments/utr-events-413118",
+      "status": 404,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/tournaments/utr-events-413118/conditions",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/player-tournaments",
+      "status": 200,
+      "ms": 9,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/catalogue",
+      "status": 200,
+      "ms": 7,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/catalogue/facets",
+      "status": 200,
+      "ms": 8,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/catalogue/prod-adidas-adizero-ubersonic-4-1",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/trainings",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/trainings/cmy1swcyt001agww7kv49xqbe",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/calendar/events",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/calendar/events/cal-1",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/training-requests",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/training-requests/cmy1swd1o0027gww75emggulx",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/training-plans",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/training-plans/cmy1swd25002cgww7q87mb4j0",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/teams",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/teams/team-1",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/teams/team-1/overview",
+      "status": 200,
+      "ms": 11,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/opponents",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/opponents/opp-seed-1",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/coach/players",
+      "status": 200,
+      "ms": 8,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/academies/assigned-players",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/academies/mine",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/academies/acad-1",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/academies/acad-1/load",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/parent/children",
+      "status": 403,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/parent/children/p1/trainings",
+      "status": 403,
+      "ms": 2,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/focus",
+      "status": 403,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/briefing",
+      "status": 200,
+      "ms": 8,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/c1/focus",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/c1/briefing",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/c1/match-facts",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts?matches=1",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts?matches=20",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts?matches=0",
+      "status": 400,
+      "ms": 2,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts?matches=abc",
+      "status": 400,
+      "ms": 2,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts?matches=100000",
+      "status": 400,
+      "ms": 2,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/no-such-player/focus",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/no-such-player/briefing",
+      "status": 403,
+      "ms": 7,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/no-such-player/match-facts",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "POST",
+      "path": "/api/players/p1/briefing/writeup",
+      "status": 503,
+      "ms": 7,
+      "verdict": "ok",
+      "label": "AI write-up",
+      "expect": "any",
+      "body": {
+        "language": "en"
+      }
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/matches",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/matches?playerId=p1&limit=5",
+      "status": 200,
+      "ms": 7,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/matches/stats?playerId=p1&recent=5",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/matches/stats/trends?playerId=p1",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/matches/match-seed-1",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/matches/match-seed-1/issues",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/matches/match-seed-1/issues/summary",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/match-issues/summary",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/finance",
+      "status": 403,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/finance/summary",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/finance/expenses",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/finance/budget",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/finance/insights?window=month",
+      "status": 200,
+      "ms": 7,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/finance/insights?window=season",
+      "status": 200,
+      "ms": 7,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/finance/insights?window=year",
+      "status": 200,
+      "ms": 7,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/finance/access",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/home-country",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/string-setups",
+      "status": 200,
+      "ms": 8,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/equipment",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/recommendations/strings",
+      "status": 200,
+      "ms": 11,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/recommendations/tournaments",
+      "status": 200,
+      "ms": 46,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/recommendations/money",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "coach",
+      "method": "GET",
+      "path": "/api/players/p1/photo",
+      "status": 404,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/health",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/auth/signup-policy",
+      "status": 200,
+      "ms": 1,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/me/profile",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/me/onboarding",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/me/player-profile",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/me/calendar-preferences",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/notifications",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/notification-preferences",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/push/public-key",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/connections",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/users/directory",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/users/directory?publicId=TAI-P-001",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/countries",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/hidden-tournaments",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/ai/status",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/ai/usage",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/tournaments",
+      "status": 200,
+      "ms": 89,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/tournaments?page=1&pageSize=20",
+      "status": 200,
+      "ms": 87,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/tournaments/facets",
+      "status": 200,
+      "ms": 9,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/tournaments/scope",
+      "status": 200,
+      "ms": 8,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/tournaments/utr-events-413118",
+      "status": 404,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/tournaments/utr-events-413118/conditions",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/player-tournaments",
+      "status": 200,
+      "ms": 7,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/catalogue",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/catalogue/facets",
+      "status": 200,
+      "ms": 7,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/catalogue/prod-adidas-adizero-ubersonic-4-1",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/trainings",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/calendar/events",
+      "status": 200,
+      "ms": 7,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/calendar/events/cal-1",
+      "status": 200,
+      "ms": 7,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/training-requests",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/training-plans",
+      "status": 200,
+      "ms": 7,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/teams",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/opponents",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/coach/players",
+      "status": 403,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/academies/assigned-players",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/academies/mine",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/academies/acad-1",
+      "status": 403,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/academies/acad-1/load",
+      "status": 403,
+      "ms": 2,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/parent/children",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/parent/children/p1/trainings",
+      "status": 200,
+      "ms": 7,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/focus",
+      "status": 403,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/briefing",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/o1/focus",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/o1/briefing",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/o1/match-facts",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts?matches=1",
+      "status": 403,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts?matches=20",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts?matches=0",
+      "status": 400,
+      "ms": 2,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts?matches=abc",
+      "status": 400,
+      "ms": 2,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts?matches=100000",
+      "status": 400,
+      "ms": 2,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/no-such-player/focus",
+      "status": 403,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/no-such-player/briefing",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/no-such-player/match-facts",
+      "status": 403,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "POST",
+      "path": "/api/players/p1/briefing/writeup",
+      "status": 403,
+      "ms": 3,
+      "verdict": "ok",
+      "label": "AI write-up",
+      "expect": "any",
+      "body": {
+        "language": "en"
+      }
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/matches",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/matches?playerId=p1&limit=5",
+      "status": 200,
+      "ms": 8,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/matches/stats?playerId=p1&recent=5",
+      "status": 200,
+      "ms": 8,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/matches/stats/trends?playerId=p1",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/matches/match-seed-1",
+      "status": 200,
+      "ms": 7,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/matches/match-seed-1/issues",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/matches/match-seed-1/issues/summary",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/match-issues/summary",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/finance",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/finance/summary",
+      "status": 403,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/finance/expenses",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/finance/budget",
+      "status": 403,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/finance/insights?window=month",
+      "status": 403,
+      "ms": 11,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/finance/insights?window=season",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/finance/insights?window=year",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/finance/access",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/home-country",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/string-setups",
+      "status": 200,
+      "ms": 10,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/equipment",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/recommendations/strings",
+      "status": 200,
+      "ms": 13,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/recommendations/tournaments",
+      "status": 200,
+      "ms": 45,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/recommendations/money",
+      "status": 200,
+      "ms": 8,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "parent",
+      "method": "GET",
+      "path": "/api/players/p1/photo",
+      "status": 404,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/health",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/auth/signup-policy",
+      "status": 200,
+      "ms": 1,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/me/profile",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/me/onboarding",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/me/player-profile",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/me/calendar-preferences",
+      "status": 200,
+      "ms": 2,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/notifications",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/notification-preferences",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/push/public-key",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/connections",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/users/directory",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/users/directory?publicId=TAI-P-001",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/countries",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/hidden-tournaments",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/ai/status",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/ai/usage",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/tournaments",
+      "status": 200,
+      "ms": 83,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/tournaments?page=1&pageSize=20",
+      "status": 200,
+      "ms": 100,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/tournaments/facets",
+      "status": 200,
+      "ms": 13,
+      "verdict": "ok",
+      "expect": "2xx"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/tournaments/scope",
+      "status": 200,
+      "ms": 7,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/tournaments/utr-events-413118",
+      "status": 404,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/tournaments/utr-events-413118/conditions",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/player-tournaments",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/catalogue",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/catalogue/facets",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/catalogue/prod-adidas-adizero-ubersonic-4-1",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/trainings",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/calendar/events",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/training-requests",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/training-plans",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/teams",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/opponents",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/coach/players",
+      "status": 403,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/academies/assigned-players",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/academies/mine",
+      "status": 200,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/academies/cmy1swdex003kgww7yu6cyfo9",
+      "status": 200,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/academies/cmy1swdex003kgww7yu6cyfo9/load",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/parent/children",
+      "status": 403,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/parent/children/p1/trainings",
+      "status": 403,
+      "ms": 7,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/focus",
+      "status": 403,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/briefing",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/a1/focus",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/a1/briefing",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/a1/match-facts",
+      "status": 200,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts?matches=1",
+      "status": 403,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts?matches=20",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts?matches=0",
+      "status": 400,
+      "ms": 2,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts?matches=abc",
+      "status": 400,
+      "ms": 1,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/match-facts?matches=100000",
+      "status": 400,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/no-such-player/focus",
+      "status": 403,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/no-such-player/briefing",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/no-such-player/match-facts",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "POST",
+      "path": "/api/players/p1/briefing/writeup",
+      "status": 403,
+      "ms": 6,
+      "verdict": "ok",
+      "label": "AI write-up",
+      "expect": "any",
+      "body": {
+        "language": "en"
+      }
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/matches",
+      "status": 200,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/matches?playerId=p1&limit=5",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/matches/stats?playerId=p1&recent=5",
+      "status": 403,
+      "ms": 3,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/matches/stats/trends?playerId=p1",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/matches/match-seed-1",
+      "status": 404,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/matches/match-seed-1/issues",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/matches/match-seed-1/issues/summary",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/match-issues/summary",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/finance",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/finance/summary",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/finance/expenses",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/finance/budget",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/finance/insights?window=month",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/finance/insights?window=season",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/finance/insights?window=year",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/finance/access",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/home-country",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/string-setups",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/equipment",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/recommendations/strings",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/recommendations/tournaments",
+      "status": 403,
+      "ms": 5,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/recommendations/money",
+      "status": 403,
+      "ms": 4,
+      "verdict": "ok",
+      "expect": "any"
+    },
+    {
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/players/p1/photo",
+      "status": 403,
+      "ms": 6,
+      "verdict": "ok",
+      "expect": "any"
+    }
+  ]
+}

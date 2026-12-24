@@ -1,0 +1,146 @@
+{
+  "browsing": {
+    "pageViews": 120,
+    "apiCalls": 67,
+    "firstLimited": null,
+    "visibleTextAfter": null
+  },
+  "reload": {
+    "reloads": 40,
+    "loggedOutAfter": null,
+    "url": "http://localhost:5180/dashboard/player"
+  },
+  "hammer": {
+    "goodLogins40": {
+      "attempts": 40,
+      "first429AtAttempt": null,
+      "statuses": [
+        200
+      ]
+    },
+    "badLogins": {
+      "attempts": 35,
+      "first429AtAttempt": 31,
+      "statuses": [
+        401,
+        429
+      ]
+    },
+    "goodLoginSameAddressAfter": 429,
+    "goodLoginOtherAddressAfter": 200,
+    "signup": {
+      "attempts": 35,
+      "first429AtAttempt": 31,
+      "statuses": [
+        400,
+        429
+      ]
+    },
+    "forgot": {
+      "attempts": 14,
+      "first429AtAttempt": 11,
+      "statuses": [
+        200,
+        429
+      ]
+    },
+    "resendSharesTheMailBucket": 429,
+    "resetPassword": {
+      "attempts": 35,
+      "first429AtAttempt": 31,
+      "statuses": [
+        400,
+        429
+      ]
+    },
+    "spellings": {
+      "/api/auth//login": {
+        "right": 404,
+        "wrong": 404
+      },
+      "/api//auth/login": {
+        "right": 404,
+        "wrong": 404
+      },
+      "//api/auth/login": {
+        "right": 404,
+        "wrong": 404
+      },
+      "/api/auth/LOGIN": {
+        "right": 429,
+        "wrong": 429
+      },
+      "/api/auth/login/": {
+        "right": 429,
+        "wrong": 429
+      },
+      "/api/auth/%6Cogin": {
+        "right": 401,
+        "wrong": 401
+      },
+      "/api/auth/./login": {
+        "right": 429,
+        "wrong": 429
+      }
+    },
+    "doubledSlashHammer": {
+      "attempts": 35,
+      "first429AtAttempt": null,
+      "statuses": [
+        404
+      ]
+    },
+    "doubledSlashThroughWebProxy": 429,
+    "ipv6SameSlash64": {
+      "first429AtAttempt": 31
+    },
+    "ipv6NextSlash64": 401,
+    "profilePerAddress": {
+      "first429AtAttempt": 61,
+      "statuses": [
+        200,
+        429
+      ]
+    },
+    "general": {
+      "first429AtRequest": 283
+    },
+    "sessionCheckAfterGeneralExhausted": 200,
+    "otherPersonSameMoment": 200
+  },
+  "exhaustedInBrowser": {
+    "url": "http://localhost:5180/dashboard/coach",
+    "text": "TennisAI Coach Something went wrong Couldn't load the dashboard. Try again Home Players Log Training Calendar More Set up your coaching profile Answer a few quick questions — pick an option or write your own. You can change these later. Question 1 of 5 How long have you been coaching? Under 2 years 2–5 years 5–10 years 10+ years Skip for now Next Close"
+  },
+  "productionDefaults": {
+    "health": {
+      "ok": true,
+      "db": "up",
+      "dbLatencyMs": 1,
+      "version": "0.1.0",
+      "uptimeSeconds": 188,
+      "emailEnabled": false,
+      "mailTransport": null,
+      "signupOpen": false,
+      "calendar": {
+        "lastImportAt": "2026-12-24T16:54:02.439Z",
+        "sources": []
+      },
+      "time": "2026-12-24T16:57:15.994Z"
+    },
+    "signupPolicy": {
+      "minorAgeThreshold": 14,
+      "passwordMinLength": 8,
+      "signupOpen": false,
+      "emailAvailable": false
+    },
+    "adultSignup": {
+      "status": 503,
+      "body": "{\"message\":\"Registration is temporarily unavailable — this server cannot send verification emails yet. Nothing has been saved. Please ask your coach.\",\"code\":\"signup_mail_unavailable\"}"
+    },
+    "childSignup": {
+      "status": 503,
+      "body": "{\"message\":\"Accounts for under-14s cannot be opened on this server yet, because it cannot send the approval email to a parent or guardian. Nothing has been saved. Please ask your coach.\",\"code\":\"guardian_mail_unavailable\"}"
+    }
+  }
+}

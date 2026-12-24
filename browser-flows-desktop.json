@@ -1,0 +1,3616 @@
+{
+  "nav": [
+    {
+      "who": "new-player",
+      "viewport": "desktop",
+      "kind": "nav",
+      "item": "00/dashboard",
+      "label": "Dashboard",
+      "href": "/dashboard",
+      "via": "sidebar",
+      "arrived": true,
+      "current": [
+        "/dashboard"
+      ],
+      "sidebarTopAfterScroll": {
+        "top": 0,
+        "scrolled": 1036
+      },
+      "settle": {
+        "state": "idle",
+        "ms": 751
+      },
+      "path": "/dashboard/player",
+      "headings": [
+        "Welcome back, Pat",
+        "Get started",
+        "What to work on",
+        "Upcoming Schedule",
+        "My Tournaments",
+        "Statistics",
+        "Finance",
+        "Equipment",
+        "Next tournament",
+        "Recent Notifications"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 1714,
+      "text": "Welcome back, Pat Here's your tennis overview for today. Thursday: Fallback session. Check in when you like. Get started 1 of 3 done — a few steps and the app starts working for you Complete your profile Set your playing level and preferred surface. Profile Connect a coach Approve or send a request so your coach can plan with you. Add a tournament Plan your season and keep travel and costs together. Tournaments UPCOMING EVENTS 0 TOURNAMENTS 0 UNREAD NOTIFICATIONS 5 What to work on Nothing stands out in what you have logged. Log next What went wrong: 1 of your last 1 losses have no tag. How sessions went: you answered 0 of the last 1. Hours on your strings, and when a set broke or went dead. ",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [
+        "/profile",
+        "/tournaments",
+        "/calendar",
+        "/notifications",
+        "/stats",
+        "/matches",
+        "/finance",
+        "/equipment",
+        "/connections",
+        "/academy"
+      ],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 0,
+      "shot": "shots/nav-new-player-desktop-00-dashboard.jpg"
+    },
+    {
+      "who": "new-player",
+      "viewport": "desktop",
+      "kind": "nav",
+      "item": "01/notifications",
+      "label": "Notifications 5",
+      "href": "/notifications",
+      "via": "sidebar",
+      "arrived": true,
+      "current": [
+        "/notifications"
+      ],
+      "sidebarTopAfterScroll": {
+        "top": 0,
+        "scrolled": 0
+      },
+      "settle": {
+        "state": "idle",
+        "ms": 752
+      },
+      "path": "/notifications",
+      "headings": [
+        "Notifications"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 615,
+      "text": "Notifications 5 unread notifications Mark all read Notification settings All Unread (5) Archived New connection request Morgan SyntheticD (observer) wants to connect with you. Dec 24, 4:55 PM Coach assigned Casey SyntheticD is now your coach through your academy and can see your record. Dec 24, 4:55 PM Academy invitation You have been invited to join an academy. Nothing is shared until you accept. Dec 24, 4:55 PM New training scheduled Casey SyntheticD scheduled \"Fallback session\" for Thu 24 Dec, 14:54. Dec 24, 4:54 PM New connection request Casey SyntheticD (coach) wants to connect with you. Dec 24, 4:54 PM",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 0,
+      "shot": "shots/nav-new-player-desktop-01-notifications.jpg"
+    },
+    {
+      "who": "new-player",
+      "viewport": "desktop",
+      "kind": "nav",
+      "item": "02/matches",
+      "label": "Matches",
+      "href": "/matches",
+      "via": "sidebar",
+      "arrived": true,
+      "current": [
+        "/matches"
+      ],
+      "sidebarTopAfterScroll": {
+        "top": 0,
+        "scrolled": 0
+      },
+      "settle": {
+        "state": "idle",
+        "ms": 753
+      },
+      "path": "/matches",
+      "headings": [
+        "Matches"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 294,
+      "text": "Matches 3 matches logged — your statistics are computed from these. Log match Opponent not recorded WIN 7-5 Dec 24, 2026 · Hard · Outdoor · Best of 3 Opponent not recorded LOSS 4-6 Dec 24, 2026 · Hard · Outdoor · Best of 3 Opponent not recorded WIN 6-3 Dec 24, 2026 · Hard · Outdoor · Best of 3",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 2,
+      "shot": "shots/nav-new-player-desktop-02-matches.jpg"
+    },
+    {
+      "who": "new-player",
+      "viewport": "desktop",
+      "kind": "nav",
+      "item": "03/stats",
+      "label": "Stats",
+      "href": "/stats",
+      "via": "sidebar",
+      "arrived": true,
+      "current": [
+        "/stats"
+      ],
+      "sidebarTopAfterScroll": {
+        "top": 0,
+        "scrolled": 265
+      },
+      "settle": {
+        "state": "idle",
+        "ms": 752
+      },
+      "path": "/stats",
+      "headings": [
+        "Statistics",
+        "Your record",
+        "What went wrong most, lately",
+        "By surface",
+        "What adds more here",
+        "Recent matches"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 1049,
+      "text": "Statistics Computed from the 3 matches you logged. Log match Your record Matches won 2 of 3 from 3 matches Sets won 2 of 3 from 3 matches Games won 17 of 31 from 3 matches Last results, newest first W L W No tie-break or deciding set so far. What went wrong most, lately Tags the player and the coach added after matches No tags yet. After you save a match, tap what needs work and it is counted here. By surface Hard won 2 of 3 What adds more here 2 more matches with a result for a win rate. Aces and double faults: tap them in right after you save your next score. First-serve and return percentages: ask someone to count one match from the side, then edit that match and add the counts. Results b",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [
+        "/matches"
+      ],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 2,
+      "shot": "shots/nav-new-player-desktop-03-stats.jpg"
+    },
+    {
+      "who": "new-player",
+      "viewport": "desktop",
+      "kind": "nav",
+      "item": "04/tournaments",
+      "label": "Tournaments",
+      "href": "/tournaments",
+      "via": "sidebar",
+      "arrived": true,
+      "current": [
+        "/tournaments"
+      ],
+      "sidebarTopAfterScroll": {
+        "top": 0,
+        "scrolled": 0
+      },
+      "settle": {
+        "state": "idle",
+        "ms": 751
+      },
+      "path": "/tournaments",
+      "headings": [
+        "Tournaments"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 336,
+      "text": "Tournaments Browse upcoming tournaments and manage your entries. My Schedule Add Tournaments Map All Surfaces All Categories All Countries Refresh tournaments Each chip names the feed that listed the event and when that feed last confirmed it. “Added manually” rows were entered by hand. No player tournaments No tournament entries yet.",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 6,
+      "shot": "shots/nav-new-player-desktop-04-tournaments.jpg"
+    },
+    {
+      "who": "new-player",
+      "viewport": "desktop",
+      "kind": "nav",
+      "item": "05/trainings",
+      "label": "Trainings",
+      "href": "/trainings",
+      "via": "sidebar",
+      "arrived": true,
+      "current": [
+        "/trainings"
+      ],
+      "sidebarTopAfterScroll": {
+        "top": 0,
+        "scrolled": 0
+      },
+      "settle": {
+        "state": "idle",
+        "ms": 752
+      },
+      "path": "/trainings",
+      "headings": [
+        "Trainings",
+        "Fallback session"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 163,
+      "text": "Trainings View your assigned training sessions. All Types Upcoming Past All Fallback session Individual Training Give feedback Dec 24, 2:54 PM – 3:54 PM No players",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [],
+      "console": [
+        "UNCAUGHT TypeError: Cannot read properties of undefined (reading '_leaflet_pos')"
+      ],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 0,
+      "shot": "shots/nav-new-player-desktop-05-trainings.jpg"
+    },
+    {
+      "who": "new-player",
+      "viewport": "desktop",
+      "kind": "nav",
+      "item": "06/training-plans",
+      "label": "Training plans",
+      "href": "/training-plans",
+      "via": "sidebar",
+      "arrived": true,
+      "current": [
+        "/training-plans"
+      ],
+      "sidebarTopAfterScroll": {
+        "top": 0,
+        "scrolled": 0
+      },
+      "settle": {
+        "state": "idle",
+        "ms": 751
+      },
+      "path": "/training-plans",
+      "headings": [
+        "Training plans"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 189,
+      "text": "Training plans Sessions your coach saved for you. Tick each drill off as you complete it. No plans yet Your coach builds plans in the Session Builder and they appear here once saved to you.",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 1,
+      "shot": "shots/nav-new-player-desktop-06-training-plans.jpg"
+    },
+    {
+      "who": "new-player",
+      "viewport": "desktop",
+      "kind": "nav",
+      "item": "07/training-requests",
+      "label": "Training requests",
+      "href": "/training-requests",
+      "via": "sidebar",
+      "arrived": true,
+      "current": [
+        "/training-requests"
+      ],
+      "sidebarTopAfterScroll": {
+        "top": 0,
+        "scrolled": 0
+      },
+      "settle": {
+        "state": "idle",
+        "ms": 754
+      },
+      "path": "/training-requests",
+      "headings": [
+        "Training Requests"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 266,
+      "text": "Training Requests Request training sessions from your coach. Request Training All Pending Approved Rescheduled Declined No training requests yet Ask your coach for a session at the times that suit you. They approve it, reschedule it or reply here. Request a training",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 1,
+      "shot": "shots/nav-new-player-desktop-07-training-requests.jpg"
+    },
+    {
+      "who": "new-player",
+      "viewport": "desktop",
+      "kind": "nav",
+      "item": "08/calendar",
+      "label": "Calendar",
+      "href": "/calendar",
+      "via": "sidebar",
+      "arrived": true,
+      "current": [
+        "/calendar"
+      ],
+      "sidebarTopAfterScroll": {
+        "top": 0,
+        "scrolled": 215
+      },
+      "settle": {
+        "state": "idle",
+        "ms": 754
+      },
+      "path": "/calendar",
+      "headings": [
+        "Calendar",
+        "EVENT TYPES",
+        "TOURNAMENT CALENDARS",
+        "STATUS"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 815,
+      "text": "Calendar Your unified schedule — trainings, matches, tournaments & more. 1 events Export this month Add Event Month Week Day December 2026 Today Types December 2026 M T W T F S S 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 1 2 3 Today EVENT TYPES Training 1 Tournament 0 Match 0 Travel 0 Recovery 0 TOURNAMENT CALENDARS ITF 0 ITF Junior 0 WTA 0 ATP 0 UTR 1684 USTA 0 Showing only your own sessions. Pick a calendar to add tournaments. STATUS Confirmed — solid Tentative / Requested — dashed outline Completed — dimmed Cancelled — dashed & struck through Tournaments are coloured by federation; the left bar & dot show the player/team. MON TUE WED THU FRI SA",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 1,
+      "shot": "shots/nav-new-player-desktop-08-calendar.jpg"
+    },
+    {
+      "who": "new-player",
+      "viewport": "desktop",
+      "kind": "nav",
+      "item": "09/equipment",
+      "label": "Equipment",
+      "href": "/equipment",
+      "via": "sidebar",
+      "arrived": true,
+      "current": [
+        "/equipment"
+      ],
+      "sidebarTopAfterScroll": {
+        "top": 0,
+        "scrolled": 0
+      },
+      "settle": {
+        "state": "idle",
+        "ms": 750
+      },
+      "path": "/equipment",
+      "headings": [
+        "Equipment",
+        "Synthetic Racket 98"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 130,
+      "text": "Equipment Manage your rackets, strings, shoes, and more. Add Item Rackets 1 Add Synthetic Racket 98 No stringing recorded Restring",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 1,
+      "shot": "shots/nav-new-player-desktop-09-equipment.jpg"
+    },
+    {
+      "who": "new-player",
+      "viewport": "desktop",
+      "kind": "nav",
+      "item": "10/finance",
+      "label": "Finance",
+      "href": "/finance",
+      "via": "sidebar",
+      "arrived": true,
+      "current": [
+        "/finance"
+      ],
+      "sidebarTopAfterScroll": {
+        "top": 0,
+        "scrolled": 0
+      },
+      "settle": {
+        "state": "idle",
+        "ms": 753
+      },
+      "path": "/finance",
+      "headings": [
+        "Finance"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 292,
+      "text": "Finance Money in and out for the season: costs, prize money and support, against a budget. Add Income Add Expense Your coach can see your expenses, but not your income. Overview Entries Budget Insights Access Season 2026 · 2026-01-01 to 2026-12-31 €0 Income €47 Costs -€47 Net Stringing · €47",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 1,
+      "shot": "shots/nav-new-player-desktop-10-finance.jpg"
+    },
+    {
+      "who": "new-player",
+      "viewport": "desktop",
+      "kind": "nav",
+      "item": "11/connections",
+      "label": "Connections",
+      "href": "/connections",
+      "via": "sidebar",
+      "arrived": true,
+      "current": [
+        "/connections"
+      ],
+      "sidebarTopAfterScroll": {
+        "top": 0,
+        "scrolled": 55
+      },
+      "settle": {
+        "state": "idle",
+        "ms": 754
+      },
+      "path": "/connections",
+      "headings": [
+        "Connections & Requests",
+        "YOUR ID",
+        "Incoming Requests"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 369,
+      "text": "Connections & Requests Approve or reject connection requests from coaches and fans. New Request YOUR ID TAI-P-EIYCST Copy ID Give this to your coach or parent so they can send you a connection request. 0 Incoming 0 Sent 2 Active 0 Revoked Incoming Sent Active Revoked Incoming Requests 0 pending No incoming requests Requests from other people wait here for a decision.",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 0,
+      "shot": "shots/nav-new-player-desktop-11-connections.jpg"
+    },
+    {
+      "who": "new-player",
+      "viewport": "desktop",
+      "kind": "nav",
+      "item": "12/academy",
+      "label": "Academy",
+      "href": "/academy",
+      "via": "sidebar",
+      "arrived": true,
+      "current": [
+        "/academy"
+      ],
+      "sidebarTopAfterScroll": {
+        "top": 0,
+        "scrolled": 0
+      },
+      "settle": {
+        "state": "idle",
+        "ms": 751
+      },
+      "path": "/academy",
+      "headings": [
+        "Academy",
+        "Synthetic Academy desktop"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 140,
+      "text": "Academy Who belongs, and who coaches whom. Synthetic Academy desktop Player Leave RUN BY Casey SyntheticD YOUR COACHES HERE Casey SyntheticD",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 1,
+      "shot": "shots/nav-new-player-desktop-12-academy.jpg"
+    },
+    {
+      "who": "new-player",
+      "viewport": "desktop",
+      "kind": "link",
+      "item": "link0/profile",
+      "label": "in-page link /profile",
+      "href": "/profile",
+      "settle": {
+        "state": "idle"
+      },
+      "path": "/profile",
+      "headings": [
+        "My Profile",
+        "Profile Information",
+        "Profile photo",
+        "Profile questionnaire",
+        "Where you compete",
+        "Tournament calendars"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 1460,
+      "text": "My Profile Manage your personal information. Profile Information PS Pat SyntheticD Player player-desktop-my1swxxt@e2e.test Your Public ID TAI-P-EIYCST Share this ID so others can connect with you. First Name Last Name Email Save Changes Profile photo One picture of you, shown next to your name. PS JPEG, PNG or WebP, up to 5 MB. It is cropped to a square and resized before it is saved. Choose photo Location and camera data are removed from the photo when it is saved. It is only sent to people allowed to see it — and on a young player's account, only to their coach and to a parent who has given consent. Profile questionnaire Your onboarding answers Edit answers You haven't completed your profi",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 8,
+      "shot": "shots/nav-new-player-desktop-link0-profile.jpg"
+    },
+    {
+      "who": "new-player",
+      "viewport": "desktop",
+      "kind": "usermenu",
+      "item": "user-language",
+      "label": "language",
+      "spanishSample": "Hola de nuevo, Pat Este es tu resumen de tenis de hoy. jueves: Fallback session. Valórala cuando quieras. Primeros pasos 1 de 3 completados — unos pocos pasos y la aplicación empieza a ser útil Completa tu perfil Indica tu nivel de juego y tu superficie preferida. Perfil Conecta con un entrenador Ap",
+      "spanishLabels": null,
+      "settle": {
+        "state": "idle",
+        "ms": 752
+      },
+      "path": "/dashboard/player",
+      "headings": [
+        "Hola de nuevo, Pat",
+        "Primeros pasos",
+        "En qué trabajar",
+        "Lo que viene",
+        "Mis torneos",
+        "Estadísticas",
+        "Finanzas",
+        "Material",
+        "Próximo torneo",
+        "Notificaciones recientes"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 1924,
+      "text": "Hola de nuevo, Pat Este es tu resumen de tenis de hoy. jueves: Fallback session. Valórala cuando quieras. Primeros pasos 1 de 3 completados — unos pocos pasos y la aplicación empieza a ser útil Completa tu perfil Indica tu nivel de juego y tu superficie preferida. Perfil Conecta con un entrenador Aprueba o envía una solicitud para que tu entrenador pueda planificar contigo. Añade un torneo Planifica tu temporada y ten los viajes y los gastos en un mismo sitio. Torneos PRÓXIMOS EVENTOS 0 TORNEOS 0 NOTIFICACIONES SIN LEER 5 En qué trabajar No destaca nada en lo que has registrado. Registra a continuación Qué falló: 1 de tus últimas 1 derrotas no tienen etiqueta. Cómo fueron las sesiones: respo",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [
+        "/profile",
+        "/tournaments",
+        "/calendar",
+        "/notifications",
+        "/stats",
+        "/matches",
+        "/finance",
+        "/equipment",
+        "/connections",
+        "/academy"
+      ],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 11,
+      "shot": "shots/nav-new-player-desktop-user-language.jpg"
+    },
+    {
+      "who": "new-player",
+      "viewport": "desktop",
+      "kind": "usermenu",
+      "item": "user-theme",
+      "label": "theme",
+      "themeBefore": "light",
+      "themeAfter": "dark",
+      "settle": {
+        "state": "idle",
+        "ms": 753
+      },
+      "path": "/dashboard/player",
+      "headings": [
+        "Welcome back, Pat",
+        "Get started",
+        "What to work on",
+        "Upcoming Schedule",
+        "My Tournaments",
+        "Statistics",
+        "Finance",
+        "Equipment",
+        "Next tournament",
+        "Recent Notifications"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 1714,
+      "text": "Welcome back, Pat Here's your tennis overview for today. Thursday: Fallback session. Check in when you like. Get started 1 of 3 done — a few steps and the app starts working for you Complete your profile Set your playing level and preferred surface. Profile Connect a coach Approve or send a request so your coach can plan with you. Add a tournament Plan your season and keep travel and costs together. Tournaments UPCOMING EVENTS 0 TOURNAMENTS 0 UNREAD NOTIFICATIONS 5 What to work on Nothing stands out in what you have logged. Log next What went wrong: 1 of your last 1 losses have no tag. How sessions went: you answered 0 of the last 1. Hours on your strings, and when a set broke or went dead. ",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [
+        "/profile",
+        "/tournaments",
+        "/calendar",
+        "/notifications",
+        "/stats",
+        "/matches",
+        "/finance",
+        "/equipment",
+        "/connections",
+        "/academy"
+      ],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 11,
+      "shot": "shots/nav-new-player-desktop-user-theme.jpg"
+    },
+    {
+      "who": "new-player",
+      "viewport": "desktop",
+      "kind": "usermenu",
+      "item": "user-search",
+      "label": "search",
+      "results": [
+        "Calendar",
+        "$portime Prize Money April #1 (With Electronic Line Calling)\nNew York, United States",
+        "$portime Prize Money April #2 (With Electronic Line Calling)\nNew York, United States",
+        "$portime Prize Money April #3 (With Electronic Line Calling)\nNew York, United States",
+        "$portime Prize Money April #4 (With Electronic Line Calling)\nNew York, United States",
+        "$portime Prize Money February #1 (With Electronic Line Calling)\nNew York, United States",
+        "$portime Prize Money February #2 (With Electronic Line Calling)\nNew York, United States",
+        "$portime Prize Money February #3 (With Electronic Line Calling)\nNew York, United States"
+      ],
+      "arrived": true,
+      "settle": {
+        "state": "idle",
+        "ms": 751
+      },
+      "path": "/calendar",
+      "headings": [
+        "Calendar",
+        "EVENT TYPES",
+        "TOURNAMENT CALENDARS",
+        "STATUS"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 815,
+      "text": "Calendar Your unified schedule — trainings, matches, tournaments & more. 1 events Export this month Add Event Month Week Day December 2026 Today Types December 2026 M T W T F S S 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 1 2 3 Today EVENT TYPES Training 1 Tournament 0 Match 0 Travel 0 Recovery 0 TOURNAMENT CALENDARS ITF 0 ITF Junior 0 WTA 0 ATP 0 UTR 1684 USTA 0 Showing only your own sessions. Pick a calendar to add tournaments. STATUS Confirmed — solid Tentative / Requested — dashed outline Completed — dimmed Cancelled — dashed & struck through Tournaments are coloured by federation; the left bar & dot show the player/team. MON TUE WED THU FRI SA",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 14,
+      "shot": "shots/nav-new-player-desktop-user-search.jpg"
+    },
+    {
+      "who": "new-player",
+      "viewport": "desktop",
+      "kind": "usermenu",
+      "item": "user-collapse-sidebar",
+      "label": "collapse-sidebar",
+      "collapsedLinks": 0,
+      "settle": {
+        "state": "idle",
+        "ms": 753
+      },
+      "path": "/dashboard/player",
+      "headings": [
+        "Welcome back, Pat",
+        "Get started",
+        "What to work on",
+        "Upcoming Schedule",
+        "My Tournaments",
+        "Statistics",
+        "Finance",
+        "Equipment",
+        "Next tournament",
+        "Recent Notifications"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 1714,
+      "text": "Welcome back, Pat Here's your tennis overview for today. Thursday: Fallback session. Check in when you like. Get started 1 of 3 done — a few steps and the app starts working for you Complete your profile Set your playing level and preferred surface. Profile Connect a coach Approve or send a request so your coach can plan with you. Add a tournament Plan your season and keep travel and costs together. Tournaments UPCOMING EVENTS 0 TOURNAMENTS 0 UNREAD NOTIFICATIONS 5 What to work on Nothing stands out in what you have logged. Log next What went wrong: 1 of your last 1 losses have no tag. How sessions went: you answered 0 of the last 1. Hours on your strings, and when a set broke or went dead. ",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [
+        "/profile",
+        "/tournaments",
+        "/calendar",
+        "/notifications",
+        "/stats",
+        "/matches",
+        "/finance",
+        "/equipment",
+        "/connections",
+        "/academy"
+      ],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 11,
+      "shot": "shots/nav-new-player-desktop-user-collapse-sidebar.jpg"
+    },
+    {
+      "who": "new-player",
+      "viewport": "desktop",
+      "kind": "usermenu",
+      "item": "user-logout",
+      "label": "logout",
+      "settle": {
+        "state": "idle",
+        "ms": 752
+      },
+      "path": "/login",
+      "headings": [
+        "Welcome back"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 109,
+      "text": "Back to home Welcome back Sign in to your account Email Password Sign in Forgot your password? Create account",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [
+        "/",
+        "/forgot-password",
+        "/signup"
+      ],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 12,
+      "shot": "shots/nav-new-player-desktop-user-logout.jpg"
+    },
+    {
+      "who": "new-coach",
+      "viewport": "desktop",
+      "kind": "nav",
+      "item": "00/dashboard",
+      "label": "Dashboard",
+      "href": "/dashboard",
+      "via": "sidebar",
+      "arrived": true,
+      "current": [
+        "/dashboard"
+      ],
+      "sidebarTopAfterScroll": {
+        "top": 0,
+        "scrolled": 894
+      },
+      "settle": {
+        "state": "idle",
+        "ms": 752
+      },
+      "path": "/dashboard/coach",
+      "headings": [
+        "Welcome back, Coach SyntheticD",
+        "Get started",
+        "Connected Players",
+        "Pending Requests",
+        "My Teams",
+        "Needs Review",
+        "Upcoming Schedule",
+        "Player Tournaments",
+        "Quick Actions"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 1140,
+      "text": "Welcome back, Coach SyntheticD Manage your players, teams, and training schedule. Create Team New Training Get started 2 of 3 done — a few steps and the app starts working for you Add a player Send a request with the player's public ID, or approve an incoming one. Plan a session Build drills in the Session Builder and save them as a plan for a player. Session Builder Create a team Group your players so you can schedule and filter by squad. CONNECTED PLAYERS 1 PENDING REQUESTS 0 TEAMS 1 UPCOMING EVENTS 0 Connected Players 1 player in your network Manage PS Pat SyntheticD TAI-P-EIYCST View Pending Requests Connection requests you've sent View all No pending requests Send Request My Teams 1 tea",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [
+        "/teams",
+        "/trainings",
+        "/session-builder",
+        "/players",
+        "/connections",
+        "/calendar",
+        "/players/cmy1sx7zj0001jw7esvv95cjt",
+        "/trainings?filter=past",
+        "/trainings?filter=past&review=cmy1sxwdt000djw7egfcplv7j",
+        "/tournaments"
+      ],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 0,
+      "shot": "shots/nav-new-coach-desktop-00-dashboard.jpg"
+    },
+    {
+      "who": "new-coach",
+      "viewport": "desktop",
+      "kind": "nav",
+      "item": "01/notifications",
+      "label": "Notifications 3",
+      "href": "/notifications",
+      "via": "sidebar",
+      "arrived": true,
+      "current": [
+        "/notifications"
+      ],
+      "sidebarTopAfterScroll": {
+        "top": 0,
+        "scrolled": 0
+      },
+      "settle": {
+        "state": "idle",
+        "ms": 753
+      },
+      "path": "/notifications",
+      "headings": [
+        "Notifications"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 428,
+      "text": "Notifications 3 unread notifications Mark all read Notification settings All Unread (3) Archived New adult linked to your player Morgan SyntheticD (parent account) is now linked to Pat SyntheticD. If you did not expect this, check with Pat or the family. Dec 24, 4:55 PM Player assigned Pat SyntheticD has been assigned to you. Dec 24, 4:55 PM Connection accepted Pat SyntheticD accepted your connection request. Dec 24, 4:54 PM",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 0,
+      "shot": "shots/nav-new-coach-desktop-01-notifications.jpg"
+    },
+    {
+      "who": "new-coach",
+      "viewport": "desktop",
+      "kind": "nav",
+      "item": "02/players",
+      "label": "Players",
+      "href": "/players",
+      "via": "sidebar",
+      "arrived": true,
+      "current": [
+        "/players"
+      ],
+      "sidebarTopAfterScroll": {
+        "top": 0,
+        "scrolled": 0
+      },
+      "settle": {
+        "state": "idle",
+        "ms": 753
+      },
+      "path": "/players",
+      "headings": [
+        "My Players",
+        "PS Pat SyntheticD"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 238,
+      "text": "My Players Players with active connections to you. Connect Player PS Pat SyntheticD TAI-P-EIYCST Connected since 12/24/2026 Last logged 2 minutes ago, Dec 24, 2026 · expense Synthetic Squad Nothing scheduled yet Active Player file Actions",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [
+        "/connections",
+        "/teams/cmy1syduk000bh94uiimjf3wd",
+        "/players/cmy1sx7zj0001jw7esvv95cjt"
+      ],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 1,
+      "shot": "shots/nav-new-coach-desktop-02-players.jpg"
+    },
+    {
+      "who": "new-coach",
+      "viewport": "desktop",
+      "kind": "nav",
+      "item": "03/teams",
+      "label": "Teams",
+      "href": "/teams",
+      "via": "sidebar",
+      "arrived": true,
+      "current": [
+        "/teams"
+      ],
+      "sidebarTopAfterScroll": {
+        "top": 0,
+        "scrolled": 0
+      },
+      "settle": {
+        "state": "idle",
+        "ms": 751
+      },
+      "path": "/teams",
+      "headings": [
+        "Teams"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 221,
+      "text": "Teams Create teams and organize your connected players into groups. Create Team 1 Teams 1 Connected Players 1 Players in Teams Synthetic Squad 1 player · Created Dec 2026 PS Nothing scheduled yet Open team Create New Team",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 0,
+      "shot": "shots/nav-new-coach-desktop-03-teams.jpg"
+    },
+    {
+      "who": "new-coach",
+      "viewport": "desktop",
+      "kind": "nav",
+      "item": "04/connections",
+      "label": "Connections",
+      "href": "/connections",
+      "via": "sidebar",
+      "arrived": true,
+      "current": [
+        "/connections"
+      ],
+      "sidebarTopAfterScroll": {
+        "top": 0,
+        "scrolled": 55
+      },
+      "settle": {
+        "state": "idle",
+        "ms": 754
+      },
+      "path": "/connections",
+      "headings": [
+        "Connections & Requests",
+        "YOUR ID",
+        "Incoming Requests"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 357,
+      "text": "Connections & Requests Send requests to players and manage your active connections. New Request YOUR ID TAI-C-1IYYWK Copy ID Give this to a player so they can send you a connection request. 0 Incoming 0 Sent 1 Active 0 Revoked Incoming Sent Active Revoked Incoming Requests 0 pending No incoming requests Requests from other people wait here for a decision.",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 0,
+      "shot": "shots/nav-new-coach-desktop-04-connections.jpg"
+    },
+    {
+      "who": "new-coach",
+      "viewport": "desktop",
+      "kind": "nav",
+      "item": "05/academy",
+      "label": "Academy",
+      "href": "/academy",
+      "via": "sidebar",
+      "arrived": true,
+      "current": [
+        "/academy"
+      ],
+      "sidebarTopAfterScroll": {
+        "top": 0,
+        "scrolled": 0
+      },
+      "settle": {
+        "state": "idle",
+        "ms": 753
+      },
+      "path": "/academy",
+      "headings": [
+        "Academy",
+        "Synthetic Academy desktop"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 166,
+      "text": "Academy Who belongs, and who coaches whom. Overview Members Structure Synthetic Academy desktop Academy admin Leave YOUR PLAYERS HERE Pat SyntheticD Members Structure",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [
+        "/academy",
+        "/academy/members",
+        "/academy/structure"
+      ],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 1,
+      "shot": "shots/nav-new-coach-desktop-05-academy.jpg"
+    },
+    {
+      "who": "new-coach",
+      "viewport": "desktop",
+      "kind": "nav",
+      "item": "06/trainings",
+      "label": "Trainings 1",
+      "href": "/trainings",
+      "via": "sidebar",
+      "arrived": true,
+      "current": [
+        "/trainings"
+      ],
+      "sidebarTopAfterScroll": {
+        "top": 0,
+        "scrolled": 0
+      },
+      "settle": {
+        "state": "idle",
+        "ms": 750
+      },
+      "path": "/trainings",
+      "headings": [
+        "Trainings",
+        "Fallback session"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 229,
+      "text": "Trainings Create and manage training sessions for your connected players. Create Training All Teams All Players All Types Upcoming Past All Fallback session Individual Training Unreviewed No register Dec 24, 2:54 PM – 3:54 PM Pat",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 0,
+      "shot": "shots/nav-new-coach-desktop-06-trainings.jpg"
+    },
+    {
+      "who": "new-coach",
+      "viewport": "desktop",
+      "kind": "nav",
+      "item": "07/session-builder",
+      "label": "Session Builder",
+      "href": "/session-builder",
+      "via": "sidebar",
+      "arrived": true,
+      "current": [
+        "/session-builder"
+      ],
+      "sidebarTopAfterScroll": {
+        "top": 0,
+        "scrolled": 83
+      },
+      "settle": {
+        "state": "idle",
+        "ms": 752
+      },
+      "path": "/session-builder",
+      "headings": [
+        "Session Builder",
+        "Coach preferences"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 606,
+      "text": "Session Builder Set your preferences and generate a structured, best-practice tennis session — with exactly what to do and how to do it. Coach preferences Tune the session, then generate Session goal Technical development Focus areas (1–3) Serve Return Forehand Backhand Net / Volley Movement & Footwork Fitness & Conditioning Tactics & Patterns Mental & Competitive Level Intermediate Intensity Medium Duration 90 min Surface / court Hard Clay Grass Indoor Format Individual Players Generate session No session yet Choose a goal and focus areas on the left, then hit Generate session to build a full plan.",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 0,
+      "shot": "shots/nav-new-coach-desktop-07-session-builder.jpg"
+    },
+    {
+      "who": "new-coach",
+      "viewport": "desktop",
+      "kind": "nav",
+      "item": "08/training-plans",
+      "label": "Training plans",
+      "href": "/training-plans",
+      "via": "sidebar",
+      "arrived": true,
+      "current": [
+        "/training-plans"
+      ],
+      "sidebarTopAfterScroll": {
+        "top": 0,
+        "scrolled": 0
+      },
+      "settle": {
+        "state": "idle",
+        "ms": 750
+      },
+      "path": "/training-plans",
+      "headings": [
+        "Training plans"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 255,
+      "text": "Training plans Sessions you saved from the Session Builder, plus anything assigned to you. Session Builder No plans yet Plans are built in the Session Builder and saved to a player. Once saved they appear here with their progress. Open the Session Builder",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [
+        "/session-builder"
+      ],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 1,
+      "shot": "shots/nav-new-coach-desktop-08-training-plans.jpg"
+    },
+    {
+      "who": "new-coach",
+      "viewport": "desktop",
+      "kind": "nav",
+      "item": "09/training-requests",
+      "label": "Training requests",
+      "href": "/training-requests",
+      "via": "sidebar",
+      "arrived": true,
+      "current": [
+        "/training-requests"
+      ],
+      "sidebarTopAfterScroll": {
+        "top": 0,
+        "scrolled": 0
+      },
+      "settle": {
+        "state": "idle",
+        "ms": 750
+      },
+      "path": "/training-requests",
+      "headings": [
+        "Training Requests"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 205,
+      "text": "Training Requests Review and respond to player training requests. All Pending Approved Rescheduled Declined No training requests yet Requests your players send you arrive here for approval or rescheduling.",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 1,
+      "shot": "shots/nav-new-coach-desktop-09-training-requests.jpg"
+    },
+    {
+      "who": "new-coach",
+      "viewport": "desktop",
+      "kind": "nav",
+      "item": "10/calendar",
+      "label": "Calendar",
+      "href": "/calendar",
+      "via": "sidebar",
+      "arrived": true,
+      "current": [
+        "/calendar"
+      ],
+      "sidebarTopAfterScroll": {
+        "top": 0,
+        "scrolled": 251
+      },
+      "settle": {
+        "state": "idle",
+        "ms": 752
+      },
+      "path": "/calendar",
+      "headings": [
+        "Calendar",
+        "EVENT TYPES",
+        "TOURNAMENT CALENDARS",
+        "STATUS"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 852,
+      "text": "Calendar Manage your schedule and connected player events. 1 events Export this month Add Event Month Week Day December 2026 Today Types All players All Teams Players: Pat SyntheticD December 2026 M T W T F S S 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 1 2 3 Today EVENT TYPES Training 1 Tournament 0 Match 0 Travel 0 Recovery 0 TOURNAMENT CALENDARS ITF 0 ITF Junior 0 WTA 0 ATP 0 UTR 1684 USTA 0 Showing only your own sessions. Pick a calendar to add tournaments. STATUS Confirmed — solid Tentative / Requested — dashed outline Completed — dimmed Cancelled — dashed & struck through Tournaments are coloured by federation; the left bar & dot show the pla",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 2,
+      "shot": "shots/nav-new-coach-desktop-10-calendar.jpg"
+    },
+    {
+      "who": "new-coach",
+      "viewport": "desktop",
+      "kind": "nav",
+      "item": "11/tournaments",
+      "label": "Tournaments",
+      "href": "/tournaments",
+      "via": "sidebar",
+      "arrived": true,
+      "current": [
+        "/tournaments"
+      ],
+      "sidebarTopAfterScroll": {
+        "top": 0,
+        "scrolled": 0
+      },
+      "settle": {
+        "state": "idle",
+        "ms": 752
+      },
+      "path": "/tournaments",
+      "headings": [
+        "Tournaments"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 388,
+      "text": "Tournaments View tournaments and your connected players' participation. Player View Browse All Map Add tournament All Surfaces All Categories All Countries All Teams All Players All Statuses Refresh tournaments Each chip names the feed that listed the event and when that feed last confirmed it. “Added manually” rows were entered by hand. No player tournaments No tournament entries yet.",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 5,
+      "shot": "shots/nav-new-coach-desktop-11-tournaments.jpg"
+    },
+    {
+      "who": "new-coach",
+      "viewport": "desktop",
+      "kind": "nav",
+      "item": "12/finance",
+      "label": "Finance",
+      "href": "/finance",
+      "via": "sidebar",
+      "arrived": true,
+      "current": [
+        "/finance"
+      ],
+      "sidebarTopAfterScroll": {
+        "top": 0,
+        "scrolled": 0
+      },
+      "settle": {
+        "state": "idle",
+        "ms": 752
+      },
+      "path": "/finance",
+      "headings": [
+        "Finance"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 413,
+      "text": "Finance Read-only Cost per tournament and per training hour for your players. See this player's expenses Cost per tournament and per training hour for this player. Their expense entries are in the player file; their income is never shown to you. Last 6 months Not enough recorded yet Insights appear once costs, tournament entries or training sessions are logged. Medium confidence: based on a handful of entries.",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [
+        "/players/cmy1sx7zj0001jw7esvv95cjt"
+      ],
+      "console": [
+        "UNCAUGHT TypeError: Cannot read properties of undefined (reading '_leaflet_pos')"
+      ],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 1,
+      "shot": "shots/nav-new-coach-desktop-12-finance.jpg"
+    },
+    {
+      "who": "new-coach",
+      "viewport": "desktop",
+      "kind": "link",
+      "item": "link0/players/cmy1sx7zj0001jw7esvv95cjt",
+      "label": "in-page link /players/cmy1sx7zj0001jw7esvv95cjt",
+      "href": "/players/cmy1sx7zj0001jw7esvv95cjt",
+      "settle": {
+        "state": "idle"
+      },
+      "path": "/players/cmy1sx7zj0001jw7esvv95cjt",
+      "headings": [
+        "Pat SyntheticD",
+        "Briefing",
+        "Since your last session",
+        "Not being logged",
+        "Change over time",
+        "Over time",
+        "Recent sessions",
+        "Recent matches",
+        "What went wrong most, lately",
+        "Rackets and strings",
+        "Rest of the bag",
+        "Spending"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 2332,
+      "text": "All players Pat SyntheticD Last logged 2 minutes ago, Dec 24, 2026 · expense Actions Last session No feedback from Pat Dec 24 Last match Win 7-5 · Dec 24 Oldest strings None logged Spent in 2026 €47 Briefing What to work on, from fixed rules over the logged data. Nothing stands out in Pat's recent data. Last 180 days: 2 won, 1 lost. Rules, not AI. Since your last session Session on Dec 24. Matches logged since: 3 (2 won, 1 lost). No check-in for that session. Not being logged 1 of the last 1 losses have no issue tag. Check-ins: 0 of your last 1 sessions. String hours or finished sets, so no restring date can be worked out. No upcoming tournament entered. Written briefings are not switched on",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [
+        "/players",
+        "/trainings?player=cmy1sx7zj0001jw7esvv95cjt"
+      ],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 15,
+      "shot": "shots/nav-new-coach-desktop-link0-players-cmy1sx7zj0001jw7esvv95cjt.jpg"
+    },
+    {
+      "who": "new-coach",
+      "viewport": "desktop",
+      "kind": "link",
+      "item": "link1/trainings?filter=past&review=cmy1sxwdt000djw7egfcplv7j",
+      "label": "in-page link /trainings?filter=past&review=cmy1sxwdt000djw7egfcplv7j",
+      "href": "/trainings?filter=past&review=cmy1sxwdt000djw7egfcplv7j",
+      "settle": {
+        "state": "idle"
+      },
+      "path": "/trainings?filter=past",
+      "headings": [
+        "Trainings",
+        "Fallback session"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 229,
+      "text": "Trainings Create and manage training sessions for your connected players. Create Training All Teams All Players All Types Upcoming Past All Fallback session Individual Training Unreviewed No register Dec 24, 2:54 PM – 3:54 PM Pat",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 7,
+      "shot": "shots/nav-new-coach-desktop-link1-trainings-filter-past-review-cmy1sxwdt000djw7egfcplv7j.jpg"
+    },
+    {
+      "who": "new-coach",
+      "viewport": "desktop",
+      "kind": "link",
+      "item": "link2/teams/cmy1syduk000bh94uiimjf3wd",
+      "label": "in-page link /teams/cmy1syduk000bh94uiimjf3wd",
+      "href": "/teams/cmy1syduk000bh94uiimjf3wd",
+      "settle": {
+        "state": "idle"
+      },
+      "path": "/teams/cmy1syduk000bh94uiimjf3wd",
+      "headings": [
+        "Synthetic Squad",
+        "Players",
+        "Group progress"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 725,
+      "text": "Back to all teams Synthetic Squad Add players Schedule Calendar Team sessions, 28 days None recorded Turned up Not marked Matches, 28 days 2 won, 1 lost Nothing logged for a week Nobody Players The last 28 days. Sessions are the ones you ran. Pat SyntheticD Last logged 2 minutes ago, Dec 24, 2026 · expense Sessions with you 1 Turned up Not marked Matches 2 won, 1 lost Strings None logged Group progress How much the group trained and played. Only sessions planned for this team count, and only today's players. Not enough data yet to compare: nothing is recorded for the 28 days before these. Group progress Last 28 days Team sessions None recorded Turned up Not enough data yet Matches 2 won, 1 l",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [
+        "/teams",
+        "/trainings?team=cmy1syduk000bh94uiimjf3wd",
+        "/calendar?team=cmy1syduk000bh94uiimjf3wd",
+        "/players/cmy1sx7zj0001jw7esvv95cjt"
+      ],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 8,
+      "shot": "shots/nav-new-coach-desktop-link2-teams-cmy1syduk000bh94uiimjf3wd.jpg"
+    },
+    {
+      "who": "new-coach",
+      "viewport": "desktop",
+      "kind": "link",
+      "item": "link3/academy/members",
+      "label": "in-page link /academy/members",
+      "href": "/academy/members",
+      "settle": {
+        "state": "idle"
+      },
+      "path": "/academy/members",
+      "headings": [
+        "Academy members",
+        "Invite someone",
+        "Members and invitations"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 334,
+      "text": "Academy members Synthetic Academy desktop Overview Members Structure Invite someone Only your own active connections. They join when they accept. You have no connection left to invite. Connect with someone new Members and invitations Casey SyntheticD Academy admin · TAI-C-1IYYWK Only admin Pat SyntheticD Player · TAI-P-EIYCST Remove",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [
+        "/academy",
+        "/academy/members",
+        "/academy/structure",
+        "/connections"
+      ],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 7,
+      "shot": "shots/nav-new-coach-desktop-link3-academy-members.jpg"
+    },
+    {
+      "who": "new-coach",
+      "viewport": "desktop",
+      "kind": "link",
+      "item": "link4/academy/structure",
+      "label": "in-page link /academy/structure",
+      "href": "/academy/structure",
+      "settle": {
+        "state": "idle"
+      },
+      "path": "/academy/structure",
+      "headings": [
+        "Academy structure",
+        "No academy coach (0)",
+        "Coach load",
+        "Casey SyntheticD"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 638,
+      "text": "Academy structure Synthetic Academy desktop Overview Members Structure An assigned coach can see that player's record. A player can have at most three coaches, counting direct connections. No academy coach (0) Every player has an academy coach. Coach load Counts trainings and training calendar entries that include a player of this academy and are not cancelled. Work with people outside the academy is not included. The same time slot counts once, and overlapping hours count once. Casey SyntheticD Academy admin ASSIGNED PLAYERS 1 LAST 7 DAYS 1 session · 1 h LAST 28 DAYS 1 session · 1 h NEXT 7 DAYS 0 sessions · 0 h Pat SyntheticD End",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [
+        "/academy",
+        "/academy/members",
+        "/academy/structure"
+      ],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 8,
+      "shot": "shots/nav-new-coach-desktop-link4-academy-structure.jpg"
+    },
+    {
+      "who": "new-coach",
+      "viewport": "desktop",
+      "kind": "usermenu",
+      "item": "user-language",
+      "label": "language",
+      "spanishSample": "Hola de nuevo, SyntheticD Gestiona tus jugadores, tus equipos y la agenda de entrenamientos. Crear equipo Nuevo entrenamiento Primeros pasos 2 de 3 completados — unos pocos pasos y la aplicación empieza a ser útil Añade un jugador Envía una solicitud con el ID público del jugador, o aprueba una que ",
+      "spanishLabels": null,
+      "settle": {
+        "state": "idle",
+        "ms": 750
+      },
+      "path": "/dashboard/coach",
+      "headings": [
+        "Hola de nuevo, SyntheticD",
+        "Primeros pasos",
+        "Jugadores conectados",
+        "Solicitudes pendientes",
+        "Mis equipos",
+        "Pendiente de revisión",
+        "Lo que viene",
+        "Torneos del jugador",
+        "Acciones rápidas"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 1340,
+      "text": "Hola de nuevo, SyntheticD Gestiona tus jugadores, tus equipos y la agenda de entrenamientos. Crear equipo Nuevo entrenamiento Primeros pasos 2 de 3 completados — unos pocos pasos y la aplicación empieza a ser útil Añade un jugador Envía una solicitud con el ID público del jugador, o aprueba una que hayas recibido. Planifica una sesión Combina ejercicios en el Creador de sesiones y guárdalos como plan para un jugador. Creador de sesiones Crea un equipo Agrupa a tus jugadores para programar y filtrar por equipo. JUGADORES CONECTADOS 1 SOLICITUDES PENDIENTES 0 EQUIPOS 1 PRÓXIMOS EVENTOS 0 Jugadores conectados 1 jugador en tu red Gestionar PS Pat SyntheticD TAI-P-EIYCST Ver Solicitudes pendiente",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [
+        "/teams",
+        "/trainings",
+        "/session-builder",
+        "/players",
+        "/connections",
+        "/calendar",
+        "/players/cmy1sx7zj0001jw7esvv95cjt",
+        "/trainings?filter=past",
+        "/trainings?filter=past&review=cmy1sxwdt000djw7egfcplv7j",
+        "/tournaments"
+      ],
+      "console": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "failed": [],
+      "denied": [
+        {
+          "status": 404,
+          "method": "GET",
+          "url": "/api/players/cmy1sx7zj0001jw7esvv95cjt/photo",
+          "body": "{\"message\":\"No photo available\"}"
+        }
+      ],
+      "apiCalls": 10,
+      "shot": "shots/nav-new-coach-desktop-user-language.jpg"
+    },
+    {
+      "who": "new-coach",
+      "viewport": "desktop",
+      "kind": "usermenu",
+      "item": "user-theme",
+      "label": "theme",
+      "themeBefore": "light",
+      "themeAfter": "dark",
+      "settle": {
+        "state": "idle",
+        "ms": 752
+      },
+      "path": "/dashboard/coach",
+      "headings": [
+        "Welcome back, Coach SyntheticD",
+        "Get started",
+        "Connected Players",
+        "Pending Requests",
+        "My Teams",
+        "Needs Review",
+        "Upcoming Schedule",
+        "Player Tournaments",
+        "Quick Actions"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 1140,
+      "text": "Welcome back, Coach SyntheticD Manage your players, teams, and training schedule. Create Team New Training Get started 2 of 3 done — a few steps and the app starts working for you Add a player Send a request with the player's public ID, or approve an incoming one. Plan a session Build drills in the Session Builder and save them as a plan for a player. Session Builder Create a team Group your players so you can schedule and filter by squad. CONNECTED PLAYERS 1 PENDING REQUESTS 0 TEAMS 1 UPCOMING EVENTS 0 Connected Players 1 player in your network Manage PS Pat SyntheticD TAI-P-EIYCST View Pending Requests Connection requests you've sent View all No pending requests Send Request My Teams 1 tea",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [
+        "/teams",
+        "/trainings",
+        "/session-builder",
+        "/players",
+        "/connections",
+        "/calendar",
+        "/players/cmy1sx7zj0001jw7esvv95cjt",
+        "/trainings?filter=past",
+        "/trainings?filter=past&review=cmy1sxwdt000djw7egfcplv7j",
+        "/tournaments"
+      ],
+      "console": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "failed": [],
+      "denied": [
+        {
+          "status": 404,
+          "method": "GET",
+          "url": "/api/players/cmy1sx7zj0001jw7esvv95cjt/photo",
+          "body": "{\"message\":\"No photo available\"}"
+        }
+      ],
+      "apiCalls": 10,
+      "shot": "shots/nav-new-coach-desktop-user-theme.jpg"
+    },
+    {
+      "who": "new-coach",
+      "viewport": "desktop",
+      "kind": "usermenu",
+      "item": "user-search",
+      "label": "search",
+      "results": [
+        "Calendar",
+        "$portime Prize Money April #1 (With Electronic Line Calling)\nNew York, United States",
+        "$portime Prize Money April #2 (With Electronic Line Calling)\nNew York, United States",
+        "$portime Prize Money April #3 (With Electronic Line Calling)\nNew York, United States",
+        "$portime Prize Money April #4 (With Electronic Line Calling)\nNew York, United States",
+        "$portime Prize Money February #1 (With Electronic Line Calling)\nNew York, United States",
+        "$portime Prize Money February #2 (With Electronic Line Calling)\nNew York, United States",
+        "$portime Prize Money February #3 (With Electronic Line Calling)\nNew York, United States"
+      ],
+      "arrived": true,
+      "settle": {
+        "state": "idle",
+        "ms": 751
+      },
+      "path": "/calendar",
+      "headings": [
+        "Calendar",
+        "EVENT TYPES",
+        "TOURNAMENT CALENDARS",
+        "STATUS"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 852,
+      "text": "Calendar Manage your schedule and connected player events. 1 events Export this month Add Event Month Week Day December 2026 Today Types All players All Teams Players: Pat SyntheticD December 2026 M T W T F S S 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 1 2 3 Today EVENT TYPES Training 1 Tournament 0 Match 0 Travel 0 Recovery 0 TOURNAMENT CALENDARS ITF 0 ITF Junior 0 WTA 0 ATP 0 UTR 1684 USTA 0 Showing only your own sessions. Pick a calendar to add tournaments. STATUS Confirmed — solid Tentative / Requested — dashed outline Completed — dimmed Cancelled — dashed & struck through Tournaments are coloured by federation; the left bar & dot show the pla",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [],
+      "console": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "failed": [],
+      "denied": [
+        {
+          "status": 404,
+          "method": "GET",
+          "url": "/api/players/cmy1sx7zj0001jw7esvv95cjt/photo",
+          "body": "{\"message\":\"No photo available\"}"
+        }
+      ],
+      "apiCalls": 12,
+      "shot": "shots/nav-new-coach-desktop-user-search.jpg"
+    },
+    {
+      "who": "new-coach",
+      "viewport": "desktop",
+      "kind": "usermenu",
+      "item": "user-collapse-sidebar",
+      "label": "collapse-sidebar",
+      "collapsedLinks": 0,
+      "settle": {
+        "state": "idle",
+        "ms": 755
+      },
+      "path": "/dashboard/coach",
+      "headings": [
+        "Welcome back, Coach SyntheticD",
+        "Get started",
+        "Connected Players",
+        "Pending Requests",
+        "My Teams",
+        "Needs Review",
+        "Upcoming Schedule",
+        "Player Tournaments",
+        "Quick Actions"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 1140,
+      "text": "Welcome back, Coach SyntheticD Manage your players, teams, and training schedule. Create Team New Training Get started 2 of 3 done — a few steps and the app starts working for you Add a player Send a request with the player's public ID, or approve an incoming one. Plan a session Build drills in the Session Builder and save them as a plan for a player. Session Builder Create a team Group your players so you can schedule and filter by squad. CONNECTED PLAYERS 1 PENDING REQUESTS 0 TEAMS 1 UPCOMING EVENTS 0 Connected Players 1 player in your network Manage PS Pat SyntheticD TAI-P-EIYCST View Pending Requests Connection requests you've sent View all No pending requests Send Request My Teams 1 tea",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [
+        "/teams",
+        "/trainings",
+        "/session-builder",
+        "/players",
+        "/connections",
+        "/calendar",
+        "/players/cmy1sx7zj0001jw7esvv95cjt",
+        "/trainings?filter=past",
+        "/trainings?filter=past&review=cmy1sxwdt000djw7egfcplv7j",
+        "/tournaments"
+      ],
+      "console": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "failed": [],
+      "denied": [
+        {
+          "status": 404,
+          "method": "GET",
+          "url": "/api/players/cmy1sx7zj0001jw7esvv95cjt/photo",
+          "body": "{\"message\":\"No photo available\"}"
+        }
+      ],
+      "apiCalls": 10,
+      "shot": "shots/nav-new-coach-desktop-user-collapse-sidebar.jpg"
+    },
+    {
+      "who": "new-coach",
+      "viewport": "desktop",
+      "kind": "usermenu",
+      "item": "user-logout",
+      "label": "logout",
+      "settle": {
+        "state": "idle",
+        "ms": 756
+      },
+      "path": "/login",
+      "headings": [
+        "Welcome back"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 109,
+      "text": "Back to home Welcome back Sign in to your account Email Password Sign in Forgot your password? Create account",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [
+        "/",
+        "/forgot-password",
+        "/signup"
+      ],
+      "console": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "failed": [],
+      "denied": [
+        {
+          "status": 404,
+          "method": "GET",
+          "url": "/api/players/cmy1sx7zj0001jw7esvv95cjt/photo",
+          "body": "{\"message\":\"No photo available\"}"
+        }
+      ],
+      "apiCalls": 11,
+      "shot": "shots/nav-new-coach-desktop-user-logout.jpg"
+    },
+    {
+      "who": "new-parent",
+      "viewport": "desktop",
+      "kind": "nav",
+      "item": "00/dashboard",
+      "label": "Dashboard",
+      "href": "/dashboard",
+      "via": "sidebar",
+      "arrived": true,
+      "current": [
+        "/dashboard"
+      ],
+      "sidebarTopAfterScroll": {
+        "top": 0,
+        "scrolled": 143
+      },
+      "settle": {
+        "state": "idle",
+        "ms": 752
+      },
+      "path": "/dashboard/observer",
+      "headings": [
+        "Welcome, Morgan",
+        "Connected Players",
+        "Player Schedule",
+        "Player Tournaments",
+        "Player Finance",
+        "Pat",
+        "Recent Notifications"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 820,
+      "text": "Welcome, Morgan Viewing connected player's progress. Read-only You have read-only access. You can view but not edit any data. CONNECTED PLAYERS 1 PENDING REQUESTS 0 UPCOMING EVENTS 0 UNREAD NOTIFICATIONS 1 Connected Players Read-only 1 player you follow Manage PS Pat SyntheticD See their week, trainings and results Player Schedule Read-only Upcoming events on the player's calendar Full calendar No upcoming events yet. Player Tournaments Read-only Planned and registered tournaments View all No tournaments yet. Player Finance Read-only Season cost breakdown Details Pat Only Pat can share this. Ask them to sign in, open Finance, choose the Access tab, pick “View” next to your name and press Gra",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [
+        "/connections",
+        "/calendar",
+        "/notifications",
+        "/child?child=cmy1sx7zj0001jw7esvv95cjt",
+        "/tournaments",
+        "/finance"
+      ],
+      "console": [
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+      ],
+      "failed": [],
+      "denied": [
+        {
+          "status": 403,
+          "method": "GET",
+          "url": "/api/players/cmy1sx7zj0001jw7esvv95cjt/finance/summary",
+          "body": "{\"message\":\"You do not have access to this player's finances\"}"
+        }
+      ],
+      "apiCalls": 1,
+      "shot": "shots/nav-new-parent-desktop-00-dashboard.jpg"
+    },
+    {
+      "who": "new-parent",
+      "viewport": "desktop",
+      "kind": "nav",
+      "item": "01/notifications",
+      "label": "Notifications 1",
+      "href": "/notifications",
+      "via": "sidebar",
+      "arrived": true,
+      "current": [
+        "/notifications"
+      ],
+      "sidebarTopAfterScroll": {
+        "top": 0,
+        "scrolled": 0
+      },
+      "settle": {
+        "state": "idle",
+        "ms": 752
+      },
+      "path": "/notifications",
+      "headings": [
+        "Notifications"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 180,
+      "text": "Notifications 1 unread notification Mark all read Notification settings All Unread (1) Archived Connection accepted Pat SyntheticD accepted your connection request. Dec 24, 4:55 PM",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 0,
+      "shot": "shots/nav-new-parent-desktop-01-notifications.jpg"
+    },
+    {
+      "who": "new-parent",
+      "viewport": "desktop",
+      "kind": "nav",
+      "item": "02/child",
+      "label": "My child",
+      "href": "/child",
+      "via": "sidebar",
+      "arrived": true,
+      "current": [
+        "/child"
+      ],
+      "sidebarTopAfterScroll": {
+        "top": 0,
+        "scrolled": 286
+      },
+      "settle": {
+        "state": "idle",
+        "ms": 753
+      },
+      "path": "/child",
+      "headings": [
+        "Pat SyntheticD",
+        "Next 7 days",
+        "Trainings",
+        "UPCOMING",
+        "PAST",
+        "Matches and results",
+        "Tournaments"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 603,
+      "text": "Pat SyntheticD Read-only Next 7 days Fallback session Thu, Dec 24, 02:54 PM Trainings UPCOMING No upcoming trainings. PAST Fallback session Thu, Dec 24, 02:54 PM Casey SyntheticD Matches and results Opponent not recorded Win 7-5 Thu, Dec 24 · Hard Opponent not recorded Loss 4-6 Thu, Dec 24 · Hard Opponent not recorded Win 6-3 Thu, Dec 24 · Hard MATCH RESULTS Matches won 2 of 3 from 3 matches Sets won 2 of 3 from 3 matches Games won 17 of 31 from 3 matches Last results, newest first W L W No tie-break or deciding set so far. BY SURFACE Hard won 2 of 3 Tournaments Not entered in any tournament yet.",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 3,
+      "shot": "shots/nav-new-parent-desktop-02-child.jpg"
+    },
+    {
+      "who": "new-parent",
+      "viewport": "desktop",
+      "kind": "nav",
+      "item": "03/connections",
+      "label": "Connections",
+      "href": "/connections",
+      "via": "sidebar",
+      "arrived": true,
+      "current": [
+        "/connections"
+      ],
+      "sidebarTopAfterScroll": {
+        "top": 0,
+        "scrolled": 55
+      },
+      "settle": {
+        "state": "idle",
+        "ms": 755
+      },
+      "path": "/connections",
+      "headings": [
+        "Connections & Requests",
+        "YOUR ID",
+        "Incoming Requests"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 344,
+      "text": "Connections & Requests Request access to follow a player's progress. New Request YOUR ID TAI-F-1LD9JE Copy ID Give this to your child so they can send you a connection request. 0 Incoming 0 Sent 1 Active 0 Revoked Incoming Sent Active Revoked Incoming Requests 0 pending No incoming requests Requests from other people wait here for a decision.",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 0,
+      "shot": "shots/nav-new-parent-desktop-03-connections.jpg"
+    },
+    {
+      "who": "new-parent",
+      "viewport": "desktop",
+      "kind": "nav",
+      "item": "04/calendar",
+      "label": "Calendar",
+      "href": "/calendar",
+      "via": "sidebar",
+      "arrived": true,
+      "current": [
+        "/calendar"
+      ],
+      "sidebarTopAfterScroll": {
+        "top": 0,
+        "scrolled": 277
+      },
+      "settle": {
+        "state": "idle",
+        "ms": 752
+      },
+      "path": "/calendar",
+      "headings": [
+        "Calendar",
+        "EVENT TYPES",
+        "TOURNAMENT CALENDARS",
+        "STATUS"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 865,
+      "text": "Calendar Read-only Read-only view of the connected player's schedule. 1 events Export this month You have read-only access. You can view but not edit any data. Month Week Day December 2026 Today Types December 2026 M T W T F S S 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 1 2 3 Today EVENT TYPES Training 1 Tournament 0 Match 0 Travel 0 Recovery 0 TOURNAMENT CALENDARS ITF 0 ITF Junior 0 WTA 0 ATP 0 UTR 1684 USTA 0 Showing only your own sessions. Pick a calendar to add tournaments. STATUS Confirmed — solid Tentative / Requested — dashed outline Completed — dimmed Cancelled — dashed & struck through Tournaments are coloured by federation; the left bar ",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 3,
+      "shot": "shots/nav-new-parent-desktop-04-calendar.jpg"
+    },
+    {
+      "who": "new-parent",
+      "viewport": "desktop",
+      "kind": "nav",
+      "item": "05/tournaments",
+      "label": "Tournaments",
+      "href": "/tournaments",
+      "via": "sidebar",
+      "arrived": true,
+      "current": [
+        "/tournaments"
+      ],
+      "sidebarTopAfterScroll": {
+        "top": 0,
+        "scrolled": 0
+      },
+      "settle": {
+        "state": "idle",
+        "ms": 753
+      },
+      "path": "/tournaments",
+      "headings": [
+        "Tournaments"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 424,
+      "text": "Tournaments Read-only Read-only view of connected player tournaments. Player View Browse All Map You have read-only access. You can view but not edit any data. All Surfaces All Categories All Countries All Players All Statuses Refresh tournaments Each chip names the feed that listed the event and when that feed last confirmed it. “Added manually” rows were entered by hand. No player tournaments No tournament entries yet.",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 4,
+      "shot": "shots/nav-new-parent-desktop-05-tournaments.jpg"
+    },
+    {
+      "who": "new-parent",
+      "viewport": "desktop",
+      "kind": "nav",
+      "item": "06/finance",
+      "label": "Finance",
+      "href": "/finance",
+      "via": "sidebar",
+      "arrived": true,
+      "current": [
+        "/finance"
+      ],
+      "sidebarTopAfterScroll": {
+        "top": 0,
+        "scrolled": 0
+      },
+      "settle": {
+        "state": "idle",
+        "ms": 753
+      },
+      "path": "/finance",
+      "headings": [],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 1,
+      "textLength": 8,
+      "text": "Loading…",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [],
+      "console": [
+        "UNCAUGHT TypeError: Cannot read properties of undefined (reading '_leaflet_pos')",
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+      ],
+      "failed": [],
+      "denied": [
+        {
+          "status": 403,
+          "method": "GET",
+          "url": "/api/players/cmy1sx7zj0001jw7esvv95cjt/finance/summary",
+          "body": "{\"message\":\"You do not have access to this player's finances\"}"
+        },
+        {
+          "status": 403,
+          "method": "GET",
+          "url": "/api/players/cmy1sx7zj0001jw7esvv95cjt/finance",
+          "body": "{\"message\":\"You do not have access to this player's finances\"}"
+        }
+      ],
+      "apiCalls": 2,
+      "shot": "shots/nav-new-parent-desktop-06-finance.jpg"
+    },
+    {
+      "who": "new-parent",
+      "viewport": "desktop",
+      "kind": "link",
+      "item": "link0/child?child=cmy1sx7zj0001jw7esvv95cjt",
+      "label": "in-page link /child?child=cmy1sx7zj0001jw7esvv95cjt",
+      "href": "/child?child=cmy1sx7zj0001jw7esvv95cjt",
+      "settle": {
+        "state": "idle"
+      },
+      "path": "/child?child=cmy1sx7zj0001jw7esvv95cjt",
+      "headings": [
+        "Pat SyntheticD",
+        "Next 7 days",
+        "Trainings",
+        "UPCOMING",
+        "PAST",
+        "Matches and results",
+        "Tournaments"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 603,
+      "text": "Pat SyntheticD Read-only Next 7 days Fallback session Thu, Dec 24, 02:54 PM Trainings UPCOMING No upcoming trainings. PAST Fallback session Thu, Dec 24, 02:54 PM Casey SyntheticD Matches and results Opponent not recorded Win 7-5 Thu, Dec 24 · Hard Opponent not recorded Loss 4-6 Thu, Dec 24 · Hard Opponent not recorded Win 6-3 Thu, Dec 24 · Hard MATCH RESULTS Matches won 2 of 3 from 3 matches Sets won 2 of 3 from 3 matches Games won 17 of 31 from 3 matches Last results, newest first W L W No tie-break or deciding set so far. BY SURFACE Hard won 2 of 3 Tournaments Not entered in any tournament yet.",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [],
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 10,
+      "shot": "shots/nav-new-parent-desktop-link0-child-child-cmy1sx7zj0001jw7esvv95cjt.jpg"
+    },
+    {
+      "who": "new-parent",
+      "viewport": "desktop",
+      "kind": "usermenu",
+      "item": "user-language",
+      "label": "language",
+      "spanishSample": "Hola, Morgan Viendo el progreso del jugador conectado. Solo lectura Su acceso es de solo lectura. Puede consultar los datos, pero no editarlos. JUGADORES CONECTADOS 1 SOLICITUDES PENDIENTES 0 PRÓXIMOS EVENTOS 0 NOTIFICACIONES SIN LEER 1 Jugadores conectados Solo lectura 1 jugador que sigue Gestionar",
+      "spanishLabels": null,
+      "settle": {
+        "state": "idle",
+        "ms": 754
+      },
+      "path": "/dashboard/observer",
+      "headings": [
+        "Hola, Morgan",
+        "Jugadores conectados",
+        "Agenda del jugador",
+        "Torneos del jugador",
+        "Finanzas del jugador",
+        "Pat",
+        "Notificaciones recientes"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 929,
+      "text": "Hola, Morgan Viendo el progreso del jugador conectado. Solo lectura Su acceso es de solo lectura. Puede consultar los datos, pero no editarlos. JUGADORES CONECTADOS 1 SOLICITUDES PENDIENTES 0 PRÓXIMOS EVENTOS 0 NOTIFICACIONES SIN LEER 1 Jugadores conectados Solo lectura 1 jugador que sigue Gestionar PS Pat SyntheticD Ver su semana, entrenamientos y resultados Agenda del jugador Solo lectura Próximos eventos en la agenda del jugador Calendario completo Aún no hay próximos eventos. Torneos del jugador Solo lectura Torneos planificados e inscritos Ver todo Aún no hay torneos. Finanzas del jugador Solo lectura Desglose de gastos de la temporada Detalles Pat Solo Pat puede compartirlo. Pídale que",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [
+        "/connections",
+        "/calendar",
+        "/notifications",
+        "/child?child=cmy1sx7zj0001jw7esvv95cjt",
+        "/tournaments",
+        "/finance"
+      ],
+      "console": [
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+      ],
+      "failed": [],
+      "denied": [
+        {
+          "status": 403,
+          "method": "GET",
+          "url": "/api/players/cmy1sx7zj0001jw7esvv95cjt/finance/summary",
+          "body": "{\"message\":\"You do not have access to this player's finances\"}"
+        },
+        {
+          "status": 403,
+          "method": "GET",
+          "url": "/api/players/cmy1sx7zj0001jw7esvv95cjt/finance/summary",
+          "body": "{\"message\":\"You do not have access to this player's finances\"}"
+        }
+      ],
+      "apiCalls": 9,
+      "shot": "shots/nav-new-parent-desktop-user-language.jpg"
+    },
+    {
+      "who": "new-parent",
+      "viewport": "desktop",
+      "kind": "usermenu",
+      "item": "user-theme",
+      "label": "theme",
+      "themeBefore": "light",
+      "themeAfter": "dark",
+      "settle": {
+        "state": "idle",
+        "ms": 750
+      },
+      "path": "/dashboard/observer",
+      "headings": [
+        "Welcome, Morgan",
+        "Connected Players",
+        "Player Schedule",
+        "Player Tournaments",
+        "Player Finance",
+        "Pat",
+        "Recent Notifications"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 820,
+      "text": "Welcome, Morgan Viewing connected player's progress. Read-only You have read-only access. You can view but not edit any data. CONNECTED PLAYERS 1 PENDING REQUESTS 0 UPCOMING EVENTS 0 UNREAD NOTIFICATIONS 1 Connected Players Read-only 1 player you follow Manage PS Pat SyntheticD See their week, trainings and results Player Schedule Read-only Upcoming events on the player's calendar Full calendar No upcoming events yet. Player Tournaments Read-only Planned and registered tournaments View all No tournaments yet. Player Finance Read-only Season cost breakdown Details Pat Only Pat can share this. Ask them to sign in, open Finance, choose the Access tab, pick “View” next to your name and press Gra",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [
+        "/connections",
+        "/calendar",
+        "/notifications",
+        "/child?child=cmy1sx7zj0001jw7esvv95cjt",
+        "/tournaments",
+        "/finance"
+      ],
+      "console": [
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+      ],
+      "failed": [],
+      "denied": [
+        {
+          "status": 403,
+          "method": "GET",
+          "url": "/api/players/cmy1sx7zj0001jw7esvv95cjt/finance/summary",
+          "body": "{\"message\":\"You do not have access to this player's finances\"}"
+        },
+        {
+          "status": 403,
+          "method": "GET",
+          "url": "/api/players/cmy1sx7zj0001jw7esvv95cjt/finance/summary",
+          "body": "{\"message\":\"You do not have access to this player's finances\"}"
+        }
+      ],
+      "apiCalls": 9,
+      "shot": "shots/nav-new-parent-desktop-user-theme.jpg"
+    },
+    {
+      "who": "new-parent",
+      "viewport": "desktop",
+      "kind": "usermenu",
+      "item": "user-search",
+      "label": "search",
+      "results": [
+        "Calendar",
+        "$portime Prize Money April #1 (With Electronic Line Calling)\nNew York, United States",
+        "$portime Prize Money April #2 (With Electronic Line Calling)\nNew York, United States",
+        "$portime Prize Money April #3 (With Electronic Line Calling)\nNew York, United States",
+        "$portime Prize Money April #4 (With Electronic Line Calling)\nNew York, United States",
+        "$portime Prize Money February #1 (With Electronic Line Calling)\nNew York, United States",
+        "$portime Prize Money February #2 (With Electronic Line Calling)\nNew York, United States",
+        "$portime Prize Money February #3 (With Electronic Line Calling)\nNew York, United States"
+      ],
+      "arrived": true,
+      "settle": {
+        "state": "idle",
+        "ms": 752
+      },
+      "path": "/calendar",
+      "headings": [
+        "Calendar",
+        "EVENT TYPES",
+        "TOURNAMENT CALENDARS",
+        "STATUS"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 865,
+      "text": "Calendar Read-only Read-only view of the connected player's schedule. 1 events Export this month You have read-only access. You can view but not edit any data. Month Week Day December 2026 Today Types December 2026 M T W T F S S 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 1 2 3 Today EVENT TYPES Training 1 Tournament 0 Match 0 Travel 0 Recovery 0 TOURNAMENT CALENDARS ITF 0 ITF Junior 0 WTA 0 ATP 0 UTR 1684 USTA 0 Showing only your own sessions. Pick a calendar to add tournaments. STATUS Confirmed — solid Tentative / Requested — dashed outline Completed — dimmed Cancelled — dashed & struck through Tournaments are coloured by federation; the left bar ",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [],
+      "console": [
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+      ],
+      "failed": [],
+      "denied": [
+        {
+          "status": 403,
+          "method": "GET",
+          "url": "/api/players/cmy1sx7zj0001jw7esvv95cjt/finance/summary",
+          "body": "{\"message\":\"You do not have access to this player's finances\"}"
+        },
+        {
+          "status": 403,
+          "method": "GET",
+          "url": "/api/players/cmy1sx7zj0001jw7esvv95cjt/finance/summary",
+          "body": "{\"message\":\"You do not have access to this player's finances\"}"
+        }
+      ],
+      "apiCalls": 12,
+      "shot": "shots/nav-new-parent-desktop-user-search.jpg"
+    },
+    {
+      "who": "new-parent",
+      "viewport": "desktop",
+      "kind": "usermenu",
+      "item": "user-collapse-sidebar",
+      "label": "collapse-sidebar",
+      "collapsedLinks": 0,
+      "settle": {
+        "state": "idle",
+        "ms": 751
+      },
+      "path": "/dashboard/observer",
+      "headings": [
+        "Welcome, Morgan",
+        "Connected Players",
+        "Player Schedule",
+        "Player Tournaments",
+        "Player Finance",
+        "Pat",
+        "Recent Notifications"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 820,
+      "text": "Welcome, Morgan Viewing connected player's progress. Read-only You have read-only access. You can view but not edit any data. CONNECTED PLAYERS 1 PENDING REQUESTS 0 UPCOMING EVENTS 0 UNREAD NOTIFICATIONS 1 Connected Players Read-only 1 player you follow Manage PS Pat SyntheticD See their week, trainings and results Player Schedule Read-only Upcoming events on the player's calendar Full calendar No upcoming events yet. Player Tournaments Read-only Planned and registered tournaments View all No tournaments yet. Player Finance Read-only Season cost breakdown Details Pat Only Pat can share this. Ask them to sign in, open Finance, choose the Access tab, pick “View” next to your name and press Gra",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [
+        "/connections",
+        "/calendar",
+        "/notifications",
+        "/child?child=cmy1sx7zj0001jw7esvv95cjt",
+        "/tournaments",
+        "/finance"
+      ],
+      "console": [
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+      ],
+      "failed": [],
+      "denied": [
+        {
+          "status": 403,
+          "method": "GET",
+          "url": "/api/players/cmy1sx7zj0001jw7esvv95cjt/finance/summary",
+          "body": "{\"message\":\"You do not have access to this player's finances\"}"
+        },
+        {
+          "status": 403,
+          "method": "GET",
+          "url": "/api/players/cmy1sx7zj0001jw7esvv95cjt/finance/summary",
+          "body": "{\"message\":\"You do not have access to this player's finances\"}"
+        }
+      ],
+      "apiCalls": 9,
+      "shot": "shots/nav-new-parent-desktop-user-collapse-sidebar.jpg"
+    },
+    {
+      "who": "new-parent",
+      "viewport": "desktop",
+      "kind": "usermenu",
+      "item": "user-logout",
+      "label": "logout",
+      "settle": {
+        "state": "idle",
+        "ms": 756
+      },
+      "path": "/login",
+      "headings": [
+        "Welcome back"
+      ],
+      "alerts": [
+        ""
+      ],
+      "errorText": [],
+      "spinners": 0,
+      "textLength": 109,
+      "text": "Back to home Welcome back Sign in to your account Email Password Sign in Forgot your password? Create account",
+      "overflowX": 0,
+      "rawKeys": [],
+      "internalLinks": [
+        "/",
+        "/forgot-password",
+        "/signup"
+      ],
+      "console": [
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+      ],
+      "failed": [],
+      "denied": [
+        {
+          "status": 403,
+          "method": "GET",
+          "url": "/api/players/cmy1sx7zj0001jw7esvv95cjt/finance/summary",
+          "body": "{\"message\":\"You do not have access to this player's finances\"}"
+        }
+      ],
+      "apiCalls": 9,
+      "shot": "shots/nav-new-parent-desktop-user-logout.jpg"
+    }
+  ],
+  "menus": [
+    {
+      "who": "new-player",
+      "viewport": "desktop",
+      "groups": [
+        "MATCHES",
+        "TRAINING",
+        "SEASON",
+        "PEOPLE"
+      ],
+      "shot": "shots/menu-new-player-desktop.jpg",
+      "items": [
+        {
+          "href": "/dashboard",
+          "label": "Dashboard",
+          "via": "sidebar"
+        },
+        {
+          "href": "/notifications",
+          "label": "Notifications 5",
+          "via": "sidebar"
+        },
+        {
+          "href": "/matches",
+          "label": "Matches",
+          "via": "sidebar"
+        },
+        {
+          "href": "/stats",
+          "label": "Stats",
+          "via": "sidebar"
+        },
+        {
+          "href": "/tournaments",
+          "label": "Tournaments",
+          "via": "sidebar"
+        },
+        {
+          "href": "/trainings",
+          "label": "Trainings",
+          "via": "sidebar"
+        },
+        {
+          "href": "/training-plans",
+          "label": "Training plans",
+          "via": "sidebar"
+        },
+        {
+          "href": "/training-requests",
+          "label": "Training requests",
+          "via": "sidebar"
+        },
+        {
+          "href": "/calendar",
+          "label": "Calendar",
+          "via": "sidebar"
+        },
+        {
+          "href": "/equipment",
+          "label": "Equipment",
+          "via": "sidebar"
+        },
+        {
+          "href": "/finance",
+          "label": "Finance",
+          "via": "sidebar"
+        },
+        {
+          "href": "/connections",
+          "label": "Connections",
+          "via": "sidebar"
+        },
+        {
+          "href": "/academy",
+          "label": "Academy",
+          "via": "sidebar"
+        }
+      ],
+      "strips": [],
+      "inPageLinks": [
+        "/profile",
+        "/tournaments",
+        "/calendar",
+        "/notifications",
+        "/stats",
+        "/matches",
+        "/finance",
+        "/equipment",
+        "/connections",
+        "/academy"
+      ]
+    },
+    {
+      "who": "new-coach",
+      "viewport": "desktop",
+      "groups": [
+        "PLAYERS",
+        "TRAINING",
+        "SEASON"
+      ],
+      "shot": "shots/menu-new-coach-desktop.jpg",
+      "items": [
+        {
+          "href": "/dashboard",
+          "label": "Dashboard",
+          "via": "sidebar"
+        },
+        {
+          "href": "/notifications",
+          "label": "Notifications 3",
+          "via": "sidebar"
+        },
+        {
+          "href": "/players",
+          "label": "Players",
+          "via": "sidebar"
+        },
+        {
+          "href": "/teams",
+          "label": "Teams",
+          "via": "sidebar"
+        },
+        {
+          "href": "/connections",
+          "label": "Connections",
+          "via": "sidebar"
+        },
+        {
+          "href": "/academy",
+          "label": "Academy",
+          "via": "sidebar"
+        },
+        {
+          "href": "/trainings",
+          "label": "Trainings 1",
+          "via": "sidebar"
+        },
+        {
+          "href": "/session-builder",
+          "label": "Session Builder",
+          "via": "sidebar"
+        },
+        {
+          "href": "/training-plans",
+          "label": "Training plans",
+          "via": "sidebar"
+        },
+        {
+          "href": "/training-requests",
+          "label": "Training requests",
+          "via": "sidebar"
+        },
+        {
+          "href": "/calendar",
+          "label": "Calendar",
+          "via": "sidebar"
+        },
+        {
+          "href": "/tournaments",
+          "label": "Tournaments",
+          "via": "sidebar"
+        },
+        {
+          "href": "/finance",
+          "label": "Finance",
+          "via": "sidebar"
+        }
+      ],
+      "strips": [],
+      "inPageLinks": [
+        "/teams",
+        "/trainings",
+        "/session-builder",
+        "/players",
+        "/connections",
+        "/calendar",
+        "/players/cmy1sx7zj0001jw7esvv95cjt",
+        "/trainings?filter=past",
+        "/trainings?filter=past&review=cmy1sxwdt000djw7egfcplv7j",
+        "/tournaments",
+        "/teams/cmy1syduk000bh94uiimjf3wd",
+        "/academy",
+        "/academy/members",
+        "/academy/structure"
+      ]
+    },
+    {
+      "who": "new-parent",
+      "viewport": "desktop",
+      "groups": [
+        "FAMILY",
+        "SEASON"
+      ],
+      "shot": "shots/menu-new-parent-desktop.jpg",
+      "items": [
+        {
+          "href": "/dashboard",
+          "label": "Dashboard",
+          "via": "sidebar"
+        },
+        {
+          "href": "/notifications",
+          "label": "Notifications 1",
+          "via": "sidebar"
+        },
+        {
+          "href": "/child",
+          "label": "My child",
+          "via": "sidebar"
+        },
+        {
+          "href": "/connections",
+          "label": "Connections",
+          "via": "sidebar"
+        },
+        {
+          "href": "/calendar",
+          "label": "Calendar",
+          "via": "sidebar"
+        },
+        {
+          "href": "/tournaments",
+          "label": "Tournaments",
+          "via": "sidebar"
+        },
+        {
+          "href": "/finance",
+          "label": "Finance",
+          "via": "sidebar"
+        }
+      ],
+      "strips": [],
+      "inPageLinks": [
+        "/connections",
+        "/calendar",
+        "/notifications",
+        "/child?child=cmy1sx7zj0001jw7esvv95cjt",
+        "/tournaments",
+        "/finance"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "viewport": "desktop",
+      "flow": "signup",
+      "step": "coach-signup",
+      "actor": "new-coach",
+      "ok": true,
+      "note": "T Tennis AI EN The whole season, on one court. Account created You can sign in now. Go to login",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 2,
+      "path": "/signup",
+      "alerts": [
+        ""
+      ],
+      "screen": "Account created You can sign in now. Go to login",
+      "shot": "shots/flow-desktop-signup-000-coach-signup.jpg",
+      "toasts": []
+    },
+    {
+      "viewport": "desktop",
+      "flow": "signup",
+      "step": "coach-first-login",
+      "actor": "new-coach",
+      "ok": true,
+      "note": "onboarding dialog skipped",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 13,
+      "path": "/dashboard/coach",
+      "alerts": [
+        ""
+      ],
+      "screen": "Welcome back, Coach SyntheticD Manage your players, teams, and training schedule. Create Team New Training Get started 0 of 3 done — a few steps and the app starts working for you Add a player Send a request with the player's public ID, or approve an incoming one. Connections Plan a session Build drills in the Session Builder and save them as a plan for a player. Session Builder Create a team Group your players so you can schedule and filter by squad. Teams CONNECTED PLAYERS 0 PENDING REQUESTS 0 TEAMS 0 UPCOMING EVENTS 0 Connected Players 0 players in your network Manage No connected players yet Connect Player Pending Requests Connection requests you've sent View all No pending requests Send",
+      "shot": "shots/flow-desktop-signup-001-coach-first-login.jpg",
+      "toasts": [
+        "Profile saved — welcome to Tennis AI!"
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "flow": "signup",
+      "step": "coach-empty-dashboard",
+      "actor": "new-coach",
+      "ok": true,
+      "note": "Welcome back, Coach SyntheticD Manage your players, teams, and training schedule. Create Team New Training Get started 0 of 3 done — a few steps and the app starts working for you Add a player Send a request with the player's public ID, or approve an incoming one. Connections Plan a session Build drills in the Session Builder and save them as a plan for a player. Session Builder Create a team Group your players so you can schedule and filter by squad. Teams CONNECTED PLAYERS 0 PENDING REQUESTS 0",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 9,
+      "path": "/dashboard/coach",
+      "alerts": [
+        ""
+      ],
+      "screen": "Welcome back, Coach SyntheticD Manage your players, teams, and training schedule. Create Team New Training Get started 0 of 3 done — a few steps and the app starts working for you Add a player Send a request with the player's public ID, or approve an incoming one. Connections Plan a session Build drills in the Session Builder and save them as a plan for a player. Session Builder Create a team Group your players so you can schedule and filter by squad. Teams CONNECTED PLAYERS 0 PENDING REQUESTS 0 TEAMS 0 UPCOMING EVENTS 0 Connected Players 0 players in your network Manage No connected players yet Connect Player Pending Requests Connection requests you've sent View all No pending requests Send",
+      "shot": "shots/flow-desktop-signup-002-coach-empty-dashboard.jpg",
+      "toasts": []
+    },
+    {
+      "viewport": "desktop",
+      "flow": "signup",
+      "step": "coach-find-own-id",
+      "actor": "new-coach",
+      "ok": true,
+      "note": "ID TAI-C-1IYYWK; shown on Connections page: true",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 12,
+      "path": "/connections",
+      "alerts": [
+        ""
+      ],
+      "screen": "Connections & Requests Send requests to players and manage your active connections. New Request YOUR ID TAI-C-1IYYWK Copy ID Give this to a player so they can send you a connection request. 0 Incoming 0 Sent 0 Active 0 Revoked Incoming Sent Active Revoked Incoming Requests 0 pending No incoming requests Requests from other people wait here for a decision.",
+      "shot": "shots/flow-desktop-signup-003-coach-find-own-id.jpg",
+      "toasts": []
+    },
+    {
+      "viewport": "desktop",
+      "flow": "signup",
+      "step": "player-signup",
+      "actor": "new-player",
+      "ok": true,
+      "note": "T Tennis AI EN The whole season, on one court. Account created You can sign in now. Go to login",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 2,
+      "path": "/signup",
+      "alerts": [
+        ""
+      ],
+      "screen": "Account created You can sign in now. Go to login",
+      "shot": "shots/flow-desktop-signup-004-player-signup.jpg",
+      "toasts": []
+    },
+    {
+      "viewport": "desktop",
+      "flow": "signup",
+      "step": "player-first-login",
+      "actor": "new-player",
+      "ok": true,
+      "note": "onboarding dialog skipped",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 14,
+      "path": "/dashboard/player",
+      "alerts": [
+        ""
+      ],
+      "screen": "Welcome back, Pat Here's your tennis overview for today. Get started 0 of 3 done — a few steps and the app starts working for you Complete your profile Set your playing level and preferred surface. Profile Connect a coach Approve or send a request so your coach can plan with you. Connections Add a tournament Plan your season and keep travel and costs together. Tournaments UPCOMING EVENTS 0 TOURNAMENTS 0 UNREAD NOTIFICATIONS 0 What to work on Not enough logged yet to say anything true. Log next Match results. There are 0 so far; three are needed to spot a pattern. No session on record yet. Hours on your strings, and when a set broke or went dead. Your next tournament. Worked out by fixed rule",
+      "shot": "shots/flow-desktop-signup-005-player-first-login.jpg",
+      "toasts": [
+        "Profile saved — welcome to Tennis AI!"
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "flow": "signup",
+      "step": "player-empty-dashboard",
+      "actor": "new-player",
+      "ok": true,
+      "note": "Welcome back, Pat Here's your tennis overview for today. Get started 0 of 3 done — a few steps and the app starts working for you Complete your profile Set your playing level and preferred surface. Profile Connect a coach Approve or send a request so your coach can plan with you. Connections Add a tournament Plan your season and keep travel and costs together. Tournaments UPCOMING EVENTS 0 TOURNAMENTS 0 UNREAD NOTIFICATIONS 0 What to work on Not enough logged yet to say anything true. Log next M",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 11,
+      "path": "/dashboard/player",
+      "alerts": [
+        ""
+      ],
+      "screen": "Welcome back, Pat Here's your tennis overview for today. Get started 0 of 3 done — a few steps and the app starts working for you Complete your profile Set your playing level and preferred surface. Profile Connect a coach Approve or send a request so your coach can plan with you. Connections Add a tournament Plan your season and keep travel and costs together. Tournaments UPCOMING EVENTS 0 TOURNAMENTS 0 UNREAD NOTIFICATIONS 0 What to work on Not enough logged yet to say anything true. Log next Match results. There are 0 so far; three are needed to spot a pattern. No session on record yet. Hours on your strings, and when a set broke or went dead. Your next tournament. Worked out by fixed rule",
+      "shot": "shots/flow-desktop-signup-006-player-empty-dashboard.jpg",
+      "toasts": []
+    },
+    {
+      "viewport": "desktop",
+      "flow": "signup",
+      "step": "player-find-own-id",
+      "actor": "new-player",
+      "ok": true,
+      "note": "ID TAI-P-EIYCST; shown on Connections page: true",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 12,
+      "path": "/connections",
+      "alerts": [
+        ""
+      ],
+      "screen": "Connections & Requests Approve or reject connection requests from coaches and fans. New Request YOUR ID TAI-P-EIYCST Copy ID Give this to your coach or parent so they can send you a connection request. 0 Incoming 0 Sent 0 Active 0 Revoked Incoming Sent Active Revoked Incoming Requests 0 pending No incoming requests Requests from other people wait here for a decision.",
+      "shot": "shots/flow-desktop-signup-007-player-find-own-id.jpg",
+      "toasts": []
+    },
+    {
+      "viewport": "desktop",
+      "flow": "signup",
+      "step": "parent-signup",
+      "actor": "new-parent",
+      "ok": true,
+      "note": "T Tennis AI EN The whole season, on one court. Account created You can sign in now. Go to login",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 2,
+      "path": "/signup",
+      "alerts": [
+        ""
+      ],
+      "screen": "Account created You can sign in now. Go to login",
+      "shot": "shots/flow-desktop-signup-008-parent-signup.jpg",
+      "toasts": []
+    },
+    {
+      "viewport": "desktop",
+      "flow": "signup",
+      "step": "parent-first-login",
+      "actor": "new-parent",
+      "ok": true,
+      "note": "onboarding dialog skipped",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 10,
+      "path": "/dashboard/observer",
+      "alerts": [
+        ""
+      ],
+      "screen": "Welcome, Morgan Viewing connected player's progress. Read-only You have read-only access. You can view but not edit any data. Get started 0 of 2 done — a few steps and the app starts working for you Link your child Send a request with your child's public ID, or approve the one they sent you. Connections See the week Your child's sessions and tournaments appear on the calendar once their coach has scheduled them. Calendar CONNECTED PLAYERS 0 PENDING REQUESTS 0 UPCOMING EVENTS 0 UNREAD NOTIFICATIONS 0 Connected Players Read-only 0 players you follow Manage No connected players yet. Send a request to start following a player. Send Request Player Schedule Read-only Upcoming events on the player'",
+      "shot": "shots/flow-desktop-signup-009-parent-first-login.jpg",
+      "toasts": [
+        "Profile saved — welcome to Tennis AI!"
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "flow": "signup",
+      "step": "parent-empty-dashboard",
+      "actor": "new-parent",
+      "ok": true,
+      "note": "Welcome, Morgan Viewing connected player's progress. Read-only You have read-only access. You can view but not edit any data. Get started 0 of 2 done — a few steps and the app starts working for you Link your child Send a request with your child's public ID, or approve the one they sent you. Connections See the week Your child's sessions and tournaments appear on the calendar once their coach has scheduled them. Calendar CONNECTED PLAYERS 0 PENDING REQUESTS 0 UPCOMING EVENTS 0 UNREAD NOTIFICATIO",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 7,
+      "path": "/dashboard/observer",
+      "alerts": [
+        ""
+      ],
+      "screen": "Welcome, Morgan Viewing connected player's progress. Read-only You have read-only access. You can view but not edit any data. Get started 0 of 2 done — a few steps and the app starts working for you Link your child Send a request with your child's public ID, or approve the one they sent you. Connections See the week Your child's sessions and tournaments appear on the calendar once their coach has scheduled them. Calendar CONNECTED PLAYERS 0 PENDING REQUESTS 0 UPCOMING EVENTS 0 UNREAD NOTIFICATIONS 0 Connected Players Read-only 0 players you follow Manage No connected players yet. Send a request to start following a player. Send Request Player Schedule Read-only Upcoming events on the player'",
+      "shot": "shots/flow-desktop-signup-010-parent-empty-dashboard.jpg",
+      "toasts": []
+    },
+    {
+      "viewport": "desktop",
+      "flow": "signup",
+      "step": "parent-find-own-id",
+      "actor": "new-parent",
+      "ok": true,
+      "note": "ID TAI-F-1LD9JE; shown on Connections page: true",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 10,
+      "path": "/connections",
+      "alerts": [
+        ""
+      ],
+      "screen": "Connections & Requests Request access to follow a player's progress. New Request YOUR ID TAI-F-1LD9JE Copy ID Give this to your child so they can send you a connection request. 0 Incoming 0 Sent 0 Active 0 Revoked Incoming Sent Active Revoked Incoming Requests 0 pending No incoming requests Requests from other people wait here for a decision.",
+      "shot": "shots/flow-desktop-signup-011-parent-find-own-id.jpg",
+      "toasts": []
+    },
+    {
+      "viewport": "desktop",
+      "flow": "a-connect",
+      "step": "coach-finds-player-by-id",
+      "actor": "new-coach",
+      "ok": true,
+      "note": "request sent",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 9,
+      "path": "/connections",
+      "alerts": [
+        ""
+      ],
+      "screen": "Connections & Requests Send requests to players and manage your active connections. New Request YOUR ID TAI-C-1IYYWK Copy ID Give this to a player so they can send you a connection request. 0 Incoming 1 Sent 0 Active 0 Revoked Incoming Sent Active Revoked Incoming Requests 0 pending No incoming requests Requests from other people wait here for a decision.",
+      "shot": "shots/flow-desktop-a-connect-012-coach-finds-player-by-id.jpg",
+      "toasts": []
+    },
+    {
+      "viewport": "desktop",
+      "flow": "a-connect",
+      "step": "player-sees-notification",
+      "actor": "new-player",
+      "ok": true,
+      "note": "notification listed",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 4,
+      "path": "/notifications",
+      "alerts": [
+        ""
+      ],
+      "screen": "Notifications 1 unread notification Mark all read Notification settings All Unread (1) Archived New connection request Casey SyntheticD (coach) wants to connect with you. Dec 24, 4:54 PM",
+      "shot": "shots/flow-desktop-a-connect-013-player-sees-notification.jpg",
+      "toasts": []
+    },
+    {
+      "viewport": "desktop",
+      "flow": "a-connect",
+      "step": "player-approves",
+      "actor": "new-player",
+      "ok": true,
+      "note": "Connections & Requests Approve or reject connection requests from coaches and fans. New Request YOUR ID TAI-P-EIYCST Copy ID Give this to your coach or parent so they can send you a connection request. 0 Incoming 0 Sent 1 Active 0 Revoked Incoming Sent Active Revoked Incoming Requests 0 pending No i",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 6,
+      "path": "/connections",
+      "alerts": [
+        ""
+      ],
+      "screen": "Connections & Requests Approve or reject connection requests from coaches and fans. New Request YOUR ID TAI-P-EIYCST Copy ID Give this to your coach or parent so they can send you a connection request. 0 Incoming 0 Sent 1 Active 0 Revoked Incoming Sent Active Revoked Incoming Requests 0 pending No incoming requests Requests from other people wait here for a decision.",
+      "shot": "shots/flow-desktop-a-connect-014-player-approves.jpg",
+      "toasts": [
+        "Connection approved"
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "flow": "a-connect",
+      "step": "coach-sees-player-on-players",
+      "actor": "new-coach",
+      "ok": true,
+      "note": "My Players Players with active connections to you. Connect Player PS Pat SyntheticD TAI-P-EIYCST Connected since 12/24/2026 Nothing logged yet No team Nothing scheduled yet Active Player file Actions",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 8,
+      "path": "/players",
+      "alerts": [
+        ""
+      ],
+      "screen": "My Players Players with active connections to you. Connect Player PS Pat SyntheticD TAI-P-EIYCST Connected since 12/24/2026 Nothing logged yet No team Nothing scheduled yet Active Player file Actions",
+      "shot": "shots/flow-desktop-a-connect-015-coach-sees-player-on-players.jpg",
+      "toasts": []
+    },
+    {
+      "viewport": "desktop",
+      "flow": "a-connect",
+      "step": "coach-opens-player-file",
+      "actor": "new-coach",
+      "ok": true,
+      "note": "All players Pat SyntheticD Nothing logged yet Actions Last session None yet Last match None logged Oldest strings None logged Spent in 2026 None logged Briefing What to work on, from fixed rules over the logged data. Not enough logged by or about Pat to say anything yet. Last 180 days: 0 won, 0 lost. Rules, not AI. Since your last session No session of yours with this player in the last 120 days. Not being logged Match results: 0 in the last 180 days; three are needed. No session on record in the last 120 days. String hours or finished sets, so no restring date can be worked out. No upcoming t",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 9,
+      "path": "/players/cmy1sx7zj0001jw7esvv95cjt",
+      "alerts": [
+        ""
+      ],
+      "screen": "All players Pat SyntheticD Nothing logged yet Actions Last session None yet Last match None logged Oldest strings None logged Spent in 2026 None logged Briefing What to work on, from fixed rules over the logged data. Not enough logged by or about Pat to say anything yet. Last 180 days: 0 won, 0 lost. Rules, not AI. Since your last session No session of yours with this player in the last 120 days. Not being logged Match results: 0 in the last 180 days; three are needed. No session on record in the last 120 days. String hours or finished sets, so no restring date can be worked out. No upcoming tournament entered. Written briefings are not switched on for this server. Everything here works with",
+      "shot": "shots/flow-desktop-a-connect-016-coach-opens-player-file.jpg",
+      "toasts": []
+    },
+    {
+      "viewport": "desktop",
+      "flow": "b-quick",
+      "step": "desktop-has-no-quick-actions",
+      "actor": "new-player",
+      "ok": true,
+      "note": "quick-action buttons visible at 1280px: false",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 11,
+      "path": "/dashboard/player",
+      "alerts": [
+        ""
+      ],
+      "screen": "Welcome back, Pat Here's your tennis overview for today. Thursday: Fallback session. Check in when you like. Get started 1 of 3 done — a few steps and the app starts working for you Complete your profile Set your playing level and preferred surface. Profile Connect a coach Approve or send a request so your coach can plan with you. Add a tournament Plan your season and keep travel and costs together. Tournaments UPCOMING EVENTS 0 TOURNAMENTS 0 UNREAD NOTIFICATIONS 2 What to work on Not enough logged yet to say anything true. Log next Match results. There are 0 so far; three are needed to spot a pattern. How sessions went: you answered 0 of the last 1. Hours on your strings, and when a set bro",
+      "shot": "shots/flow-desktop-b-quick-017-desktop-has-no-quick-actions.jpg",
+      "toasts": []
+    },
+    {
+      "viewport": "desktop",
+      "flow": "c-stats",
+      "step": "player-logs-match-on-matches-page-1",
+      "actor": "new-player",
+      "ok": true,
+      "note": "Matches 1 match logged — your statistics are computed from these. Log match Opponent not recorded WIN 6-3 Dec 24, 2026 · Hard · Outdoor · Best of 3",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 10,
+      "path": "/matches",
+      "alerts": [
+        ""
+      ],
+      "screen": "Matches 1 match logged — your statistics are computed from these. Log match Opponent not recorded WIN 6-3 Dec 24, 2026 · Hard · Outdoor · Best of 3",
+      "shot": "shots/flow-desktop-c-stats-018-player-logs-match-on-matches-page-1.jpg",
+      "toasts": [
+        "Match logged"
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "flow": "c-stats",
+      "step": "player-logs-match-on-matches-page-2",
+      "actor": "new-player",
+      "ok": true,
+      "note": "Matches 2 matches logged — your statistics are computed from these. Log match Opponent not recorded LOSS 4-6 Dec 24, 2026 · Hard · Outdoor · Best of 3 Opponent not recorded WIN 6-3 Dec 24, 2026 · Hard · Outdoor · Best of 3",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 10,
+      "path": "/matches",
+      "alerts": [
+        ""
+      ],
+      "screen": "Matches 2 matches logged — your statistics are computed from these. Log match Opponent not recorded LOSS 4-6 Dec 24, 2026 · Hard · Outdoor · Best of 3 Opponent not recorded WIN 6-3 Dec 24, 2026 · Hard · Outdoor · Best of 3",
+      "shot": "shots/flow-desktop-c-stats-019-player-logs-match-on-matches-page-2.jpg",
+      "toasts": [
+        "Match logged"
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "flow": "c-stats",
+      "step": "player-logs-match-on-matches-page-3",
+      "actor": "new-player",
+      "ok": true,
+      "note": "Matches 2 matches logged — your statistics are computed from these. Log match Opponent not recorded LOSS 4-6 Dec 24, 2026 · Hard · Outdoor · Best of 3 Opponent not recorded WIN 6-3 Dec 24, 2026 · Hard · Outdoor · Best of 3",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 10,
+      "path": "/matches",
+      "alerts": [
+        ""
+      ],
+      "screen": "Matches 3 matches logged — your statistics are computed from these. Log match Opponent not recorded WIN 7-5 Dec 24, 2026 · Hard · Outdoor · Best of 3 Opponent not recorded LOSS 4-6 Dec 24, 2026 · Hard · Outdoor · Best of 3 Opponent not recorded WIN 6-3 Dec 24, 2026 · Hard · Outdoor · Best of 3",
+      "shot": "shots/flow-desktop-c-stats-020-player-logs-match-on-matches-page-3.jpg",
+      "toasts": [
+        "Match logged"
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "flow": "b-quick",
+      "step": "player-adds-racket-on-equipment",
+      "actor": "new-player",
+      "ok": true,
+      "note": "racket added (dialog default category)",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 9,
+      "path": "/equipment",
+      "alerts": [
+        ""
+      ],
+      "screen": "Equipment Manage your rackets, strings, shoes, and more. Add Item Rackets 1 Add Synthetic Racket 98 No stringing recorded Restring",
+      "shot": "shots/flow-desktop-b-quick-021-player-adds-racket-on-equipment.jpg",
+      "toasts": [
+        "Equipment added"
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "flow": "b-quick",
+      "step": "coach-sees-it-in-player-file",
+      "actor": "new-coach",
+      "ok": true,
+      "note": "found in coach's player file: {\"opponentName\":false,\"expense47\":true,\"tension22_5\":false,\"racket\":true,\"checkInEnergy\":true} :: All players Pat SyntheticD Last logged now, Dec 24, 2026 · expense Actions Last session No feedback from Pat Dec 24 Last match Win 7-5 · Dec 24 Oldest strings None logged Spent in 2026 €47 Briefing What to work on, from fixed rules over the logged data. Nothing stands out in Pat's recent data. Last 180 days: 2 won, 1 lost. Rules, not AI. Since your last session Session on Dec 24. Matches logged since: 3 (2 won, 1 lost). No check-in for that session. Not being logged 1 of the last 1 losses have no issue tag. Check-ins: 0 of your last 1 sessions. String hours or finished sets, so no restring date can be worked out. No upcoming tournament entered. Written briefings are not switched on for this server. Everything here works without them. Change over time Sessions you ran, the player's own feedback and their matches. Not enough data yet to compare: nothing is recorded for the 28 days before these. Change over time Last 28 days Sessions with you 1 Turned up Not enough data yet Felt good or great Not enough data yet Average energy Not enough data yet Matches 2 won, 1 lost Over time Month by month, or by quarter when a month has too few matches Matches won Games won Oct – Dec 2026 won 2 of 3 0 of the 3 periods a trend needs are ready. A percentage needs 5 matches with a result in the period. A trend needs 3 such periods. MATCH RESULTS Matches won 2 of 3 from 3 matches Sets won 2 of 3 from 3 matches Games won 17 of 31 from 3 matches Last results, newest first W L W No tie-break or dec",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 15,
+      "path": "/players/cmy1sx7zj0001jw7esvv95cjt",
+      "alerts": [
+        ""
+      ],
+      "screen": "All players Pat SyntheticD Last logged now, Dec 24, 2026 · expense Actions Last session No feedback from Pat Dec 24 Last match Win 7-5 · Dec 24 Oldest strings None logged Spent in 2026 €47 Briefing What to work on, from fixed rules over the logged data. Nothing stands out in Pat's recent data. Last 180 days: 2 won, 1 lost. Rules, not AI. Since your last session Session on Dec 24. Matches logged since: 3 (2 won, 1 lost). No check-in for that session. Not being logged 1 of the last 1 losses have no issue tag. Check-ins: 0 of your last 1 sessions. String hours or finished sets, so no restring date can be worked out. No upcoming tournament entered. Written briefings are not switched on for this ",
+      "shot": "shots/flow-desktop-b-quick-022-coach-sees-it-in-player-file.jpg",
+      "toasts": []
+    },
+    {
+      "viewport": "desktop",
+      "flow": "b-quick",
+      "step": "coach-finance-page",
+      "actor": "new-coach",
+      "ok": true,
+      "note": "Finance Read-only Cost per tournament and per training hour for your players. See this player's expenses Cost per tournament and per training hour for this player. Their expense entries are in the player file; their income is never shown to you. Last 6 months Not enough recorded yet Insights appear once costs, tournament entries or training sessions are logged. Medium confidence: based on a handful of entries.",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 6,
+      "path": "/finance",
+      "alerts": [
+        ""
+      ],
+      "screen": "Finance Read-only Cost per tournament and per training hour for your players. See this player's expenses Cost per tournament and per training hour for this player. Their expense entries are in the player file; their income is never shown to you. Last 6 months Not enough recorded yet Insights appear once costs, tournament entries or training sessions are logged. Medium confidence: based on a handful of entries.",
+      "shot": "shots/flow-desktop-b-quick-023-coach-finance-page.jpg",
+      "toasts": []
+    },
+    {
+      "viewport": "desktop",
+      "flow": "b-quick",
+      "step": "coach-notifications",
+      "actor": "new-coach",
+      "ok": true,
+      "note": "Notifications 1 unread notification Mark all read Notification settings All Unread (1) Archived Connection accepted Pat SyntheticD accepted your connection request. Dec 24, 4:54 PM",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 5,
+      "path": "/notifications",
+      "alerts": [
+        ""
+      ],
+      "screen": "Notifications 1 unread notification Mark all read Notification settings All Unread (1) Archived Connection accepted Pat SyntheticD accepted your connection request. Dec 24, 4:54 PM",
+      "shot": "shots/flow-desktop-b-quick-024-coach-notifications.jpg",
+      "toasts": []
+    },
+    {
+      "viewport": "desktop",
+      "flow": "c-stats",
+      "step": "player-opens-stats",
+      "actor": "new-player",
+      "ok": true,
+      "note": "Statistics Computed from the 3 matches you logged. Log match Your record Matches won 2 of 3 from 3 matches Sets won 2 of 3 from 3 matches Games won 17 of 31 from 3 matches Last results, newest first W L W No tie-break or deciding set so far. What went wrong most, lately Tags the player and the coach added after matches No tags yet. After you save a match, tap what needs work and it is counted here. By surface Hard won 2 of 3 What adds more here 2 more matches with a result for a win rate. Aces and double faults: tap them in right after you save your next score. First-serve and return percentages: ask someone to count one match from the side, then edit that match and add the counts. Results by racket and tension: pick the racket when you edit a match. Open Matches Recent matches Open a match to see the percentages computed from its own counts View all Opponent not recorded Dec 24, 2026 · Hard · Best of 3 7-5 WIN Opponent not recorded Dec 24, 2026 · Hard · Best of 3 4-6 LOSS Opponent not recorded Dec 24, 2026 · Hard · Best of 3 6-3 WIN",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 7,
+      "path": "/stats",
+      "alerts": [
+        ""
+      ],
+      "screen": "Statistics Computed from the 3 matches you logged. Log match Your record Matches won 2 of 3 from 3 matches Sets won 2 of 3 from 3 matches Games won 17 of 31 from 3 matches Last results, newest first W L W No tie-break or deciding set so far. What went wrong most, lately Tags the player and the coach added after matches No tags yet. After you save a match, tap what needs work and it is counted here. By surface Hard won 2 of 3 What adds more here 2 more matches with a result for a win rate. Aces and double faults: tap them in right after you save your next score. First-serve and return percentages: ask someone to count one match from the side, then edit that match and add the counts. Results b",
+      "shot": "shots/flow-desktop-c-stats-025-player-opens-stats.jpg",
+      "toasts": []
+    },
+    {
+      "viewport": "desktop",
+      "flow": "c-stats",
+      "step": "player-opens-matches",
+      "actor": "new-player",
+      "ok": true,
+      "note": "Matches 3 matches logged — your statistics are computed from these. Log match Opponent not recorded WIN 7-5 Dec 24, 2026 · Hard · Outdoor · Best of 3 Opponent not recorded LOSS 4-6 Dec 24, 2026 · Hard · Outdoor · Best of 3 Opponent not recorded WIN 6-3 Dec 24, 2026 · Hard · Outdoor · Best of 3",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 7,
+      "path": "/matches",
+      "alerts": [
+        ""
+      ],
+      "screen": "Matches 3 matches logged — your statistics are computed from these. Log match Opponent not recorded WIN 7-5 Dec 24, 2026 · Hard · Outdoor · Best of 3 Opponent not recorded LOSS 4-6 Dec 24, 2026 · Hard · Outdoor · Best of 3 Opponent not recorded WIN 6-3 Dec 24, 2026 · Hard · Outdoor · Best of 3",
+      "shot": "shots/flow-desktop-c-stats-026-player-opens-matches.jpg",
+      "toasts": []
+    },
+    {
+      "viewport": "desktop",
+      "flow": "d-team",
+      "step": "coach-creates-team",
+      "actor": "new-coach",
+      "ok": true,
+      "note": "team created",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 9,
+      "path": "/teams/cmy1syduk000bh94uiimjf3wd?add=1",
+      "alerts": [
+        ""
+      ],
+      "screen": "Back to all teams Synthetic Squad Add players Schedule Calendar Players The last 28 days. Sessions are the ones you ran. No players in this team yet. Add players",
+      "shot": "shots/flow-desktop-d-team-027-coach-creates-team.jpg",
+      "toasts": [
+        "Team created"
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "flow": "d-team",
+      "step": "coach-opens-team-and-adds-player",
+      "actor": "new-coach",
+      "ok": true,
+      "note": "Back to all teams Synthetic Squad Add players Schedule Calendar Team sessions, 28 days None recorded Turned up Not marked Matches, 28 days 2 won, 1 lost Nothing logged for a week Nobody Players The last 28 days. Sessions are the ones you ran. Pat SyntheticD Last logged now, Dec 24, 2026 · expense Sessions with you 1 Turned up Not marked Matches 2 won, 1 lost Strings None logged Group progress How much the group trained and played. Only sessions planned for this team count, and only today's players. Not enough data yet to compare: nothing is recorded for the 28 days before these. Group progress Last 28 days Team sessions None recorded Turned up Not enough data yet Matches 2 won, 1 lost Nothin",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 11,
+      "path": "/teams/cmy1syduk000bh94uiimjf3wd",
+      "alerts": [
+        ""
+      ],
+      "screen": "Back to all teams Synthetic Squad Add players Schedule Calendar Team sessions, 28 days None recorded Turned up Not marked Matches, 28 days 2 won, 1 lost Nothing logged for a week Nobody Players The last 28 days. Sessions are the ones you ran. Pat SyntheticD Last logged now, Dec 24, 2026 · expense Sessions with you 1 Turned up Not marked Matches 2 won, 1 lost Strings None logged Group progress How much the group trained and played. Only sessions planned for this team count, and only today's players. Not enough data yet to compare: nothing is recorded for the 28 days before these. Group progress Last 28 days Team sessions None recorded Turned up Not enough data yet Matches 2 won, 1 lost Nothin",
+      "shot": "shots/flow-desktop-d-team-028-coach-opens-team-and-adds-player.jpg",
+      "toasts": [
+        "1 player added to the team"
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "flow": "e-academy",
+      "step": "coach-creates-academy",
+      "actor": "new-coach",
+      "ok": true,
+      "note": "Academy Who belongs, and who coaches whom. Overview Members Structure Synthetic Academy desktop Academy admin Leave Members Structure",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 8,
+      "path": "/academy",
+      "alerts": [
+        ""
+      ],
+      "screen": "Academy Who belongs, and who coaches whom. Overview Members Structure Synthetic Academy desktop Academy admin Leave Members Structure",
+      "shot": "shots/flow-desktop-e-academy-029-coach-creates-academy.jpg",
+      "toasts": [
+        "Academy created"
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "flow": "e-academy",
+      "step": "coach-invites-player",
+      "actor": "new-coach",
+      "ok": true,
+      "note": "Academy members Synthetic Academy desktop Overview Members Structure Invite someone Only your own active connections. They join when they accept. You have no connection left to invite. Connect with someone new Members and invitations Casey SyntheticD Academy admin · TAI-C-1IYYWK Only admin Pat SyntheticD Player · TAI-P-EIYCST · Invitation pending Withdraw",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 10,
+      "path": "/academy/members",
+      "alerts": [
+        ""
+      ],
+      "screen": "Academy members Synthetic Academy desktop Overview Members Structure Invite someone Only your own active connections. They join when they accept. You have no connection left to invite. Connect with someone new Members and invitations Casey SyntheticD Academy admin · TAI-C-1IYYWK Only admin Pat SyntheticD Player · TAI-P-EIYCST · Invitation pending Withdraw",
+      "shot": "shots/flow-desktop-e-academy-030-coach-invites-player.jpg",
+      "toasts": [
+        "Invitation sent"
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "flow": "e-academy",
+      "step": "player-accepts-invitation",
+      "actor": "new-player",
+      "ok": true,
+      "note": "Academy Who belongs, and who coaches whom. Synthetic Academy desktop Player Leave RUN BY Casey SyntheticD",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 7,
+      "path": "/academy",
+      "alerts": [
+        ""
+      ],
+      "screen": "Academy Who belongs, and who coaches whom. Synthetic Academy desktop Player Leave RUN BY Casey SyntheticD",
+      "shot": "shots/flow-desktop-e-academy-031-player-accepts-invitation.jpg",
+      "toasts": [
+        "You joined the academy"
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "flow": "e-academy",
+      "step": "coach-assigns-himself",
+      "actor": "new-coach",
+      "ok": true,
+      "note": "coach options: Casey SyntheticD :: Academy structure Synthetic Academy desktop Overview Members Structure An assigned coach can see that player's record. A player can have at most three coaches, counting direct connections. No academy coach (0) Every player has an academy coach. Coach load Counts trainings and training calendar entries that include a player of this academy and are not cancelled. Work with people outside the academy is not included. The same time slot counts once, and overlapping hours count once. Casey SyntheticD",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 12,
+      "path": "/academy/structure",
+      "alerts": [
+        ""
+      ],
+      "screen": "Academy structure Synthetic Academy desktop Overview Members Structure An assigned coach can see that player's record. A player can have at most three coaches, counting direct connections. No academy coach (0) Every player has an academy coach. Coach load Counts trainings and training calendar entries that include a player of this academy and are not cancelled. Work with people outside the academy is not included. The same time slot counts once, and overlapping hours count once. Casey SyntheticD Academy admin ASSIGNED PLAYERS 1 LAST 7 DAYS 1 session · 1 h LAST 28 DAYS 1 session · 1 h NEXT 7 DAYS 0 sessions · 0 h Pat SyntheticD End",
+      "shot": "shots/flow-desktop-e-academy-032-coach-assigns-himself.jpg",
+      "toasts": [
+        "Coach assigned"
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "flow": "f-parent",
+      "step": "parent-finds-child-by-id",
+      "actor": "new-parent",
+      "ok": true,
+      "note": "request sent",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 7,
+      "path": "/connections",
+      "alerts": [
+        ""
+      ],
+      "screen": "Connections & Requests Request access to follow a player's progress. New Request YOUR ID TAI-F-1LD9JE Copy ID Give this to your child so they can send you a connection request. 0 Incoming 1 Sent 0 Active 0 Revoked Incoming Sent Active Revoked Incoming Requests 0 pending No incoming requests Requests from other people wait here for a decision.",
+      "shot": "shots/flow-desktop-f-parent-033-parent-finds-child-by-id.jpg",
+      "toasts": []
+    },
+    {
+      "viewport": "desktop",
+      "flow": "f-parent",
+      "step": "player-approves-parent",
+      "actor": "new-player",
+      "ok": true,
+      "note": "Connections & Requests Approve or reject connection requests from coaches and fans. New Request YOUR ID TAI-P-EIYCST Copy ID Give this to your coach or parent so they can send you a connection request. 0 Incoming 0 Sent 2 Active 0 Revoked Incoming Sent Active Revoked Incoming Requests 0 pending No i",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 6,
+      "path": "/connections",
+      "alerts": [
+        ""
+      ],
+      "screen": "Connections & Requests Approve or reject connection requests from coaches and fans. New Request YOUR ID TAI-P-EIYCST Copy ID Give this to your coach or parent so they can send you a connection request. 0 Incoming 0 Sent 2 Active 0 Revoked Incoming Sent Active Revoked Incoming Requests 0 pending No incoming requests Requests from other people wait here for a decision.",
+      "shot": "shots/flow-desktop-f-parent-034-player-approves-parent.jpg",
+      "toasts": [
+        "Connection approved"
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "flow": "f-parent",
+      "step": "parent-opens-child-page",
+      "actor": "new-parent",
+      "ok": true,
+      "note": "dashboard: Welcome, Morgan Viewing connected player's progress. Read-only You have read-only access. You can view but not edit any data. CONNECTED PLAYERS 1 PENDING REQUESTS 0 UPCOMING EVENTS 0 UNREAD NOTIFICATIONS 1 Connected Players Read-only 1 player you follow Manage PS Pat SyntheticD See their week, train :: child page: Pat SyntheticD Read-only Next 7 days Fallback session Thu, Dec 24, 02:54 PM Trainings UPCOMING No upcoming trainings. PAST Fallback session Thu, Dec 24, 02:54 PM Casey SyntheticD Matches and results Opponent not recorded Win 7-5 Thu, Dec 24 · Hard Opponent not recorded Loss 4-6 Thu, Dec 24 · Hard Opponent not recorded Win 6-3 Thu, Dec 24 · Hard MATCH RESULTS Matches won 2 of 3 from 3 matches Sets won 2 of 3 from 3 matches Games won 17 of 31 from 3 matches Last results, newest first W L W No tie-break or deciding set so far. BY SURFACE Hard won 2 of 3 Tournaments Not entered in any tournament yet.",
+      "console": [
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+      ],
+      "failed": [],
+      "denied": [
+        {
+          "status": 403,
+          "method": "GET",
+          "url": "/api/players/cmy1sx7zj0001jw7esvv95cjt/finance/summary",
+          "body": "{\"message\":\"You do not have access to this player's finances\"}"
+        }
+      ],
+      "apiCalls": 18,
+      "path": "/child",
+      "alerts": [
+        ""
+      ],
+      "screen": "Pat SyntheticD Read-only Next 7 days Fallback session Thu, Dec 24, 02:54 PM Trainings UPCOMING No upcoming trainings. PAST Fallback session Thu, Dec 24, 02:54 PM Casey SyntheticD Matches and results Opponent not recorded Win 7-5 Thu, Dec 24 · Hard Opponent not recorded Loss 4-6 Thu, Dec 24 · Hard Opponent not recorded Win 6-3 Thu, Dec 24 · Hard MATCH RESULTS Matches won 2 of 3 from 3 matches Sets won 2 of 3 from 3 matches Games won 17 of 31 from 3 matches Last results, newest first W L W No tie-break or deciding set so far. BY SURFACE Hard won 2 of 3 Tournaments Not entered in any tournament yet.",
+      "shot": "shots/flow-desktop-f-parent-035-parent-opens-child-page.jpg",
+      "toasts": []
+    },
+    {
+      "viewport": "desktop",
+      "flow": "f-parent",
+      "step": "parent-after-link-calendar",
+      "actor": "new-parent",
+      "ok": true,
+      "note": "Calendar Read-only Read-only view of the connected player's schedule. 1 events Export this month You have read-only access. You can view but not edit any data. Month Week Day December 2026 Today Types December 2026 M T W T F S S 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 1 2 3 Today EVENT TYPES Training 1 Tournament 0 Match 0 Travel 0 Recovery 0 TOURNAMENT CALENDARS ITF 0 ITF Junior 0 WTA 0 ATP 0 UTR 1684 USTA 0 Showing only your own sessions. Pick a c",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 10,
+      "path": "/calendar",
+      "alerts": [
+        ""
+      ],
+      "screen": "Calendar Read-only Read-only view of the connected player's schedule. 1 events Export this month You have read-only access. You can view but not edit any data. Month Week Day December 2026 Today Types December 2026 M T W T F S S 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 1 2 3 Today EVENT TYPES Training 1 Tournament 0 Match 0 Travel 0 Recovery 0 TOURNAMENT CALENDARS ITF 0 ITF Junior 0 WTA 0 ATP 0 UTR 1684 USTA 0 Showing only your own sessions. Pick a calendar to add tournaments. STATUS Confirmed — solid Tentative / Requested — dashed outline Completed — dimmed Cancelled — dashed & struck through Tournaments are coloured by federation; the left bar ",
+      "shot": "shots/flow-desktop-f-parent-036-parent-after-link-calendar.jpg",
+      "toasts": []
+    },
+    {
+      "viewport": "desktop",
+      "flow": "f-parent",
+      "step": "parent-after-link-finance",
+      "actor": "new-parent",
+      "ok": true,
+      "note": "Loading…",
+      "console": [
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+      ],
+      "failed": [],
+      "denied": [
+        {
+          "status": 403,
+          "method": "GET",
+          "url": "/api/players/cmy1sx7zj0001jw7esvv95cjt/finance/summary",
+          "body": "{\"message\":\"You do not have access to this player's finances\"}"
+        },
+        {
+          "status": 403,
+          "method": "GET",
+          "url": "/api/players/cmy1sx7zj0001jw7esvv95cjt/finance",
+          "body": "{\"message\":\"You do not have access to this player's finances\"}"
+        },
+        {
+          "status": 403,
+          "method": "GET",
+          "url": "/api/players/cmy1sx7zj0001jw7esvv95cjt/finance/summary",
+          "body": "{\"message\":\"You do not have access to this player's finances\"}"
+        },
+        {
+          "status": 403,
+          "method": "GET",
+          "url": "/api/players/cmy1sx7zj0001jw7esvv95cjt/finance",
+          "body": "{\"message\":\"You do not have access to this player's finances\"}"
+        }
+      ],
+      "apiCalls": 9,
+      "path": "/finance",
+      "alerts": [
+        ""
+      ],
+      "screen": "Finance Read-only Money in and out for the season: costs, prize money and support, against a budget. No access to this player's finances Only Pat can share this. Ask them to sign in, open Finance, choose the Access tab, pick “View” next to your name and press Grant.",
+      "shot": "shots/flow-desktop-f-parent-037-parent-after-link-finance.jpg",
+      "toasts": []
+    },
+    {
+      "viewport": "desktop",
+      "flow": "f-parent",
+      "step": "parent-after-link-tournaments",
+      "actor": "new-parent",
+      "ok": true,
+      "note": "Tournaments Read-only Read-only view of connected player tournaments. Player View Browse All Map You have read-only access. You can view but not edit any data. All Surfaces All Categories All Countries All Players All Statuses Refresh tournaments Each chip names the feed that listed the event and when that feed last confirmed it. “Added manually” rows were entered by hand. No player tournaments No tournament entries yet.",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 12,
+      "path": "/tournaments",
+      "alerts": [
+        ""
+      ],
+      "screen": "Tournaments Read-only Read-only view of connected player tournaments. Player View Browse All Map You have read-only access. You can view but not edit any data. All Surfaces All Categories All Countries All Players All Statuses Refresh tournaments Each chip names the feed that listed the event and when that feed last confirmed it. “Added manually” rows were entered by hand. No player tournaments No tournament entries yet.",
+      "shot": "shots/flow-desktop-f-parent-038-parent-after-link-tournaments.jpg",
+      "toasts": []
+    },
+    {
+      "viewport": "desktop",
+      "flow": "f-parent",
+      "step": "parent-after-link-connections",
+      "actor": "new-parent",
+      "ok": true,
+      "note": "Connections & Requests Request access to follow a player's progress. New Request YOUR ID TAI-F-1LD9JE Copy ID Give this to your child so they can send you a connection request. 0 Incoming 0 Sent 1 Active 0 Revoked Incoming Sent Active Revoked Incoming Requests 0 pending No incoming requests Requests from other people wait here for a decision.",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 4,
+      "path": "/connections",
+      "alerts": [
+        ""
+      ],
+      "screen": "Connections & Requests Request access to follow a player's progress. New Request YOUR ID TAI-F-1LD9JE Copy ID Give this to your child so they can send you a connection request. 0 Incoming 0 Sent 1 Active 0 Revoked Incoming Sent Active Revoked Incoming Requests 0 pending No incoming requests Requests from other people wait here for a decision.",
+      "shot": "shots/flow-desktop-f-parent-039-parent-after-link-connections.jpg",
+      "toasts": []
+    },
+    {
+      "viewport": "desktop",
+      "flow": "f-parent",
+      "step": "parent-after-link-notifications",
+      "actor": "new-parent",
+      "ok": true,
+      "note": "Notifications 1 unread notification Mark all read Notification settings All Unread (1) Archived Connection accepted Pat SyntheticD accepted your connection request. Dec 24, 4:55 PM",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 4,
+      "path": "/notifications",
+      "alerts": [
+        ""
+      ],
+      "screen": "Notifications 1 unread notification Mark all read Notification settings All Unread (1) Archived Connection accepted Pat SyntheticD accepted your connection request. Dec 24, 4:55 PM",
+      "shot": "shots/flow-desktop-f-parent-040-parent-after-link-notifications.jpg",
+      "toasts": []
+    },
+    {
+      "viewport": "desktop",
+      "flow": "g-forgot",
+      "step": "request-reset",
+      "actor": "anonymous",
+      "ok": true,
+      "note": "T Tennis AI EN The whole season, on one court. Reset isn't available yet This server cannot send email, so it can't send a reset link. Your coach can't reset your password in the app either. Whoever runs this TennisAI server can make you a reset link: ask your coach to contact them. Back to login",
+      "console": [],
+      "failed": [],
+      "denied": [],
+      "apiCalls": 1,
+      "path": "/forgot-password",
+      "alerts": [
+        ""
+      ],
+      "screen": "Reset isn't available yet This server cannot send email, so it can't send a reset link. Your coach can't reset your password in the app either. Whoever runs this TennisAI server can make you a reset link: ask your coach to contact them. Back to login",
+      "shot": "shots/flow-desktop-g-forgot-041-request-reset.jpg",
+      "toasts": []
+    }
+  ],
+  "logins": [],
+  "fatal": [],
+  "scenarios": [],
+  "routes": []
+}
