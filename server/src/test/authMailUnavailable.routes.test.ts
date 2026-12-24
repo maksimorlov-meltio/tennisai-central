@@ -58,6 +58,7 @@ describe("signup when verification is required but no mail can be sent", () => {
 
     expect(res.status).toBe(503);
     expect(res.body.message).toMatch(/temporarily unavailable/i);
+    expect(res.body.code).toBe("signup_mail_unavailable");
   });
 
   it("writes nothing at all — not even a lookup for an existing account", async () => {

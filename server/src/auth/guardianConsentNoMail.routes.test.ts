@@ -1,18 +1,14 @@
 // ============================================================================
 // HTTP route tests — a minor signs up on a server that cannot send email.
 //
-// THE TEMPTING SHORTCUT THIS FORBIDS
-// With no transport there is no way to get the consent link to a parent, so it
-// is very tempting to return it in the response, or print it to the log, "just
-// for development". Either would mean anyone who can read a signup response or
-// a log file can approve any child's account — the gate would be decoration.
-//
-// The correct behaviour is duller: create the account, mark it consent-required,
-// mint NOTHING, and let it wait.
+// With no transport there is no way to get the consent link to a parent. It
+// must not be handed out any other way (a response or a log would let anyone
+// approve any child), and an account must not be created that can then never be
+// opened. So signup is refused, and says why.
 //
 // ENV IS PINNED (this pairing has broken CI here before): the mail-off state is
-// only reachable with REQUIRE_EMAIL_VERIFICATION off as well, because signup
-// 503s outright when verification is demanded and no transport exists. Locally
+// reached with REQUIRE_EMAIL_VERIFICATION off here, so that the refusal under
+// test is the minor's own and not the general one. Locally
 // server/.env sets that flag; CI has no .env and gets the secure default. Both
 // are fixed here so the spec means the same thing in both places.
 // ============================================================================
@@ -42,7 +38,7 @@ vi.mock("../email/mailer", () => ({
 import { prisma } from "../db";
 import { authRouter } from "./routes";
 import { sendNotificationEmail } from "../email/mailer";
-import { createTestApp, prismaMockFrom, firstCallArg } from "../test/harness";
+import { createTestApp, prismaMockFrom } from "../test/harness";
 import { ageFromIsoDate, todayUtc } from "./age";
 import { GUARDIAN_CONSENT_PENDING_STATUS, minorAgeThreshold } from "./guardianConsent";
 
@@ -84,67 +80,40 @@ const minorSignup = () => ({
 beforeEach(() => {
   vi.clearAllMocks();
   db.user.findUnique.mockResolvedValue(null);
-  db.user.create.mockImplementation((args: { data: Record<string, unknown> }) =>
-    Promise.resolve({
-      id: "u-1",
-      publicId: args.data.publicId,
-      email: args.data.email,
-      passwordHash: args.data.passwordHash,
-      role: args.data.role,
-      firstName: args.data.firstName,
-      lastName: args.data.lastName,
-      emailVerified: true,
-      guardianConsentRequired: args.data.guardianConsentRequired ?? false,
-      guardianConsentAt: null,
-      guardianConsentToken: args.data.guardianConsentToken ?? null,
-      guardianConsentSentAt: args.data.guardianConsentSentAt ?? null,
-      guardianEmail: args.data.guardianEmail ?? null,
-      guardianName: args.data.guardianName ?? null,
-      dateOfBirth: args.data.dateOfBirth ?? null,
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    }),
-  );
 });
 
 describe("a minor signs up with no mail transport configured", () => {
-  it("creates the account, locked, and mints NO token at all", async () => {
+  it("is refused and nothing is written", async () => {
     const res = await request(app).post("/api/auth/signup").send(minorSignup());
 
-    expect(res.status).toBe(201);
-    const data = firstCallArg<{ data: Record<string, unknown> }>(db.user.create).data;
-    expect(data.guardianConsentRequired).toBe(true);
-    expect(data.guardianName).toBe("Marta Ramirez");
-    expect(data.guardianEmail).toBe("marta@example.com");
-    // No token, and no "sent at" claiming a link went out when none did.
-    expect(data.guardianConsentToken).toBeUndefined();
-    expect(data.guardianConsentSentAt).toBeUndefined();
-  });
-
-  it("does not call the mailer at all — its no-transport branch LOGS the link", async () => {
-    await request(app).post("/api/auth/signup").send(minorSignup());
+    expect(res.status).toBe(503);
+    expect(res.body.code).toBe("guardian_mail_unavailable");
+    expect(res.body.message).toMatch(/nothing has been saved/i);
+    expect(res.body.message).toMatch(/ask your coach/i);
+    expect(res.body.message).not.toMatch(/we've emailed/i);
+    expect(db.user.create).not.toHaveBeenCalled();
     expect(sendNotificationEmail).not.toHaveBeenCalled();
   });
 
-  it("says plainly that the account is waiting, without inventing a link", async () => {
-    const res = await request(app).post("/api/auth/signup").send(minorSignup());
+  it("says that rather than asking for guardian details it could not use", async () => {
+    const { guardianName: _n, guardianEmail: _e, ...bare } = minorSignup();
 
-    expect(res.body.message).toMatch(/waiting for a parent or guardian/i);
-    expect(res.body.message).toMatch(/cannot send email/i);
-    expect(res.body.message).not.toContain("guardian-consent?token=");
-    expect(JSON.stringify(res.body)).not.toContain("guardianConsentToken");
-    expect(JSON.stringify(res.body)).not.toContain("/guardian-consent");
+    const res = await request(app).post("/api/auth/signup").send(bare);
+
+    expect(res.body.code).toBe("guardian_mail_unavailable");
   });
 
-  it("still refuses the login — an account nobody can approve waits, it does not open", async () => {
-    const create = await request(app).post("/api/auth/signup").send(minorSignup());
-    expect(create.status).toBe(201);
+  it("publishes that it has no mail, so the form can say so first", async () => {
+    const res = await request(app).get("/api/auth/signup-policy");
 
+    expect(res.body.data).toMatchObject({ emailAvailable: false, signupOpen: true });
+  });
+
+  it("tells an account already stuck that no email was sent", async () => {
     db.user.findUnique.mockResolvedValue({
       id: "u-1",
       email: "junior@example.com",
-      // A real bcrypt digest of the signup password, so the comparison in the
-      // route genuinely succeeds and the refusal is the gate, not a bad password.
+      // A real bcrypt digest, so the refusal is the gate and not a bad password.
       passwordHash: (await import("bcryptjs")).default.hashSync("correct-horse-battery", 4),
       role: "player",
       firstName: "Juana",
@@ -154,6 +123,7 @@ describe("a minor signs up with no mail transport configured", () => {
       guardianConsentAt: null,
       guardianConsentToken: null,
       guardianConsentSentAt: null,
+      guardianEmail: "marta@example.com",
     });
 
     const res = await request(app)
@@ -161,6 +131,11 @@ describe("a minor signs up with no mail transport configured", () => {
       .send({ email: "junior@example.com", password: "correct-horse-battery" });
 
     expect(res.status).toBe(GUARDIAN_CONSENT_PENDING_STATUS);
+    expect(res.body.code).toBe("guardian_consent_not_sent");
+    expect(res.body.message).toMatch(/no approval email has been sent/i);
+    expect(res.body.message).not.toMatch(/we've emailed/i);
     expect(JSON.stringify(res.body)).not.toContain("accessToken");
+    expect(db.user.update).not.toHaveBeenCalled();
+    expect(sendNotificationEmail).not.toHaveBeenCalled();
   });
 });

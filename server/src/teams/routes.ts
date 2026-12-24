@@ -7,6 +7,7 @@ import { assertIsPlayerOrCoach, readablePlayerIds, requireRole } from "../authz"
 import { loadLastLogged } from "../coach/loadLastLogged";
 import { REMINDER_SELECT } from "../stringSetups/restringReminder";
 import { summariseTeam, windowsAt } from "./overview";
+import { effectiveResult, readScoreSets } from "../stats/setRules";
 
 export const teamsRouter = Router();
 teamsRouter.use(requireAuth);
@@ -128,7 +129,7 @@ teamsRouter.get(
           }),
           prisma.match.findMany({
             where: { ...mine, date: { gte: windows.previous.from, lte: now } },
-            select: { playerId: true, date: true, result: true },
+            select: { playerId: true, date: true, result: true, scoreSets: true },
           }),
           prisma.stringSetup.findMany({
             where: mine,
@@ -142,7 +143,12 @@ teamsRouter.get(
       playerIds: ids,
       windows,
       sessions: sessions ?? [],
-      matches: matches ?? [],
+      // The same rule as the player's own Stats: an unrecorded result is read from the score.
+      matches: (matches ?? []).map((m) => ({
+        playerId: m.playerId,
+        date: m.date,
+        result: effectiveResult({ result: m.result, scoreSets: readScoreSets(m.scoreSets) }).result,
+      })),
       setups: setups ?? [],
     });
 

@@ -166,6 +166,30 @@ export function evidenceHash(evidence: AdviceEvidence, promptVersion: string): s
 }
 
 /**
+ * Replaces the advised players' own names, typed into a title, review or note,
+ * with the labels the model already uses; `restoreNames` puts them back. It
+ * catches exact names only. Nicknames, misspellings and other people's names
+ * still go, so this is a reduction, not a guarantee of anonymity.
+ */
+export function nameMasker(people: ({ firstName: string; lastName: string } | undefined)[]): (text: string) => string {
+  const labels = new Map<string, string>();
+  people.forEach((p, i) => {
+    if (!p) return;
+    for (const name of new Set([`${p.firstName} ${p.lastName}`, p.firstName, p.lastName].map((n) => n?.trim().toLowerCase()))) {
+      if (!name || name.length < 2) continue;
+      // Two players share it: which one is meant is not ours to guess.
+      labels.set(name, labels.has(name) ? "a player" : `Player ${i + 1}`);
+    }
+  });
+  if (labels.size === 0) return (text) => text;
+  const names = [...labels.keys()]
+    .sort((a, b) => b.length - a.length)
+    .map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  const pattern = new RegExp(`(?<![\\p{L}\\p{N}])(?:${names.join("|")})(?![\\p{L}\\p{N}])`, "giu");
+  return (text) => text.replace(pattern, (found) => labels.get(found.toLowerCase()) ?? "a player");
+}
+
+/**
  * Fetches the coach's own sessions for these players. Scoped to `coachId` on
  * purpose: a coach may only reason over training they ran themselves, even for
  * a player another coach also works with.
@@ -200,15 +224,34 @@ export async function loadTrainingRows(
     },
   });
 
+  const people =
+    (await prisma.user.findMany({
+      where: { id: { in: playerIds } },
+      select: { id: true, firstName: true, lastName: true },
+    })) ?? [];
+  const mask = nameMasker(playerIds.map((id) => people.find((p) => p.id === id)));
+  const maskField = (v: unknown) => (typeof v === "string" ? mask(v) : v);
+
   return rows.map(({ playerSessionFeedback, participants, ...row }) => {
     const participantIds = (participants ?? []).map((p) => p.playerId);
     const checkIns = playerIds.flatMap((id, player) => {
       const own = checkInOf(playerSessionFeedback, participantIds, id);
       if (!own) return [];
       const { submittedBy: _by, submittedAt: _at, ...said } = own;
-      return [{ ...said, player }];
+      return [{ ...said, ...(said.note ? { note: mask(said.note) } : {}), player }];
     });
-    return { ...row, checkIns };
+    return {
+      ...row,
+      title: mask(row.title),
+      goal: row.goal === null ? null : mask(row.goal),
+      // Only the three fields buildEvidence reads.
+      review: {
+        rating: pick(row.review, "rating"),
+        workedOn: maskField(pick(row.review, "workedOn")),
+        nextSteps: maskField(pick(row.review, "nextSteps")),
+      },
+      checkIns,
+    };
   });
 }
 

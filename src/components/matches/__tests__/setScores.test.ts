@@ -73,6 +73,7 @@ describe("parseSetRows", () => {
   });
 });
 
+// The server reads stored matches by the same table: server/src/stats/record.test.ts.
 describe("resultFromSets", () => {
   const read = (score: string) =>
     resultFromSets(

@@ -168,7 +168,9 @@ export function isMinorAccount(user: MinorCheckFields, now: Date = new Date()): 
 export const GUARDIAN_CONSENT_TTL_DAYS = 30;
 
 // KNOWN GAP, deliberately left open rather than half-built: there is no
-// self-service way to re-issue a consent link. If the 30 days lapse, the
+// self-service way to re-issue a consent link that EXPIRED. (A link that was
+// never sent at all is sent at the next sign-in once mail works; see
+// auth/routes.ts.) If the 30 days lapse, the
 // account is stuck — signing up again is refused (the email is registered) and
 // nothing else mints a new token. The fix is a "resend to guardian" endpoint,
 // which needs its own rate limiting and its own thinking about who is allowed
@@ -225,6 +227,20 @@ export const GUARDIAN_CONSENT_PENDING_CODE = "guardian_consent_pending";
 export const GUARDIAN_CONSENT_PENDING_MESSAGE =
   "This account is waiting for your parent or guardian to approve it. " +
   "We've emailed them a link — you can sign in as soon as they confirm.";
+
+/** The same 423, when no approval email ever left this server. */
+export const GUARDIAN_CONSENT_NOT_SENT_CODE = "guardian_consent_not_sent";
+
+export const GUARDIAN_CONSENT_NOT_SENT_MESSAGE =
+  "This account needs a parent or guardian's approval, but no approval email has been sent to them. " +
+  "It cannot be approved from inside the app. Ask your coach to contact whoever runs TennisAI.";
+
+/** The same 423, when the link that was emailed is past its window. */
+export const GUARDIAN_CONSENT_EXPIRED_CODE = "guardian_consent_expired";
+
+export const GUARDIAN_CONSENT_EXPIRED_MESSAGE =
+  "This account still needs a parent or guardian's approval, and the link we emailed them has expired. " +
+  "A new one cannot be sent from inside the app. Ask your coach to contact whoever runs TennisAI.";
 
 /** One uniform failure for every bad-token case (unknown, expired, already used). */
 export const GUARDIAN_CONSENT_INVALID_MESSAGE =

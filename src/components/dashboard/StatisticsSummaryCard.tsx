@@ -110,7 +110,15 @@ export function StatisticsSummaryCard() {
       <div className="grid grid-cols-2 gap-4">
         <Figure
           label={t("statsCard.winRate")}
-          value={formatPct(stats.winRatePct)}
+          // A percentage from one or two matches says nothing: below the
+          // minimum the server publishes, show the count instead.
+          value={
+            stats.resultsRecorded >= (stats.minimum?.results ?? 5)
+              ? formatPct(stats.winRatePct)
+              : stats.resultsRecorded > 0
+                ? `${stats.wins}/${stats.resultsRecorded}`
+                : formatPct(null)
+          }
           caption={
             stats.resultsRecorded > 0
               ? t("statsCard.fromWithResult", { count: stats.resultsRecorded })

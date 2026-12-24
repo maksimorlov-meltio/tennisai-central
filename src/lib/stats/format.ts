@@ -12,6 +12,8 @@ import type {
   AggregateMatchStats,
   MatchFormat,
   MatchSetScore,
+  PctMinimum,
+  RecordTally,
   StatMetric,
 } from "@/types";
 
@@ -95,6 +97,19 @@ export function formatSample(metric: StatMetric | undefined | null): string {
   return t("matches.sampleFrom", { sample: matchCountLabel(metric.sample) });
 }
 
+/**
+ * May this percentage be printed, or only the counts behind it? The same rule
+ * the server applies to a month in the trend: enough points, over enough matches.
+ */
+export function canStatePct(metric: StatMetric, minimum: PctMinimum): boolean {
+  return (metric.total ?? 0) >= minimum.points && metric.sample >= minimum.matches;
+}
+
+/** "31 of 54" */
+export function formatOutOf(won: number, total: number): string {
+  return t("statsRecord.outOf", { won: formatNumber(won), total: formatNumber(total) });
+}
+
 /** "12–4" (en dash) — or "—" when no result has been recorded. */
 export function formatWinLoss(wins: number | null, losses: number | null): string {
   if (wins === null || losses === null) return NO_VALUE;
@@ -131,6 +146,7 @@ export function matchFormatLabel(format: string): string {
 }
 
 const noData = (): StatMetric => ({ value: null, sample: 0 });
+const nonePlayed = (): RecordTally => ({ won: 0, total: 0, matches: 0 });
 
 /**
  * The honest zero-state: shape-complete with every metric null. Used by the
@@ -146,6 +162,15 @@ export function emptyAggregateStats(): AggregateMatchStats {
     winRatePct: null,
     firstMatchDate: null,
     lastMatchDate: null,
+    minimum: { results: 5, points: 40, matches: 2 },
+    record: {
+      sets: nonePlayed(),
+      games: nonePlayed(),
+      tieBreaks: nonePlayed(),
+      decidingSets: nonePlayed(),
+      resultsFromScore: 0,
+      opponents: [],
+    },
     surfaces: [],
     racquets: [],
     matchesWithoutRacquet: 0,

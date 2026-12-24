@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { CoachVisibilityNote } from "@/components/CoachVisibilityNote";
 import { QuickCheckInExtras } from "@/components/mobile/QuickCheckInExtras";
 import { QuickChip, QuickFormError, QuickSheetFooter } from "@/components/mobile/QuickSheetParts";
+import { QuickMatchCounts } from "@/components/mobile/QuickMatchCounts";
 import { QuickMatchTags } from "@/components/mobile/QuickMatchTags";
 import type { SavedStringJob } from "@/components/mobile/QuickStringJob";
 import { useMatches } from "@/hooks/api/matches";
@@ -113,12 +114,13 @@ function MatchSaved({ match, onDone }: { match: Match; onDone: () => void }) {
   const tournaments = usePlayerTournaments();
   const [tagging, setTagging] = useState(false);
   const lines = matchChanges({ now: new Date(), saved: match, matches: matches.data, tournaments: tournaments.data });
-  // Every tag refetches the match list. Once tagging has begun that refetch
+  // Every tag and count refetches the match list. Once tagging has begun that refetch
   // must not blank the lines above the chips and move them under the thumb.
   const sources = tagging && matches.data ? [] : [matches, tournaments];
   return (
     <Panel sources={sources} primary={matches} lines={lines} onDone={onDone}>
       <QuickMatchTags matchId={match.id} onTag={() => setTagging(true)} />
+      <QuickMatchCounts matchId={match.id} onChange={() => setTagging(true)} />
     </Panel>
   );
 }

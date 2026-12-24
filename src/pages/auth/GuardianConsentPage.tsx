@@ -11,11 +11,12 @@
 
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { AlertCircle, CheckCircle2, Loader2, ShieldQuestion } from "lucide-react";
+import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { apiClient } from "@/api/client";
 import type { ApiResponse } from "@/types";
 import { interleave, slot, useT } from "@/lib/i18n";
+import { AuthHeading, AuthStatus } from "@/components/auth/AuthStatus";
 
 interface ConsentResult {
   childFirstName: string;
@@ -49,65 +50,45 @@ export default function GuardianConsentPage() {
 
   if (status === "approved") {
     return (
-      <div className="flex flex-col items-center gap-4 py-6 text-center">
-        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
-          <CheckCircle2 className="h-6 w-6 text-primary" />
-        </div>
-        <div className="space-y-1">
-          <h2 className="text-xl font-semibold text-foreground">{t("auth.consent.approvedTitle")}</h2>
-          <p className="text-sm text-muted-foreground">
-            {result?.childFirstName
-              ? t("auth.consent.approvedNamed", {
-                  name: result.childFirstName,
-                  role: result.accountRole ? t("auth.consent.approvedRole", { role: result.accountRole }) : "",
-                })
-              : t("auth.consent.approvedUnnamed")}
-          </p>
-          <p className="text-sm text-muted-foreground">{message}</p>
-        </div>
-        <p className="max-w-sm text-xs text-muted-foreground">{t("auth.consent.withdraw")}</p>
-        <Button asChild variant="outline">
+      <AuthStatus icon={CheckCircle2} title={t("auth.consent.approvedTitle")}>
+        <p className="text-sm text-muted-foreground">
+          {result?.childFirstName
+            ? t("auth.consent.approvedNamed", {
+                name: result.childFirstName,
+                role: result.accountRole ? t("auth.consent.approvedRole", { role: result.accountRole }) : "",
+              })
+            : t("auth.consent.approvedUnnamed")}
+        </p>
+        <p className="text-sm text-muted-foreground">{message}</p>
+        <p className="text-xs text-muted-foreground">{t("auth.consent.withdraw")}</p>
+        <Button asChild variant="outline" size="lg" className="w-full">
           <Link to="/">{t("auth.consent.goToApp")}</Link>
         </Button>
-      </div>
+      </AuthStatus>
     );
   }
 
   if (status === "error" || status === "no-token") {
     return (
-      <div className="flex flex-col items-center gap-4 py-6 text-center">
-        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-muted">
-          <AlertCircle className="h-6 w-6 text-destructive" />
-        </div>
-        <div className="space-y-1">
-          <h2 className="text-xl font-semibold text-foreground">{t("auth.consent.errorTitle")}</h2>
-          <p className="text-sm text-muted-foreground">
-            {status === "no-token" ? t("auth.consent.noToken") : message}
-          </p>
-        </div>
+      <AuthStatus icon={AlertCircle} tone="problem" title={t("auth.consent.errorTitle")}>
+        <p className="text-sm text-muted-foreground">
+          {status === "no-token" ? t("auth.consent.noToken") : message}
+        </p>
         {/* Deliberately does NOT say "sign up again": the email is already
             registered, so a second attempt is refused. There is no self-service
             way to re-issue a consent link yet — see the note in
             server/src/auth/guardianConsent.ts. */}
-        <p className="max-w-sm text-xs text-muted-foreground">{t("auth.consent.errorHelp")}</p>
-        <Button asChild variant="outline">
+        <p className="text-xs text-muted-foreground">{t("auth.consent.errorHelp")}</p>
+        <Button asChild variant="outline" size="lg" className="w-full">
           <Link to="/">{t("auth.consent.goToApp")}</Link>
         </Button>
-      </div>
+      </AuthStatus>
     );
   }
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col items-center gap-3 text-center">
-        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
-          <ShieldQuestion className="h-6 w-6 text-primary" />
-        </div>
-        <div className="space-y-1">
-          <h2 className="text-xl font-semibold text-foreground">{t("auth.consent.title")}</h2>
-          <p className="text-sm text-muted-foreground">{t("auth.consent.subtitle")}</p>
-        </div>
-      </div>
+      <AuthHeading title={t("auth.consent.title")}>{t("auth.consent.subtitle")}</AuthHeading>
 
       <div className="space-y-2 rounded-lg border border-border bg-muted/40 p-4 text-sm text-muted-foreground">
         <p className="font-medium text-foreground">{t("auth.consent.agreeingTitle")}</p>
@@ -126,7 +107,7 @@ export default function GuardianConsentPage() {
         </p>
       </div>
 
-      <Button className="w-full" onClick={approve} disabled={status === "submitting"}>
+      <Button size="lg" className="h-auto min-h-11 w-full whitespace-normal py-2" onClick={approve} disabled={status === "submitting"}>
         {status === "submitting" ? (
           <Loader2 className="h-4 w-4 animate-spin" />
         ) : (

@@ -377,7 +377,7 @@ describe("a member whose link to the coach has ended", () => {
     db.connectionRequest.findMany.mockResolvedValue([]);
     db.user.findMany.mockImplementation(async ({ where }: { where: { id: { in: string[] } } }) => where.id.in.map((id) => ({ id })));
     db.match.findMany.mockImplementation(scoped([
-      { playerId: "p1", date: recent, result: "win" },
+      { playerId: "p1", date: recent, result: null, scoreSets: [{ player: 6, opponent: 4 }] /* read as a win */ },
       { playerId: "gone", date: recent, result: "loss" },
     ]));
     db.stringSetup.findMany.mockImplementation(scoped([

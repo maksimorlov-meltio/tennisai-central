@@ -16,7 +16,8 @@ export function ok<T>(res: Response, data: T, message?: string, status = 200) {
 
 /** A domain error the route can throw to produce a specific status + message. */
 export class HttpError extends Error {
-  constructor(public status: number, message: string) {
+  /** `code` is a stable name the client can translate by. */
+  constructor(public status: number, message: string, public code?: string) {
     super(message);
     this.name = "HttpError";
   }
@@ -46,7 +47,7 @@ export function errorHandler(err: unknown, _req: Request, res: Response, _next: 
   if (res.headersSent) return;
 
   if (err instanceof HttpError) {
-    return res.status(err.status).json({ message: err.message });
+    return res.status(err.status).json({ message: err.message, ...(err.code ? { code: err.code } : {}) });
   }
   if (err instanceof ZodError) {
     return res.status(400).json({ message: "Invalid request data", issues: err.flatten() });

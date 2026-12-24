@@ -4,6 +4,7 @@ import { useConnections } from "@/store/ConnectionStore";
 import { useT } from "@/lib/i18n";
 import { StatusBadge, RoleBadge, EmptyState } from "@/components/ui/shared";
 import { DashboardCard } from "@/components/dashboard/DashboardCard";
+import { MyIdCard } from "@/components/connections/MyIdCard";
 import { LinkNotice } from "@/components/connections/LinkNotice";
 import { NewConnectionDialog } from "@/components/connections/NewConnectionDialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -63,11 +64,11 @@ export function RequestRow({
   const canRevoke = isActive && isParticipant;
 
   return (
-    <div className="flex items-center gap-4 rounded-xl border border-border bg-card p-4 transition-colors hover:bg-accent/30">
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-xl border border-border bg-card p-4 transition-colors hover:bg-accent/30 sm:flex-nowrap">
       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
         {name.split(" ").map((n) => n[0]).join("")}
       </div>
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1 basis-40">
         <div className="flex items-center gap-2">
           <span className="truncate font-medium text-foreground">{name}</span>
           <RoleBadge role={role} />
@@ -79,7 +80,7 @@ export function RequestRow({
         {canDecide && req.toUserRole === "player" && <LinkNotice role={req.fromUserRole} deciding />}
       </div>
       <TooltipProvider delayDuration={150}>
-        <div className="flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-2">
           {isPending && !isSent && onApprove && onReject ? (
             <>
               <Tooltip>
@@ -219,6 +220,8 @@ export default function ConnectionsPage() {
           </Button>
         )}
       </div>
+
+      {user?.publicId && <MyIdCard publicId={user.publicId} role={role} />}
 
       <NewConnectionDialog open={dialogOpen} onOpenChange={setDialogOpen} onRequestSent={sendRequest} />
 

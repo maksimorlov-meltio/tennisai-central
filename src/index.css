@@ -57,11 +57,24 @@
 
     /* Tennis-themed accents */
     --tennis-ball: 72 95% 60%;
+    --tennis-ball-shade: 76 62% 34%;
     --court-clay: 14 65% 55%;
     --court-grass: 110 40% 38%;
     --court-hard: 210 70% 45%;
     --court-line: 0 0% 100%;
     --net-shadow: 220 30% 12%;
+
+    /* The court behind the landing and sign-in pages: forest green at dusk.
+       It stays dark in both themes, so the text on it is always paper. */
+    --court-apron: 150 36% 11%;
+    --court-play: 146 30% 23%;
+    --court-paint: 70 18% 82%;
+    --court-net: 150 40% 5%;
+    --court-lamp: 60 60% 85%;
+    --court-text: 48 33% 96%;
+    --court-muted: 110 14% 79%;
+    --court-accent: 112 32% 70%;
+    --court-edge: 145 16% 36%;
 
     /* Calendar palette — event-type & federation colours. Matte/desaturated
        hues kept consistent (same H/S) between themes; only L is tuned per
@@ -149,6 +162,13 @@
     --court-line: 210 20% 92%;
     --net-shadow: 0 0% 0%;
 
+    /* The same court after dark. */
+    --court-apron: 150 24% 7%;
+    --court-play: 146 26% 15%;
+    --court-paint: 80 10% 66%;
+    --court-net: 150 40% 2%;
+    --court-edge: 145 12% 28%;
+
     /* Calendar palette — same H/S as light, L raised so each hue clears
        4.5:1 as TEXT against BOTH dark surfaces a chip sits on: --background
        (#121212) and the lighter --card (#171717). Card is the binding one;
@@ -172,7 +192,27 @@
     @apply border-border;
   }
 
+  /* ── Nothing wider than the phone ──────────────────────────────────────
+     A grid or flex child defaults to `min-width: auto`, so one line of
+     `truncate` text inside it sets the width of the column, then of the page:
+     a player with a few notifications got a 516px page on a 390px phone and
+     could not tap the quick actions. Let those children shrink, here, once.
+     `:where` has no specificity, so any `min-w-*` class still wins.
+     Guarded by src/layouts/__tests__/phoneOverflow.test.tsx. */
+  :where(.grid, .inline-grid) > *,
+  :where(.flex, .inline-flex) > :where(.flex-1) {
+    min-width: 0;
+  }
+
+  /* Toasts sit above the phone's bottom bar, not on it. */
+  @media (max-width: 767px) {
+    body:has([data-testid="bottom-nav"]) [data-sonner-toaster][data-y-position="bottom"] {
+      bottom: calc(5rem + env(safe-area-inset-bottom, 0px)) !important;
+    }
+  }
+
   body {
+    overflow-wrap: break-word;
     @apply bg-background text-foreground antialiased;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     font-feature-settings: "cv11", "ss01";
@@ -411,68 +451,51 @@
   }
   .animate-marquee { animation: marquee 40s linear infinite; }
 
-  /* ── Ambient court ──────────────────────────────────────────────────────
-     The background layer behind the app shell and the landing hero.
-
-     Court geometry rather than particles or drifting gradient blobs: the
-     subject already has its own visual language, and a tennis app whose
-     background could equally belong to a crypto dashboard has wasted the one
-     thing it owns. Everything here is `transform` / `opacity` /
-     `stroke-dashoffset`, so it composites on the GPU and never triggers
-     layout.
-
-     Motion is deliberately slower than anything a person watches on purpose.
-     A rally arc takes twelve seconds and the court itself takes a minute and a
-     half to cross; the layer should register as depth, not as something
-     competing with the data on top of it.
-
-     Reduced motion needs no handling here — the global block above clamps
-     every animation to 0.01ms, and each of these ends on a keyframe that is
-     either its resting position or fully transparent. */
-  @keyframes ambient-pan {
-    0%   { transform: translate3d(-1.5%, 0, 0) scale(1.03); }
-    50%  { transform: translate3d(1.5%, -0.9%, 0) scale(1.05); }
-    100% { transform: translate3d(-1.5%, 0, 0) scale(1.03); }
-  }
-  .ambient-pan {
-    animation: ambient-pan var(--pan-dur, 90s) ease-in-out infinite;
-    will-change: transform;
-    transform-origin: 50% 50%;
+  /* ── The public court (CourtBackdrop) ───────────────────────────────────
+     `on-court` re-points the ordinary tokens for anything sitting on the dark
+     court, so buttons, links and focus rings need no variants of their own:
+     the `ink` button turns to paper and the focus ring stays visible. */
+  .on-court {
+    --background: var(--court-apron);
+    --foreground: var(--court-text);
+    --muted: var(--court-play);
+    --muted-foreground: var(--court-muted);
+    --accent: var(--court-play);
+    --accent-foreground: var(--court-text);
+    --ink: var(--court-text);
+    --ink-foreground: var(--court-apron);
+    --primary: var(--court-accent);
+    --primary-foreground: var(--court-apron);
+    --input: var(--court-edge);
+    --border: var(--court-edge);
+    --ring: var(--court-text);
+    color: hsl(var(--foreground));
   }
 
-  /* A ball's path across the court, drawn on and then off again.
-     The paths carry pathLength="1", so one dash of length 1 covers the whole
-     stroke whatever its real geometry: offset 1 is hidden before the start,
-     0 is fully drawn, -1 is hidden past the end. That normalisation is what
-     lets four arcs of completely different lengths share one keyframe. */
-  @keyframes ambient-rally {
-    0%   { stroke-dashoffset: 1;  opacity: 0; }
-    14%  { opacity: var(--rally-peak, 1); }
-    56%  { opacity: var(--rally-peak, 1); }
-    100% { stroke-dashoffset: -1; opacity: 0; }
-  }
-  .ambient-rally {
-    stroke-dasharray: 1 1;
-    animation: ambient-rally var(--rally-dur, 12s) cubic-bezier(0.45, 0, 0.35, 1) infinite;
-    animation-delay: var(--rally-delay, 0s);
-    opacity: 0;
+  /* The phone version of the backdrop's scrim: apron fading in above a block of
+     text, solid from where its words start (the block's top padding). */
+  @media (max-width: 1023px) {
+    .court-fade-top {
+      background: linear-gradient(
+        to bottom,
+        hsl(var(--court-apron) / 0) 0,
+        hsl(var(--court-apron)) var(--fade)
+      );
+    }
   }
 
-  /* Loose balls, drifting. Two axes at different periods so the path is a
-     slow Lissajous rather than a visible straight line back and forth. */
-  @keyframes ambient-drift-x {
-    0%, 100% { transform: translateX(calc(var(--drift-x, 26px) * -1)); }
-    50%      { transform: translateX(var(--drift-x, 26px)); }
+  .court-light {
+    background:
+      radial-gradient(ellipse 60% 55% at 88% 6%, hsl(var(--court-lamp) / 0.2), hsl(var(--court-lamp) / 0) 100%),
+      radial-gradient(ellipse 130% 110% at 62% 40%, hsl(var(--court-net) / 0) 45%, hsl(var(--court-net) / 0.62) 100%);
   }
-  @keyframes ambient-drift-y {
-    0%, 100% { transform: translateY(var(--drift-y, 18px)); }
-    50%      { transform: translateY(calc(var(--drift-y, 18px) * -1)); }
-  }
-  .ambient-drift {
-    animation: ambient-drift-x var(--drift-dur-x, 34s) ease-in-out infinite;
-  }
-  .ambient-drift > * {
-    animation: ambient-drift-y var(--drift-dur-y, 23s) ease-in-out infinite;
+
+  .court-grain {
+    background-image:
+      radial-gradient(hsl(var(--court-lamp) / 0.07) 0.6px, transparent 0.9px),
+      radial-gradient(hsl(var(--court-net) / 0.35) 0.7px, transparent 1px);
+    background-size: 5px 5px, 7px 7px;
+    background-position: 0 0, 2px 3px;
   }
 
   /* ── Activated icons ────────────────────────────────────────────────────

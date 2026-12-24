@@ -119,3 +119,116 @@ export const searchableDestinations: NavItem[] = [...navItems, ...accountItems];
 export function roleCanAccess(role: UserRole, to: string): boolean {
   return searchableDestinations.some((item) => item.to === to && item.roles.includes(role));
 }
+
+// ─── How those destinations are arranged ───
+//
+// Nothing below adds a destination. It says where each entry of `navItems`
+// sits: under which heading (desktop sidebar and the phone's "More" sheet),
+// which four or fewer are on the phone's bottom bar, and which pages are
+// close enough relatives to link to each other at the top of the page.
+
+export interface NavGroup {
+  id: "home" | "matches" | "training" | "season" | "people" | "players" | "child" | "academy" | "system";
+  items: NavItem[];
+}
+
+type GroupSpec = [NavGroup["id"], string[]];
+
+const GROUPS: Record<UserRole, GroupSpec[]> = {
+  player: [
+    ["home", ["/dashboard", "/notifications"]],
+    ["matches", ["/matches", "/stats", "/tournaments"]],
+    ["training", ["/trainings", "/training-plans", "/training-requests"]],
+    ["season", ["/calendar", "/equipment", "/finance"]],
+    ["people", ["/connections", "/academy"]],
+  ],
+  coach: [
+    ["home", ["/dashboard", "/notifications"]],
+    ["players", ["/players", "/teams", "/connections", "/academy"]],
+    ["training", ["/trainings", "/session-builder", "/training-plans", "/training-requests"]],
+    ["season", ["/calendar", "/tournaments", "/finance"]],
+  ],
+  observer: [
+    ["home", ["/dashboard", "/notifications"]],
+    ["child", ["/child", "/connections"]],
+    ["season", ["/calendar", "/tournaments", "/finance"]],
+  ],
+  admin: [
+    ["home", ["/dashboard", "/notifications"]],
+    ["academy", ["/academy", "/connections"]],
+    ["season", ["/tournaments"]],
+    ["system", ["/admin/alerts"]],
+  ],
+};
+
+export interface NavTab {
+  to: string;
+  /** Shorter than the sidebar's label: it has a fifth of a phone to fit in. */
+  labelKey: string;
+  icon: React.ReactNode;
+}
+
+/**
+ * The phone's bottom bar, left to right. "More" is added by the bar itself, and
+ * the quick-actions button sits in the middle for the roles that have one.
+ */
+const TABS: Record<UserRole, [to: string, labelKey: string][]> = {
+  player: [["/dashboard", "home"], ["/trainings", "training"], ["/matches", "matches"], ["/equipment", "gear"]],
+  coach: [["/dashboard", "home"], ["/players", "players"], ["/trainings", "training"], ["/calendar", "calendar"]],
+  observer: [["/dashboard", "home"], ["/child", "child"], ["/calendar", "calendar"], ["/tournaments", "tournaments"]],
+  admin: [["/dashboard", "home"], ["/academy", "academy"], ["/connections", "connections"], ["/tournaments", "tournaments"]],
+};
+
+/** Related pages that link to each other across the top on a phone. */
+const SECTIONS: string[][] = [
+  ["/trainings", "/session-builder", "/training-plans", "/training-requests"],
+  ["/matches", "/stats", "/tournaments"],
+  ["/players", "/teams"],
+];
+
+/** Is `pathname` the page `to`, or one beneath it? */
+export function isUnder(pathname: string, to: string): boolean {
+  return pathname === to || pathname.startsWith(`${to}/`);
+}
+
+function itemFor(role: UserRole, to: string): NavItem | undefined {
+  return navItems.find((item) => item.to === to && item.roles.includes(role));
+}
+
+export function navGroupsFor(role: UserRole): NavGroup[] {
+  return GROUPS[role].map(([id, paths]) => ({
+    id,
+    items: paths.flatMap((to) => itemFor(role, to) ?? []),
+  }));
+}
+
+export function tabsFor(role: UserRole): NavTab[] {
+  return TABS[role].flatMap(([to, label]) => {
+    const item = itemFor(role, to);
+    return item ? [{ to, labelKey: `nav.tabs.${label}`, icon: item.icon }] : [];
+  });
+}
+
+/** The groups without what is already on the bottom bar: the "More" sheet. */
+export function moreGroupsFor(role: UserRole): NavGroup[] {
+  const onBar = new Set(tabsFor(role).map((tab) => tab.to));
+  return navGroupsFor(role)
+    .map((group) => ({ ...group, items: group.items.filter((item) => !onBar.has(item.to)) }))
+    .filter((group) => group.items.length > 0);
+}
+
+/** The related pages of `pathname`, or none when it has no relatives this role can open. */
+export function sectionFor(role: UserRole, pathname: string): NavItem[] {
+  const section = SECTIONS.find((paths) => paths.some((to) => isUnder(pathname, to)));
+  const items = (section ?? []).flatMap((to) => itemFor(role, to) ?? []);
+  return items.length > 1 && items.some((item) => isUnder(pathname, item.to)) ? items : [];
+}
+
+/** The bottom-bar tab that stands for `pathname`; null means "More" does. */
+export function activeTabFor(role: UserRole, pathname: string): string | null {
+  const tabs = tabsFor(role);
+  const direct = tabs.find((tab) => isUnder(pathname, tab.to));
+  if (direct) return direct.to;
+  const relatives = new Set(sectionFor(role, pathname).map((item) => item.to));
+  return tabs.find((tab) => relatives.has(tab.to))?.to ?? null;
+}

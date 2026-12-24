@@ -109,14 +109,15 @@ export function useCreateMatch() {
   });
 }
 
-export function useUpdateMatch() {
+/** `quiet`: no success toast, for a screen that shows the saved value itself. */
+export function useUpdateMatch({ quiet = false }: { quiet?: boolean } = {}) {
   const invalidate = useInvalidateMatchData();
   return useMutation({
     mutationFn: ({ id, input }: { id: string; input: MatchUpdateInput; playerId?: string }) =>
       matchesApi.updateMatch(id, input),
     onSuccess: (_res, vars) => {
       invalidate(vars.playerId);
-      toastSuccess("toast.match.updated");
+      if (!quiet) toastSuccess("toast.match.updated");
     },
     onError: (error: unknown) => toastError("toast.match.updateFailed", error),
   });

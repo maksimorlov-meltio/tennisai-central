@@ -34,13 +34,14 @@ async function handleResponse<T>(response: Response): Promise<T> {
     }
     const body = await response.json().catch(() => ({}));
     const message = body?.message || `Request failed with status ${response.status}`;
-    throw new ApiError(response.status, message);
+    throw new ApiError(response.status, message, body?.code);
   }
   return response.json();
 }
 
 export class ApiError extends Error {
-  constructor(public status: number, message: string) {
+  /** `code` is the server's stable name for the refusal, when it sends one. */
+  constructor(public status: number, message: string, public code?: string) {
     super(message);
     this.name = "ApiError";
   }

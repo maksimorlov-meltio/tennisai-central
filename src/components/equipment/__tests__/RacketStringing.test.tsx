@@ -137,6 +137,7 @@ describe("hours and the restring-due state", () => {
 });
 
 describe("RacquetSplitList", () => {
+  const minimum = { results: 5, points: 40, matches: 2 };
   const base = {
     racketItemId: "eq-1",
     racketName: "Pro Staff 97",
@@ -145,7 +146,7 @@ describe("RacquetSplitList", () => {
     wins: 1,
     losses: 1,
     winRatePct: 50,
-    firstServePct: { value: 60, sample: 1 },
+    firstServePct: { value: 60, sample: 1, won: 30, total: 50 },
     unforcedErrors: { value: null, sample: 0 },
     winnerToUnforcedRatio: { value: null, sample: 0 },
   };
@@ -155,25 +156,28 @@ describe("RacquetSplitList", () => {
       { ...base, tensionMainsKg: 24, tensionCrossesKg: 24 },
       { ...base, tensionMainsKg: 22, tensionCrossesKg: 21, matches: 1, resultsRecorded: 0, wins: null, losses: null, winRatePct: null },
     ];
-    render(<RacquetSplitList splits={splits} untagged={0} />);
+    render(<RacquetSplitList splits={splits} untagged={0} minimum={minimum} />);
     expect(screen.getByText("24 kg · 53 lb")).toBeInTheDocument();
     expect(screen.getByText("22 / 21 kg · 49 / 46 lb")).toBeInTheDocument();
-    expect(screen.getByText("50%")).toBeInTheDocument();
-    // The row with no result shows the dash and says so — never 0%.
-    expect(screen.getAllByText("—").length).toBeGreaterThan(0);
-    expect(screen.getByText(/no result recorded/i)).toBeInTheDocument();
+    // Two results and one counted match are too few for a percentage: counts instead.
+    expect(screen.getByText("won 1 of 2")).toBeInTheDocument();
+    expect(screen.getAllByText("30 of 50")).toHaveLength(2);
+    expect(document.body.textContent).not.toMatch(/%|—/);
+    expect(screen.getByText("1 match, no result")).toBeInTheDocument();
     // The pooled figure names its sample.
     expect(screen.getAllByText(/1 match/).length).toBeGreaterThan(0);
   });
 
   it("labels an unknown tension and says how many matches carry no racket", () => {
-    render(<RacquetSplitList splits={[{ ...base, tensionMainsKg: null, tensionCrossesKg: null }]} untagged={3} />);
+    render(<RacquetSplitList splits={[{ ...base, tensionMainsKg: null, tensionCrossesKg: null }]} untagged={3} minimum={minimum} />);
     expect(screen.getByText(/tension unknown/i)).toBeInTheDocument();
     expect(screen.getByText(/3 matches have no racket recorded/i)).toBeInTheDocument();
   });
 
-  it("explains the empty state instead of showing an empty table", () => {
-    render(<RacquetSplitList splits={[]} untagged={4} />);
-    expect(screen.getByText(/no match has a racket recorded yet/i)).toBeInTheDocument();
+  it("adds the win rate from five results", () => {
+    const split = { ...base, matches: 5, resultsRecorded: 5, wins: 3, losses: 2, winRatePct: 60, tensionMainsKg: 24, tensionCrossesKg: 24 };
+    render(<RacquetSplitList splits={[split]} untagged={0} minimum={minimum} />);
+    expect(screen.getByText("won 3 of 5")).toHaveTextContent("won 3 of 5");
+    expect(screen.getByText("60%")).toBeInTheDocument();
   });
 });

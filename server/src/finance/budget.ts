@@ -124,6 +124,20 @@ export function perCurrency(rows: MoneyRow[]): CurrencyBlock[] {
     });
 }
 
+/**
+ * The one currency to headline: the budget's if anything was spent in it this
+ * season, otherwise the one with the most costs this season. With nothing spent
+ * this season, the budget's, then the most used ever, then EUR.
+ */
+export function mainCurrency(
+  budgetCurrency: string | undefined,
+  season: CurrencyBlock[],
+  allTime: CurrencyBlock[],
+): string {
+  if (season.some((b) => b.currency === budgetCurrency)) return budgetCurrency!;
+  return season[0]?.currency ?? budgetCurrency ?? allTime[0]?.currency ?? "EUR";
+}
+
 // ── Budget ──────────────────────────────────────────────────────────────────
 
 /** Share of a line at or above which the player is warned. 1.0 is "over". */

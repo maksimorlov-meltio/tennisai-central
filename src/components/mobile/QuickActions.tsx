@@ -60,7 +60,7 @@ const ACTION_META: Record<QuickActionId, { icon: ReactNode; titleKey: string; de
   },
 };
 
-export function QuickActions({ className }: { className?: string }) {
+export function QuickActions({ trigger }: { /** The button that opens the sheet, in place of the icon. */ trigger?: ReactNode }) {
   const { t } = useT();
   const { user } = useAuth();
   const [open, setOpen] = useState(false);
@@ -87,9 +87,11 @@ export function QuickActions({ className }: { className?: string }) {
   return (
     <Drawer open={open} onOpenChange={handleOpenChange}>
       <DrawerTrigger asChild>
-        <Button variant="ghost" size="icon" aria-label={t("quick.trigger")} className={className}>
-          <Zap className="h-5 w-5" />
-        </Button>
+        {trigger ?? (
+          <Button variant="ghost" size="icon" aria-label={t("quick.trigger")}>
+            <Zap className="h-5 w-5" />
+          </Button>
+        )}
       </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader className="text-left">

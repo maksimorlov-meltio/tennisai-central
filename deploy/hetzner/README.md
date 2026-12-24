@@ -143,8 +143,9 @@ and `signupOpen` so this is visible without SSH.
 Turn verification **off** with no transport and that protection goes with it:
 signup stays open, `/api/health` still says `signupOpen: true`, and no account
 email of any kind is sent — no verification, no welcome, and no guardian
-approval link, so every under-age signup is created permanently locked with no
-way to approve it afterwards. The API warns about exactly this at boot
+approval link, so under-age signup is refused (and says so) until there is one. An
+account created locked before that gets its approval link at its next sign-in
+once mail works. The API warns about this at boot
 (`docker compose logs api | grep Mail` shows the transport; the warning is just
 above it). Configure a transport **first**, confirm `"emailEnabled":true` on
 `/api/health`, and only then set `REQUIRE_EMAIL_VERIFICATION=true` — doing it in

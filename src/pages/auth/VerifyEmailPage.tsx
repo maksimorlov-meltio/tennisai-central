@@ -6,6 +6,8 @@ import { Label } from "@/components/ui/label";
 import { CheckCircle2, AlertCircle, Loader2, MailCheck } from "lucide-react";
 import { authApi } from "@/api/endpoints/auth";
 import { useT } from "@/lib/i18n";
+import { AuthStatus } from "@/components/auth/AuthStatus";
+import { fetchSignupPolicy } from "./signupPolicy";
 
 type Status = "verifying" | "success" | "error" | "prompt";
 
@@ -19,6 +21,17 @@ export default function VerifyEmailPage() {
   const [resending, setResending] = useState(false);
   const [resent, setResent] = useState(false);
   const ran = useRef(false);
+  const [mailUnavailable, setMailUnavailable] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    void fetchSignupPolicy().then((p) => {
+      if (!cancelled && p.emailAvailable === false) setMailUnavailable(true);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     if (!token || ran.current) return;
@@ -55,23 +68,30 @@ export default function VerifyEmailPage() {
 
   if (status === "verifying") {
     return (
-      <div className="flex flex-col items-center gap-4 py-6 text-center">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
-        <h2 className="text-xl font-semibold text-foreground">{t("auth.verify.verifying")}</h2>
+      <div role="status" className="space-y-4 py-6">
+        <Loader2 aria-hidden="true" className="h-8 w-8 animate-spin text-primary" />
+        <h1 className="text-2xl font-bold text-foreground">{t("auth.verify.verifying")}</h1>
       </div>
     );
   }
 
   if (status === "success") {
     return (
+      <AuthStatus icon={CheckCircle2} title={t("auth.verify.successTitle")}>
+        <p className="text-sm text-muted-foreground">{message}</p>
+        <Button asChild size="lg" className="w-full">
+          <Link to="/login">{t("auth.goToLogin")}</Link>
+        </Button>
+      </AuthStatus>
+    );
+  }
+
+  // With no mail, no link was sent and none can be.
+  if (mailUnavailable && status === "prompt") {
+    return (
       <div className="flex flex-col items-center gap-4 py-6 text-center">
-        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
-          <CheckCircle2 className="h-6 w-6 text-primary" />
-        </div>
-        <div className="space-y-1">
-          <h2 className="text-xl font-semibold text-foreground">{t("auth.verify.successTitle")}</h2>
-          <p className="text-sm text-muted-foreground">{message}</p>
-        </div>
+        <h2 className="text-xl font-semibold text-foreground">{t("accountStatus.verify.noMailTitle")}</h2>
+        <p className="text-sm text-muted-foreground">{t("accountStatus.verify.noMailBody")}</p>
         <Button asChild>
           <Link to="/login">{t("auth.goToLogin")}</Link>
         </Button>
@@ -81,26 +101,20 @@ export default function VerifyEmailPage() {
 
   // "error" (bad/expired token) and "prompt" (arrived without a token) both offer resend.
   return (
-    <div className="space-y-5">
-      <div className="flex flex-col items-center gap-3 text-center">
-        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-muted">
-          {status === "error" ? (
-            <AlertCircle className="h-6 w-6 text-destructive" />
-          ) : (
-            <MailCheck className="h-6 w-6 text-primary" />
-          )}
-        </div>
-        <div className="space-y-1">
-          <h2 className="text-xl font-semibold text-foreground">
-            {status === "error" ? t("auth.verify.errorTitle") : t("auth.verify.promptTitle")}
-          </h2>
-          <p className="text-sm text-muted-foreground">
-            {status === "error" ? message : t("auth.verify.promptBody")}
-          </p>
-        </div>
-      </div>
+    <AuthStatus
+      icon={status === "error" ? AlertCircle : MailCheck}
+      tone={status === "error" ? "problem" : "ok"}
+      title={status === "error" ? t("auth.verify.errorTitle") : t("auth.verify.promptTitle")}
+    >
+      <p className="text-sm text-muted-foreground">
+        {status === "error" ? message : t("auth.verify.promptBody")}
+      </p>
 
-      {resent ? (
+      {mailUnavailable ? (
+        <p className="rounded-lg border border-border bg-muted/50 p-3 text-center text-sm text-muted-foreground">
+          {t("accountStatus.verify.noMailBody")}
+        </p>
+      ) : resent ? (
         <p className="rounded-lg border border-border bg-muted/50 p-3 text-center text-sm text-muted-foreground">
           {message}
         </p>
@@ -117,17 +131,17 @@ export default function VerifyEmailPage() {
               required
             />
           </div>
-          <Button type="submit" className="w-full" disabled={resending || !email.trim()}>
+          <Button type="submit" size="lg" className="w-full" disabled={resending || !email.trim()}>
             {resending ? <Loader2 className="h-4 w-4 animate-spin" /> : t("auth.verify.resend")}
           </Button>
         </form>
       )}
 
       <p className="text-center text-sm">
-        <Link to="/login" className="text-muted-foreground hover:text-foreground">
+        <Link to="/login" className="text-muted-foreground hover:text-foreground coarse:inline-flex coarse:min-h-11 coarse:items-center">
           {t("auth.backToLogin")}
         </Link>
       </p>
-    </div>
+    </AuthStatus>
   );
 }

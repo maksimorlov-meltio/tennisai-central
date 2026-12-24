@@ -1,10 +1,9 @@
 // ============================================================================
-// IssueSummaryCard — "What keeps coming back", read off the cross-match summary.
+// IssueSummaryCard — what went wrong most, lately.
 //
-// Pins that the three lists are rendered as plain sentences from the server's
-// data (the card computes nothing itself), that the next step links a COACH
-// into the Session Builder with the matching focus area while a player only
-// reads it, and that the confidence line tells the truth about thin data.
+// Pins that every tag prints its count with its sample, that the marks are the
+// server's, that no advice is worded here, and that only a coach gets the link
+// into the Session Builder.
 // ============================================================================
 
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
@@ -31,13 +30,13 @@ import { IssueSummaryCard } from "@/components/matches/IssueSummaryCard";
 
 const PATTERN: PlayerIssueSummary = {
   playerId: "p1",
-  window: { requested: 5, matchesConsidered: 5, matchesWithIssues: 5, from: "2026-05-01T00:00:00.000Z", to: "2026-06-01T00:00:00.000Z" },
+  window: { requested: 5, matchesConsidered: 5, matchesWithIssues: 5, lossesWithIssues: 3, from: "2026-05-01T00:00:00.000Z", to: "2026-06-01T00:00:00.000Z" },
   totalEntries: 9,
   byTag: [
-    { tag: "footwork", count: 4, matches: 4, raisedBy: ["player", "coach"] },
-    { tag: "serve", count: 3, matches: 3, raisedBy: ["player"] },
-    { tag: "backhand", count: 1, matches: 1, raisedBy: ["coach"] },
-    { tag: "net", count: 1, matches: 1, raisedBy: ["player"] },
+    { tag: "footwork", count: 4, matches: 4, losses: 3, raisedBy: ["player", "coach"] },
+    { tag: "serve", count: 3, matches: 3, losses: 1, raisedBy: ["player"] },
+    { tag: "backhand", count: 1, matches: 1, losses: 0, raisedBy: ["coach"] },
+    { tag: "net", count: 1, matches: 1, losses: 0, raisedBy: ["player"] },
   ],
   recurring: ["footwork", "serve"],
   fading: ["backhand"],
@@ -65,56 +64,53 @@ beforeEach(() => {
 afterEach(cleanup);
 
 describe("IssueSummaryCard", () => {
-  it("renders recurring / gone quiet / new as plain sentences, and the coach gets a Session Builder link with the focus area", async () => {
+  const rows = async () => (await screen.findAllByRole("listitem")).map((li) => li.textContent);
+
+  it("counts each tag over the tagged matches, with losses and the server's marks", async () => {
     mount();
-
-    expect(await screen.findByText("Footwork, Serve")).toBeInTheDocument();
-    expect(screen.getByText("Keeps coming back:")).toBeInTheDocument();
-    expect(screen.getByText("Gone quiet:")).toBeInTheDocument();
-    expect(screen.getByText("Backhand")).toBeInTheDocument();
-    expect(screen.getByText("New this time:")).toBeInTheDocument();
-    expect(screen.getByText("Net play")).toBeInTheDocument();
-
-    expect(screen.getByText("Next: work on Footwork")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /build a session/i })).toHaveAttribute("href", "/session-builder?focus=movement");
-
-    expect(screen.getByText(/Solid — based on 5 matches with notes/)).toBeInTheDocument();
-    expect(screen.getByText(/noted by player and coach/)).toBeInTheDocument();
+    expect(await rows()).toEqual([
+      "Footwork4 of 5 matches3 of them lost · keeps coming back",
+      "Serve3 of 5 matches1 of them lost · keeps coming back",
+      "Backhand1 of 5 matchesnot in the last 2 matches",
+      "Net play1 of 5 matchesnew in the last match",
+    ]);
+    expect(screen.getByRole("link", { name: "Build a session: Footwork" })).toHaveAttribute(
+      "href",
+      "/session-builder?focus=movement",
+    );
     expect(api.playerSummary).toHaveBeenCalledWith("p1", undefined);
   });
 
-  it("a player reads the same next step but gets no link into the coach-only builder", async () => {
+  it("gives a player the counts, no advice and no link", async () => {
     auth.role = "player";
     mount();
-
-    expect(await screen.findByText("Next: work on Footwork")).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: /build a session/i })).toBeNull();
+    expect(await rows()).toHaveLength(4);
+    expect(screen.queryByRole("link")).toBeNull();
+    expect(document.body.textContent).not.toMatch(/work on/i);
   });
 
-  it("with nothing recurring it says so instead of inventing a pattern, and flags thin data", async () => {
+  it("claims no pattern from a single tagged match", async () => {
     api.playerSummary.mockResolvedValue({
       data: {
         ...emptyPlayerIssueSummary("p1"),
-        window: { requested: 5, matchesConsidered: 2, matchesWithIssues: 2, from: null, to: null },
-        totalEntries: 2,
-        byTag: [{ tag: "serve", count: 2, matches: 2, raisedBy: ["player"] }],
-        fresh: [],
-        nextStep: { tag: "serve", focusArea: "serve" },
-        confidence: { level: "low", matchesWithIssues: 2, raisedBy: ["player"] },
+        window: { requested: 5, matchesConsidered: 3, matchesWithIssues: 1, lossesWithIssues: 0, from: null, to: null },
+        totalEntries: 1,
+        byTag: [{ tag: "serve", count: 1, matches: 1, losses: 0, raisedBy: ["player"] }],
+        fresh: ["serve"],
       },
     });
     mount();
-
-    expect(await screen.findByText(/nothing yet — no tag in 3 of the last 5 matches/)).toBeInTheDocument();
-    expect(screen.queryByText("Gone quiet:")).toBeNull();
-    expect(screen.getByText(/Early days — fewer than 3 matches with notes/)).toBeInTheDocument();
-    expect(screen.getByText(/noted by the player/)).toBeInTheDocument();
+    expect(await rows()).toEqual(["Serve1 of 1 match"]);
+    expect(screen.getByText(/1 of the last 3 matches/)).toBeInTheDocument();
   });
 
-  it("with no notes at all shows the empty copy, not an empty pattern", async () => {
+  it("with no tags says the one thing to do, to a player and to a coach", async () => {
     api.playerSummary.mockResolvedValue({ data: emptyPlayerIssueSummary("p1") });
     mount();
-    expect(await screen.findByText(/No notes yet/)).toBeInTheDocument();
-    expect(screen.queryByText("Keeps coming back:")).toBeNull();
+    expect(await screen.findByText(/Open a match and tap what went wrong/)).toBeInTheDocument();
+    cleanup();
+    auth.role = "player";
+    mount();
+    expect(await screen.findByText(/After you save a match, tap what needs work/)).toBeInTheDocument();
   });
 });

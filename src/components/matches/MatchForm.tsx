@@ -27,7 +27,7 @@ import {
 } from "@/components/matches/MatchStatsFields";
 import { MATCH_FORMAT_OPTIONS, matchFormatLabel } from "@/lib/stats/format";
 import { useT } from "@/lib/i18n";
-import { MAX_SETS, parseSetRows, type SetRowsError } from "@/components/matches/setScores";
+import { MAX_SETS, parseSetRows, resultFromSets, type SetRowsError } from "@/components/matches/setScores";
 import type {
   EquipmentItem,
   IndoorOutdoor,
@@ -42,6 +42,7 @@ import type {
 
 const NO_OPPONENT = "__none__";
 const NEW_OPPONENT = "__new__";
+/** Nobody picked a result: it follows the score, and is empty until the score is finished. */
 const NO_RESULT = "__unrecorded__";
 const NO_RACKET = "__none__";
 
@@ -182,7 +183,9 @@ function initialDraft(initial?: MatchView): MatchFormDraft {
     surface: (initial?.surface as Surface) ?? "hard",
     indoorOutdoor: (initial?.indoorOutdoor as IndoorOutdoor) ?? "outdoor",
     format: (initial?.format as MatchFormat) ?? "best_of_3",
-    result: initial?.result ?? NO_RESULT,
+    // A stored result that only repeats the score keeps following it when edited.
+    result:
+      initial?.result && initial.result !== resultFromSets(existingSets) ? initial.result : NO_RESULT,
     conditions: initial?.conditions ?? "",
     sets:
       existingSets.length === 0
@@ -223,6 +226,10 @@ export function MatchForm({ mode, initial, opponents, rackets = [], submitting, 
     sets?: string;
     counts?: Partial<Record<CountKey, string>>;
   }>({});
+
+  const parsedNow = parseSetRows(sets);
+  const scoreResult = parsedNow.ok ? resultFromSets(parsedNow.sets) : null;
+  const shownResult = result === NO_RESULT ? (scoreResult ?? NO_RESULT) : result;
 
   const opponentOptions = useMemo(
     () =>
@@ -342,7 +349,7 @@ export function MatchForm({ mode, initial, opponents, rackets = [], submitting, 
         surface,
         indoorOutdoor,
         format,
-        result: result === NO_RESULT ? null : (result as MatchResult),
+        result: shownResult === NO_RESULT ? null : (shownResult as MatchResult),
         scoreSets,
         conditions: conditions.trim() ? conditions.trim() : null,
         counts: parsedCounts,
@@ -475,7 +482,7 @@ export function MatchForm({ mode, initial, opponents, rackets = [], submitting, 
           <Label>{t("matches.form.surface")}</Label>
           <SurfacePicker value={surface} onChange={setSurface} />
         </div>
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
             <Label htmlFor="match-environment">{t("matches.form.environment")}</Label>
             <Select value={indoorOutdoor} onValueChange={(v) => setIndoorOutdoor(v as IndoorOutdoor)}>
@@ -500,19 +507,6 @@ export function MatchForm({ mode, initial, opponents, rackets = [], submitting, 
                     {matchFormatLabel(f)}
                   </SelectItem>
                 ))}
-              </SelectContent>
-            </Select>
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="match-result">{t("matches.form.result")}</Label>
-            <Select value={result} onValueChange={setResult}>
-              <SelectTrigger id="match-result">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value={NO_RESULT}>{t("matches.form.resultNotRecorded")}</SelectItem>
-                <SelectItem value="win">{t("matches.result.win")}</SelectItem>
-                <SelectItem value="loss">{t("matches.result.loss")}</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -601,6 +595,29 @@ export function MatchForm({ mode, initial, opponents, rackets = [], submitting, 
           ))}
         </div>
         {errors.sets && <p className="text-xs text-destructive">{errors.sets}</p>}
+
+        {/* Under the score, because the score usually answers it. */}
+        <div className="space-y-1.5 border-t border-border pt-3 sm:max-w-xs">
+          <Label htmlFor="match-result">{t("matches.form.result")}</Label>
+          <Select value={shownResult} onValueChange={(v) => setResult(v === scoreResult ? NO_RESULT : v)}>
+            <SelectTrigger id="match-result">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {/* Disabled, not removed: the Select clears its value when its options change under it. */}
+              <SelectItem value={NO_RESULT} disabled={scoreResult !== null}>{t("matches.form.resultNotRecorded")}</SelectItem>
+              <SelectItem value="win">{t("matches.result.win")}</SelectItem>
+              <SelectItem value="loss">{t("matches.result.loss")}</SelectItem>
+            </SelectContent>
+          </Select>
+          <p className="text-xs text-muted-foreground">
+            {!scoreResult
+              ? t("statsRecord.form.unfinished")
+              : shownResult === scoreResult
+                ? t("statsRecord.form.fromScore")
+                : t(`quickMatch.scoreSays.${scoreResult}`)}
+          </p>
+        </div>
       </div>
 
       {/* ── Optional raw counts ── */}

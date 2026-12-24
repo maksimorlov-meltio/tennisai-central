@@ -1,0 +1,15 @@
+{
+  "name": "tennisai-e2e",
+  "private": true,
+  "type": "module",
+  "description": "End-to-end checks against a real API and PostgreSQL. Run by .github/workflows/e2e.yml.",
+  "scripts": {
+    "sweep": "node sweep.mjs",
+    "browser": "node browser.mjs",
+    "limits": "node limits.mjs",
+    "summary": "node summarize.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.55.0"
+  }
+}

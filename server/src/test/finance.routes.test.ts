@@ -198,6 +198,50 @@ describe("GET /api/players/:playerId/finance/summary", () => {
     expect(res.body.data.total).toBe(923);
   });
 
+  const summary = async (rows: Array<Record<string, unknown>>) => {
+    db.financeEntry.findMany.mockResolvedValue(rows.map((r, i) => entryRow({ id: `m${i}`, ...r })));
+    const res = await request(app)
+      .get(`/api/players/${OWNER}/finance/summary`)
+      .set("Authorization", bearer(OWNER));
+    expect(res.status).toBe(200);
+    return res.body.data;
+  };
+  const today = new Date().toISOString().slice(0, 10);
+
+  // FINDINGS 4(a): a new player's only cost is EUR 47 of stringing.
+  it("shows a stringing-only ledger as EUR 47, not zero", async () => {
+    const d = await summary([{ category: "stringing", amount: 47, currency: "EUR", date: today }]);
+
+    expect(d.currency).toBe("EUR");
+    expect(d.total).toBe(47);
+    expect(d.byCategory.stringing).toBe(47);
+    expect(d.perCurrency).toHaveLength(1);
+    expect(d.perCurrency[0]).toMatchObject({ currency: "EUR", expenses: 47, byCategory: { stringing: 47 } });
+  });
+
+  // FINDINGS 4(b): USD training 800 + travel 640 + equipment 220 (1,660) beside
+  // EUR 573 of other costs, which the old card dropped while labelling USD as EUR.
+  it("never adds or relabels across currencies", async () => {
+    const usd = { currency: "USD", date: today };
+    const eur = { currency: "EUR", date: today };
+    const d = await summary([
+      { ...usd, category: "training", amount: 800 },
+      { ...usd, category: "travel", amount: 640 },
+      { ...usd, category: "equipment", amount: 220 },
+      { ...eur, category: "coaching", amount: 360 },
+      { ...eur, category: "stringing", amount: 28 },
+      { ...eur, category: "tournament_fee", amount: 95 },
+      { ...eur, category: "accommodation", amount: 90 },
+    ]);
+
+    expect(d.currency).toBe("EUR"); // the most entries this season
+    expect(d.total).toBe(573);
+    expect(d.totalTraining).toBe(0); // the USD 800 is not in a EUR figure
+    const byCurrency = Object.fromEntries(d.perCurrency.map((b: { currency: string }) => [b.currency, b]));
+    expect(byCurrency.EUR.expenses).toBe(573);
+    expect(byCurrency.USD).toMatchObject({ expenses: 1660, byCategory: { training: 800, travel: 640, equipment: 220 } });
+  });
+
   it("403s another user's summary and reads nothing", async () => {
     const res = await request(app)
       .get(`/api/players/${OWNER}/finance/summary`)

@@ -71,6 +71,15 @@ export function clearDraft(key: string): void {
   }
 }
 
+/** On sign-out: some draft keys name no user, so the next one would be offered them. */
+export function clearAllDrafts(): void {
+  try {
+    for (const key of Object.keys(window.localStorage)) if (key.startsWith(PREFIX)) window.localStorage.removeItem(key);
+  } catch {
+    // ignore
+  }
+}
+
 export interface FormDraft {
   /** ISO timestamp of the draft that was restored on mount, else null. */
   restoredAt: string | null;

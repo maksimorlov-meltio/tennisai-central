@@ -219,6 +219,8 @@ export interface Match {
   format: string; // best_of_3 | best_of_5 | pro_set | ...
   /** Raw win/loss — NEVER used to infer performance quality. */
   result?: "win" | "loss";
+  /** True when no result was recorded and the finished score says it. Read-only. */
+  resultFromScore?: boolean;
   scoreSets: MatchSetScore[];
   conditions?: string;
   /** The player's own racket (EquipmentItem id) this match was played with. */
@@ -297,6 +299,44 @@ export type MatchUpdateInput = {
 export interface StatMetric {
   value: number | null;
   sample: number;
+  /** Percentages only: the two counts behind `value`. */
+  won?: number;
+  total?: number;
+}
+
+/** Won out of total, and how many matches that came from. */
+export interface RecordTally {
+  won: number;
+  total: number;
+  matches: number;
+}
+
+export interface OpponentRecord {
+  opponentId: string;
+  name: string;
+  matches: number;
+  resultsRecorded: number;
+  wins: number;
+  lastPlayed: string | null;
+}
+
+/** Plain counts from the set scores. Mirrors server/src/stats/record.ts. */
+export interface MatchRecord {
+  sets: RecordTally;
+  games: RecordTally;
+  tieBreaks: RecordTally;
+  decidingSets: RecordTally;
+  /** Results nobody picked, read from a finished score. */
+  resultsFromScore: number;
+  /** Most recently played first. Always empty for a parent. */
+  opponents: OpponentRecord[];
+}
+
+/** What a figure needs before it may be printed as a percentage. */
+export interface PctMinimum {
+  results: number;
+  points: number;
+  matches: number;
 }
 
 export interface SurfaceSplitStats {
@@ -333,6 +373,8 @@ export interface RecentFormMatch {
   date: string | null;
   surface: string;
   result: MatchResult | null;
+  /** Nobody picked the result; the finished score says it. */
+  fromScore?: boolean;
 }
 
 export interface RecentFormSummary {
@@ -348,13 +390,15 @@ export interface RecentFormSummary {
 export interface AggregateMatchStats {
   playerId?: string;
   matchesPlayed: number;
-  /** Matches with an explicit win/loss — every W-L figure is scoped to these. */
+  /** Matches with a win/loss, recorded or read from the score — every W-L figure is scoped to these. */
   resultsRecorded: number;
   wins: number | null;
   losses: number | null;
   winRatePct: number | null;
   firstMatchDate: string | null;
   lastMatchDate: string | null;
+  minimum: PctMinimum;
+  record: MatchRecord;
   surfaces: SurfaceSplitStats[];
   /** Per racket-and-tension, biggest sample first. */
   racquets: RacquetSplitStats[];

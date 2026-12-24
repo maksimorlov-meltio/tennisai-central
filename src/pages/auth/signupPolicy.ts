@@ -17,6 +17,10 @@ export interface SignupPolicy {
   /** Below this age a parent or guardian must approve the account. */
   minorAgeThreshold: number;
   passwordMinLength: number;
+  /** False when the server refuses every sign-up. Absent means unknown: the server still decides. */
+  signupOpen?: boolean;
+  /** False when the server cannot send any email. */
+  emailAvailable?: boolean;
 }
 
 /**
@@ -40,7 +44,12 @@ export async function fetchSignupPolicy(): Promise<SignupPolicy> {
       Number.isFinite(data.minorAgeThreshold) &&
       Number.isFinite(data.passwordMinLength)
     ) {
-      return { minorAgeThreshold: data.minorAgeThreshold, passwordMinLength: data.passwordMinLength };
+      return {
+        minorAgeThreshold: data.minorAgeThreshold,
+        passwordMinLength: data.passwordMinLength,
+        signupOpen: data.signupOpen,
+        emailAvailable: data.emailAvailable,
+      };
     }
   } catch {
     /* offline, mock mode, or an older server — the fallback is correct enough. */

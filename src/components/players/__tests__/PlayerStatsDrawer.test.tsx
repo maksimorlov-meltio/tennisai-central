@@ -155,22 +155,20 @@ describe("PlayerStatsDrawer — match results", () => {
     expect(state.lastStatsArgs).toEqual(["p1", 5]);
   });
 
-  it("shows played, won–lost and the win rate straight from the aggregate", () => {
+  it("shows the record as counts, with no win rate from two matches", () => {
     state.stats = twoMatches();
     mount();
 
     expect(screen.getByText("Match results")).toBeInTheDocument();
-    expect(screen.getByText("Matches played")).toBeInTheDocument();
-    expect(screen.getByText("1–1")).toBeInTheDocument();
-    expect(screen.getByText("50%")).toBeInTheDocument();
-    expect(screen.getByText("from 2 matches with a result")).toBeInTheDocument();
+    expect(screen.getByText("Matches won").parentElement).toHaveTextContent("Matches won1 of 2from 2 matches");
+    expect(document.body.textContent).not.toContain("%");
   });
 
   it("shows the last results as a form line and the split by surface", () => {
     state.stats = twoMatches();
     mount();
 
-    expect(screen.getByText("Recent form")).toBeInTheDocument();
+    expect(screen.getByText("Last results, newest first")).toBeInTheDocument();
     expect(screen.getByText("W")).toBeInTheDocument();
     expect(screen.getByText("L")).toBeInTheDocument();
     expect(screen.getByText("By surface")).toBeInTheDocument();
@@ -199,7 +197,7 @@ describe("PlayerStatsDrawer — match results", () => {
     state.statsLoading = true;
     mount();
     expect(screen.getByText("Loading…")).toBeInTheDocument();
-    expect(screen.queryByText("Matches played")).toBeNull();
+    expect(screen.queryByText("Matches won")).toBeNull();
   });
 
   it("refuses to render carried-over numbers, which could be the last player's", () => {
@@ -210,8 +208,7 @@ describe("PlayerStatsDrawer — match results", () => {
     state.statsPlaceholder = true;
     mount();
     expect(screen.getByText("Loading…")).toBeInTheDocument();
-    expect(screen.queryByText("1–1")).toBeNull();
-    expect(screen.queryByText("50%")).toBeNull();
+    expect(screen.queryByText("1 of 2")).toBeNull();
   });
 });
 

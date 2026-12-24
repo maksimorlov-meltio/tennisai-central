@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import jwt from "jsonwebtoken";
 import type { SignOptions } from "jsonwebtoken";
 import { env } from "../env";
@@ -53,6 +54,30 @@ export function verifyPurposeToken(token: string, purpose: string): string | nul
   } catch {
     return null;
   }
+}
+
+const VERIFY_PURPOSE = "verify_email";
+const VERIFY_TTL = "1d";
+
+const addressDigest = (email: string) => createHash("sha256").update(email.trim().toLowerCase()).digest("hex");
+
+/**
+ * The email-verification token names the ADDRESS it was sent to (as a digest,
+ * since it travels in a URL), not only the account. Otherwise a link received at
+ * one address also verifies whatever address the account is changed to next.
+ */
+export function signVerifyToken(userId: string, email: string): string {
+  const opts: SignOptions = { expiresIn: VERIFY_TTL };
+  return jwt.sign({ sub: userId, purpose: VERIFY_PURPOSE, addr: addressDigest(email) }, env.jwtSecret, opts);
+}
+
+/** The account a verification token is for, and a check that it was sent to `email`. */
+export function readVerifyToken(token: string): { userId: string; isFor: (email: string) => boolean } | null {
+  const userId = verifyPurposeToken(token, VERIFY_PURPOSE);
+  if (!userId) return null;
+  // Signature, expiry and purpose are verified above.
+  const addr = (jwt.decode(token) as { addr?: unknown } | null)?.addr;
+  return { userId, isFor: (email) => addr === addressDigest(email) };
 }
 
 /**

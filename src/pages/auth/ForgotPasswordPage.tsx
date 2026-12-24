@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { authApi } from "@/api/endpoints/auth";
 import { Button } from "@/components/ui/button";
@@ -6,6 +6,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ArrowLeft, Loader2, MailCheck } from "lucide-react";
 import { interleave, slot, useT } from "@/lib/i18n";
+import { AuthHeading, AuthStatus } from "@/components/auth/AuthStatus";
+import { fetchSignupPolicy } from "./signupPolicy";
 
 /**
  * Request a password-reset link.
@@ -21,14 +23,20 @@ export default function ForgotPasswordPage() {
   const [sentTo, setSentTo] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  // The server's own wording. Usually the deliberately vague "if that email is
-  // registered…", but a server with no mail transport says so plainly instead —
-  // and answering "check your email" to that sends someone to watch an inbox
-  // nothing can ever arrive in.
-  const [serverMessage, setServerMessage] = useState("");
   // Whether this server can send mail at all. A property of the server, the
   // same for every address, so showing it reveals nothing about any account.
   const [mailUnavailable, setMailUnavailable] = useState(false);
+
+  // Say so before asking for an address nothing can be sent to.
+  useEffect(() => {
+    let cancelled = false;
+    void fetchSignupPolicy().then((p) => {
+      if (!cancelled && p.emailAvailable === false) setMailUnavailable(true);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -38,7 +46,6 @@ export default function ForgotPasswordPage() {
     setLoading(true);
     try {
       const res = await authApi.forgotPassword(address);
-      setServerMessage(res?.message ?? "");
       setMailUnavailable(res?.data?.emailConfigured === false);
       setSentTo(address);
       setSent(true);
@@ -52,42 +59,39 @@ export default function ForgotPasswordPage() {
   };
 
 
-  if (sent) {
+  if (sent || mailUnavailable) {
     return (
-      <div className="flex flex-col items-center gap-4 py-6 text-center">
-        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
-          <MailCheck className="h-6 w-6 text-primary" />
-        </div>
-        <div className="space-y-1">
-          <h2 className="text-xl font-semibold text-foreground">
-            {mailUnavailable ? t("auth.forgot.unavailableTitle") : t("auth.forgot.sentTitle")}
-          </h2>
-          {mailUnavailable ? (
-            <p className="text-sm text-muted-foreground">{serverMessage}</p>
-          ) : (
-            <p className="text-sm text-muted-foreground">
-              {interleave(t("auth.forgot.sentBody", { email: slot(0) }), [
-                <span key="email" className="font-medium text-foreground">{sentTo}</span>,
-              ])}
-            </p>
-          )}
-        </div>
+      <AuthStatus
+        icon={MailCheck}
+        title={mailUnavailable ? t("auth.forgot.unavailableTitle") : t("auth.forgot.sentTitle")}
+      >
+        {mailUnavailable ? (
+          <p className="text-sm text-muted-foreground">{t("accountStatus.forgot.unavailableBody")}</p>
+        ) : (
+          <p className="text-sm text-muted-foreground">
+            {interleave(t("auth.forgot.sentBody", { email: slot(0) }), [
+              <span key="email" className="break-all font-medium text-foreground">{sentTo}</span>,
+            ])}
+          </p>
+        )}
         <div className="flex flex-col items-center gap-2">
           <Button asChild>
             <Link to="/login">{t("auth.backToLogin")}</Link>
           </Button>
-          <button
-            type="button"
-            onClick={() => {
-              setSent(false);
-              setError("");
-            }}
-            className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline coarse:min-h-11"
-          >
-            {t("auth.forgot.tryAgain")}
-          </button>
+          {!mailUnavailable && (
+            <button
+              type="button"
+              onClick={() => {
+                setSent(false);
+                setError("");
+              }}
+              className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline coarse:min-h-11"
+            >
+              {t("auth.forgot.tryAgain")}
+            </button>
+          )}
         </div>
-      </div>
+      </AuthStatus>
     );
   }
 
@@ -101,10 +105,7 @@ export default function ForgotPasswordPage() {
         {t("auth.backToLogin")}
       </Link>
       <form onSubmit={handleSubmit} className="space-y-4">
-        <div className="space-y-2 text-center">
-          <h2 className="text-xl font-semibold text-foreground">{t("auth.forgot.title")}</h2>
-          <p className="text-sm text-muted-foreground">{t("auth.forgot.subtitle")}</p>
-        </div>
+        <AuthHeading title={t("auth.forgot.title")}>{t("auth.forgot.subtitle")}</AuthHeading>
         {error && <div role="alert" className="rounded-md bg-destructive/10 p-3 text-sm text-destructive">{error}</div>}
         <div className="space-y-1">
           <Label htmlFor="email">{t("auth.email")}</Label>
@@ -118,7 +119,7 @@ export default function ForgotPasswordPage() {
             placeholder={t("auth.emailPlaceholder")}
           />
         </div>
-        <Button type="submit" className="w-full" disabled={loading || !email.trim()}>
+        <Button type="submit" size="lg" className="w-full" disabled={loading || !email.trim()}>
           {loading ? (
             <>
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />

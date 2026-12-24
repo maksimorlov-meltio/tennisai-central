@@ -8,6 +8,8 @@
 //   DELETE /match-issues/:id                   author only
 //   GET    /players/:playerId/match-issues/summary?matches=5
 //                                              across the last N matches (max 20)
+//   GET    /players/:playerId/match-facts?matches=5
+//                                              every computed figure in one read
 //
 // WHO: the player and their coach — nobody else. This is what the two of them
 // say to each other about a match, so a consenting guardian and a plain
@@ -31,7 +33,8 @@ import {
   playerSummaryQuerySchema,
   MATCH_ISSUE_SUMMARY_DEFAULT_MATCHES,
 } from "./issues.schema";
-import { summarizeMatch, summarizePlayer } from "./issueSummary";
+import { summarizeMatch } from "./issueSummary";
+import { loadMatchFacts, loadPlayerIssueSummary } from "./matchFacts";
 
 export const matchIssuesRouter = Router();
 
@@ -177,16 +180,19 @@ matchIssuesRouter.get(
     await assertIsPlayerOrCoach(req.userId!, playerId);
 
     const matches = query.matches ?? MATCH_ISSUE_SUMMARY_DEFAULT_MATCHES;
-    const rows = await prisma.match.findMany({
-      where: { playerId },
-      orderBy: [{ date: "desc" }, { createdAt: "desc" }],
-      take: matches,
-      select: {
-        id: true,
-        date: true,
-        issues: { include: withAuthor, orderBy: [{ createdAt: "asc" as const }, { id: "asc" as const }] },
-      },
-    });
-    return ok(res, summarizePlayer(playerId, rows, { matches }));
+    return ok(res, await loadPlayerIssueSummary(playerId, matches));
+  }),
+);
+
+// GET /players/:playerId/match-facts?matches=5 — record, figures, trends and tag
+// counts together. `matches` sizes the tag window only.
+matchIssuesRouter.get(
+  "/players/:playerId/match-facts",
+  requireAuth,
+  asyncHandler(async (req: AuthedRequest, res) => {
+    const playerId = req.params.playerId;
+    const query = playerSummaryQuerySchema.parse(req.query);
+    await assertIsPlayerOrCoach(req.userId!, playerId);
+    return ok(res, await loadMatchFacts(playerId, { issueMatches: query.matches }));
   }),
 );

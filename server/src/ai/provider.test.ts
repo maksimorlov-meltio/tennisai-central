@@ -105,6 +105,19 @@ describe("completeText", () => {
     await expect(completeText({ system: "s", user: "u" })).rejects.toMatchObject({ retryable: false });
   });
 
+  it("keeps the key and the prompt out of the error, which is stored", async () => {
+    fakeEnv.aiProvider = "openai";
+    fakeEnv.aiApiKey = "sk-secret";
+    stubFetch({ error: { type: "invalid_request_error", message: "key sk-secret, prompt: Player 1 is tired" } }, 400);
+    const refused = await completeText({ system: "s", user: "u" }).catch((e: Error) => e.message);
+    expect(refused).toBe("openai API returned 400: invalid_request_error");
+
+    vi.stubGlobal("fetch", () => Promise.reject(new TypeError('"Bearer sk-secret" is an invalid header value.')));
+    const failed = await completeText({ system: "s", user: "u" }).catch((e: Error) => e.message);
+    expect(failed).toContain("invalid header value");
+    expect(failed).not.toContain("sk-secret");
+  });
+
   it("treats an empty completion as a failure rather than valid output", async () => {
     fakeEnv.aiProvider = "anthropic";
     fakeEnv.aiApiKey = "sk-test";

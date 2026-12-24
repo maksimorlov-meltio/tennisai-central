@@ -259,7 +259,7 @@ describe("income", () => {
     const res = await request(app).get(`${SUMMARY}?season=2026`).set("Authorization", bearer(PLAYER));
     expect(res.status).toBe(200);
     const d = res.body.data;
-    expect(d.total).toBe(415); // costs only, all-time, never the prize
+    expect(d.total).toBe(320); // costs only, main currency only: never the prize, never the USD fee
     expect(d.totalTravel).toBe(320);
     expect(d.season).toEqual({ label: "2026", start: "2026-01-01", end: "2026-12-31" });
     expect(d.perCurrency[0]).toMatchObject({ currency: "EUR", income: 500, expenses: 320, net: 180 });

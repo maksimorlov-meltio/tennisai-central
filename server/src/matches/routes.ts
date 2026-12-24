@@ -27,6 +27,7 @@ import {
   DEFAULT_RECENT_COUNT,
   type StatsMatchRow,
 } from "../stats/compute";
+import { effectiveResult, readScoreSets } from "../stats/setRules";
 import { setupAtDate, type SetupHistoryRow } from "./racketSetup";
 
 export const matchesRouter = Router();
@@ -211,27 +212,8 @@ function asNullableJson(value: unknown): Prisma.InputJsonValue | typeof Prisma.D
   return asJson(value);
 }
 
-interface SetScore {
-  player: number;
-  opponent: number;
-  tiebreak?: string;
-}
-
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-/** Defensive read — a legacy/hand-edited row must never crash a response. */
-function readScoreSets(value: Prisma.JsonValue): SetScore[] {
-  if (!Array.isArray(value)) return [];
-  const sets: SetScore[] = [];
-  for (const entry of value) {
-    if (!isRecord(entry)) continue;
-    const { player, opponent, tiebreak } = entry;
-    if (typeof player !== "number" || typeof opponent !== "number") continue;
-    sets.push({ player, opponent, ...(typeof tiebreak === "string" ? { tiebreak } : {}) });
-  }
-  return sets;
 }
 
 function readNumberRecord(value: Prisma.JsonValue | null): Record<string, number> | undefined {
@@ -315,13 +297,19 @@ function optional<T>(value: T | null): T | undefined {
   return value === null ? undefined : value;
 }
 
+function opponentNameOf(m: MatchWithOpponent): string | undefined {
+  return m.opponent ? `${m.opponent.firstName} ${m.opponent.lastName}`.trim() : undefined;
+}
+
 /** Raw counts as the client's `MatchStatsRaw`, plus computed percentages. */
 function present(m: MatchWithOpponent, setups: readonly SetupHistoryRow[]) {
+  const scoreSets = readScoreSets(m.scoreSets);
+  const { result, fromScore } = effectiveResult({ result: m.result, scoreSets });
   return {
     id: m.id,
     playerId: m.playerId,
     opponentId: optional(m.opponentId),
-    opponentName: m.opponent ? `${m.opponent.firstName} ${m.opponent.lastName}`.trim() : undefined,
+    opponentName: opponentNameOf(m),
     ...racketFields(m, setups),
     academyId: optional(m.academyId),
     date: m.date.toISOString(),
@@ -329,8 +317,10 @@ function present(m: MatchWithOpponent, setups: readonly SetupHistoryRow[]) {
     surface: m.surface,
     indoorOutdoor: m.indoorOutdoor,
     format: m.format,
-    result: optional(m.result),
-    scoreSets: readScoreSets(m.scoreSets),
+    result: optional(result),
+    // Nothing was recorded; the finished score says it. Never written back.
+    ...(fromScore ? { resultFromScore: true } : {}),
+    scoreSets,
     conditions: optional(m.conditions),
     stats: {
       firstServeAttempts: optional(m.firstServeAttempts),
@@ -371,6 +361,9 @@ function toStatsRow(m: MatchWithOpponent, setups: readonly SetupHistoryRow[]): S
     date: m.date,
     surface: m.surface,
     result: m.result,
+    scoreSets: readScoreSets(m.scoreSets),
+    opponentId: m.opponentId,
+    opponentName: opponentNameOf(m) ?? null,
     racketItemId: racket.racketItemId ?? null,
     racketName: racket.racketName ?? null,
     tensionMainsKg: racket.racketSetup?.tensionMainsKg ?? null,
@@ -520,6 +513,8 @@ matchesRouter.get(
       rows.map((m) => toStatsRow(m, setups)),
       { recentCount: query.recent ?? DEFAULT_RECENT_COUNT },
     );
+    // A parent sees opponents on the match list; this response stays counts only.
+    if (playerId !== userId && (await roleOf(userId)) === "observer") stats.record.opponents = [];
     return ok(res, { playerId, ...stats });
   }),
 );

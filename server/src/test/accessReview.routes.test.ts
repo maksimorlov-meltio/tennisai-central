@@ -10,6 +10,12 @@ import request from "supertest";
 import express from "express";
 
 vi.mock("../db", async () => ({ prisma: (await import("./harness")).createPrismaMock() }));
+// Mail pinned as working: with none, a new email address is refused outright.
+vi.mock("../env", async (importOriginal) => ({ ...(await importOriginal<typeof import("../env")>()), emailEnabled: true }));
+vi.mock("../email/mailer", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../email/mailer")>()),
+  sendVerificationEmail: vi.fn(async () => ({ sent: true })),
+}));
 
 import { prisma } from "../db";
 import { errorHandler } from "../http";

@@ -2,14 +2,15 @@
 // Statistics — every figure on this page is computed by the API from match
 // rows the player logged. Nothing is seeded, sampled, smoothed or estimated.
 //
-// Ordered for a player on a phone: what happened (record, last results), where
-// it is going (StatsTrend), what to work on (tags), then the details. Figures
-// that need point-by-point counts appear once somebody has entered them.
+// Ordered for a player on a phone: the record (counts, true from one match),
+// what went wrong most, where and against whom, what would add more, then the
+// figures that need more matches or somebody counting. A block with nothing to
+// say is not drawn; NextNumbers names the one thing that would fill it.
 // ============================================================
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Activity, BarChart3, ClipboardList, Plus, Swords, Target, Zap } from "lucide-react";
+import { BarChart3, ClipboardList, Plus, Swords, Target, Trophy, Users, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DashboardCard } from "@/components/dashboard/DashboardCard";
 import { EmptyState, ErrorState } from "@/components/ui/shared";
@@ -17,23 +18,24 @@ import { PageSkeleton } from "@/components/ui/PageSkeleton";
 import { useT } from "@/lib/i18n";
 import {
   ExpandableMatchRow,
-  HeadlineCard,
   MetricGroupCard,
+  NextNumbers,
+  OpponentRecordList,
   RacquetSplitList,
-  RecentFormStrip,
+  RecordBlock,
   StatsTrend,
   SurfaceSplitList,
 } from "@/components/stats";
 import { useMatchStats, useMatches } from "@/hooks/api/matches";
 import { IssueSummaryCard } from "@/components/matches/IssueSummaryCard";
 import { useAuth } from "@/auth/AuthContext";
-import { formatMatchDate, formatPct, formatWinLoss, hasValue, matchCountLabel } from "@/lib/stats/format";
+import { formatMatchDate, matchCountLabel } from "@/lib/stats/format";
 
-/** How many of the latest results the form strip shows. */
+/** How many of the latest results the record lists. */
 const RECENT_FORM = 10;
 
 export default function StatsPage() {
-  const { t, formatNumber } = useT();
+  const { t } = useT();
   const [openMatchId, setOpenMatchId] = useState<string | null>(null);
   const { user } = useAuth();
 
@@ -63,7 +65,7 @@ export default function StatsPage() {
         <p className="text-sm text-muted-foreground">
           {stats.matchesPlayed === 0
             ? t("stats.overview")
-            : stats.firstMatchDate && stats.lastMatchDate
+            : stats.firstMatchDate && stats.lastMatchDate && stats.firstMatchDate !== stats.lastMatchDate
               ? t("stats.computedFromRange", {
                   sample: matchCountLabel(stats.matchesPlayed),
                   from: formatMatchDate(stats.firstMatchDate),
@@ -116,91 +118,54 @@ export default function StatsPage() {
     { label: t("stats.metric.winnerToUnforced"), metric: stats.rally.winnerToUnforcedRatio, kind: "ratio" as const },
     { label: t("stats.metric.netPointsWon"), metric: stats.rally.netPointsWonPct, kind: "pct" as const },
   ];
-  const anyCounts = [...serve, ...returnAndRally].some((i) => hasValue(i.metric));
 
   return (
     <div className="space-y-6">
       {header}
 
-      {/* ── Headline ── */}
-      <div className="grid gap-4 sm:grid-cols-3">
-        <HeadlineCard
-          label={t("stats.headline.matchesPlayed")}
-          value={formatNumber(stats.matchesPlayed)}
-          caption={
-            stats.resultsRecorded === stats.matchesPlayed
-              ? t("stats.headline.allWithResult")
-              : t("stats.headline.someWithResult", { count: stats.resultsRecorded })
-          }
-        />
-        <HeadlineCard
-          label={t("stats.headline.winLoss")}
-          value={formatWinLoss(stats.wins, stats.losses)}
-          caption={stats.resultsRecorded > 0 ? t("stats.headline.winsLosses") : t("stats.headline.noResults")}
-        />
-        <HeadlineCard
-          label={t("stats.headline.winRate")}
-          value={formatPct(stats.winRatePct)}
-          caption={
-            stats.resultsRecorded > 0
-              ? t("stats.headline.fromWithResult", { sample: matchCountLabel(stats.resultsRecorded) })
-              : t("stats.headline.noResults")
-          }
-        />
-      </div>
-
-      <DashboardCard
-        title={t("stats.cards.recentForm")}
-        description={t("stats.cards.recentFormDescription", { sample: matchCountLabel(stats.recentForm.sampleSize) })}
-        icon={<Activity className="h-4 w-4" />}
-      >
-        <RecentFormStrip form={stats.recentForm} />
-      </DashboardCard>
-
-      {user && <StatsTrend playerId={user.id} />}
-
-      {/* ── What keeps coming back — the tags from the last five matches, read as a pattern ── */}
-      <IssueSummaryCard playerId={user?.id} />
-
       <div className="grid gap-6 lg:grid-cols-2">
-        {/* ── Surfaces ── */}
-        <DashboardCard
-          title={t("stats.cards.bySurface")}
-          description={t("stats.cards.bySurfaceDescription")}
-          icon={<Target className="h-4 w-4" />}
-        >
-          <SurfaceSplitList splits={stats.surfaces} />
+        <DashboardCard title={t("statsRecord.title")} icon={<Trophy className="h-4 w-4" />}>
+          <RecordBlock stats={stats} />
         </DashboardCard>
 
-        {/* ── Rackets & tension — the split a player changing strings came for ── */}
-        <DashboardCard
-          title={t("stats.cards.byRacquet")}
-          description={t("stats.cards.byRacquetDescription")}
-          icon={<Zap className="h-4 w-4" />}
-        >
-          <RacquetSplitList splits={stats.racquets} untagged={stats.matchesWithoutRacquet} />
+        <IssueSummaryCard playerId={user?.id} />
+
+        <DashboardCard title={t("stats.cards.bySurface")} icon={<Target className="h-4 w-4" />}>
+          <SurfaceSplitList splits={stats.surfaces} minResults={stats.minimum.results} />
         </DashboardCard>
+
+        {stats.record.opponents.length > 0 && (
+          <DashboardCard title={t("statsRecord.opponents")} icon={<Users className="h-4 w-4" />}>
+            <OpponentRecordList opponents={stats.record.opponents} />
+          </DashboardCard>
+        )}
+
+        <NextNumbers stats={stats} />
+
+        {stats.racquets.length > 0 && (
+          <DashboardCard title={t("stats.cards.byRacquet")} icon={<Zap className="h-4 w-4" />}>
+            <RacquetSplitList splits={stats.racquets} untagged={stats.matchesWithoutRacquet} minimum={stats.minimum} />
+          </DashboardCard>
+        )}
 
         <MetricGroupCard
           title={t("stats.cards.serve")}
-          description={t("stats.cards.serveDescription")}
+          description={t("statsRecord.counted")}
           icon={<Swords className="h-4 w-4" />}
           items={serve}
+          minimum={stats.minimum}
         />
         <MetricGroupCard
           title={t("stats.cards.returnRally")}
-          description={t("stats.cards.returnRallyDescription")}
+          description={t("statsRecord.counted")}
           icon={<BarChart3 className="h-4 w-4" />}
           items={returnAndRally}
+          minimum={stats.minimum}
         />
       </div>
 
-      {!anyCounts && (
-        <div className="border border-dashed border-border p-4">
-          <p className="text-sm font-medium text-foreground">{t("statsTrend.countsTitle")}</p>
-          <p className="mt-1 text-sm text-muted-foreground">{t("statsTrend.countsBody")}</p>
-        </div>
-      )}
+      {/* Below the win-rate minimum the record says everything this could. */}
+      {user && stats.resultsRecorded >= stats.minimum.results && <StatsTrend playerId={user.id} />}
 
       {/* ── Recent matches — drill down to the match behind the numbers ── */}
       <DashboardCard

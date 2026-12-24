@@ -45,7 +45,7 @@ export function ExpandableMatchRow({ match, isOpen, onToggle }: ExpandableMatchR
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-3 pl-6">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pl-6">
           <span className="text-sm text-foreground">{formatScore(match.scoreSets)}</span>
           <span
             className={cn(
@@ -59,6 +59,9 @@ export function ExpandableMatchRow({ match, isOpen, onToggle }: ExpandableMatchR
           >
             {match.result === "win" ? t("matches.result.win") : match.result === "loss" ? t("matches.result.loss") : t("matches.result.notRecorded")}
           </span>
+          {match.resultFromScore && (
+            <span className="text-xs text-muted-foreground">{t("statsRecord.fromScoreShort")}</span>
+          )}
         </div>
       </button>
 

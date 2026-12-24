@@ -1,4 +1,4 @@
-import { Outlet, NavLink, useNavigate, useLocation } from "react-router-dom";
+import { Outlet, Link, NavLink, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/auth/AuthContext";
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
@@ -14,20 +14,22 @@ import {
   Bell,
   LogOut,
   User,
-  Menu,
-  X,
   ChevronsUpDown,
   PanelLeftClose,
   PanelLeftOpen,
   Globe,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-// The nav array moved to the search registry so the sidebar and the command
-// palette read one list. Everything below renders it exactly as before.
-import { navItems } from "@/components/search/navRegistry";
+// One registry says which destinations a role has and how they are arranged;
+// the sidebar, the phone's bottom bar, "More" and the command palette read it.
+import { isUnder, navGroupsFor } from "@/components/search/navRegistry";
+import { BottomNav } from "@/components/navigation/BottomNav";
+import { MoreSheet } from "@/components/navigation/MoreSheet";
+import { SectionNav } from "@/components/navigation/SectionNav";
+import { NavBadge, type NavBadgeCounts } from "@/components/navigation/badges";
+import { needsReview } from "@/lib/training/trainingView";
 import { CommandPalette } from "@/components/search/CommandPalette";
 import { SearchTrigger, SearchTriggerIcon } from "@/components/search/SearchTrigger";
-import { QuickActions } from "@/components/mobile/QuickActions";
 
 /** Remembers the collapsed nav across reloads. */
 const NAV_COLLAPSED_KEY = "tennisai:navCollapsed";
@@ -40,11 +42,10 @@ const LOCALE_LABEL_KEY: Record<Locale, string> = {
 import { Button } from "@/components/ui/button";
 import { useState, useMemo, useEffect, useRef } from "react";
 import { useNotifications, useTrainings } from "@/hooks/api/queries";
-import { isBefore } from "date-fns";
 import { useT, SUPPORTED_LOCALES, type Locale } from "@/lib/i18n";
 
 export function DashboardLayout() {
-  const { t, formatBadgeCount, locale, setLocale } = useT();
+  const { t, locale, setLocale } = useT();
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -80,51 +81,17 @@ export function DashboardLayout() {
   }, [navCollapsed]);
   const [onboardingOpen, setOnboardingOpen] = useState(false);
 
-  // Global search. Opening it also dismisses the mobile drawer: the drawer's
-  // own Escape handler is a document listener, so with both open one Escape
-  // would close the palette AND the drawer, dumping the user two levels back.
+  // The phone's "More" sheet. A real dialog, so Escape, focus and scroll lock
+  // come with it. Any navigation closes it, however it was started.
+  const [moreOpen, setMoreOpen] = useState(false);
+  useEffect(() => setMoreOpen(false), [location.pathname]);
+
   const [searchOpen, setSearchOpen] = useState(false);
   const handleSearchOpenChange = (next: boolean) => {
     setSearchOpen(next);
-    if (next) setMobileMenuOpen(false);
+    if (next) setMoreOpen(false);
   };
   const openSearch = () => handleSearchOpenChange(true);
-
-  // The mobile drawer is a hand-rolled overlay, not a Radix dialog, so the two
-  // behaviours users expect from one have to be wired by hand:
-  //   • Escape closes it (and a hardware keyboard on a tablet is common).
-  //   • The page underneath stops scrolling. Without this a swipe on the
-  //     drawer's backdrop scrolled the page behind it, so dismissing the menu
-  //     also silently moved the content the user was coming back to.
-  useEffect(() => {
-    if (!mobileMenuOpen) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      // The account menu lives INSIDE the drawer. Radix closes it on Escape
-      // without calling preventDefault, so a bare handler here would dismiss
-      // the menu and the whole drawer on one keypress — the user loses their
-      // place instead of stepping back one level.
-      const target = event.target as Element | null;
-      if (target?.closest?.('[role="menu"]')) return;
-      setMobileMenuOpen(false);
-    };
-    document.addEventListener("keydown", onKeyDown);
-    // Locked on <html>, not just <body>. `document.body.style.overflow` alone
-    // was measured NOT to hold here (a wheel over the backdrop still scrolled
-    // the page 400px): the viewport's scroller is the documentElement, and
-    // body's overflow only propagates to it under conditions this layout
-    // doesn't meet. Both are set, and both restored.
-    const root = document.documentElement;
-    const previousRootOverflow = root.style.overflow;
-    const previousBodyOverflow = document.body.style.overflow;
-    root.style.overflow = "hidden";
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      root.style.overflow = previousRootOverflow;
-      document.body.style.overflow = previousBodyOverflow;
-    };
-  }, [mobileMenuOpen]);
 
   // Auto-open the first-run onboarding questionnaire for accounts that haven't done it.
   useEffect(() => {
@@ -137,7 +104,7 @@ export function DashboardLayout() {
   const unreviewedCount = useMemo(() => {
     if (role !== "coach") return 0;
     const now = new Date();
-    return trainings.filter((t) => isBefore(new Date(t.endDate), now) && !t.review).length;
+    return trainings.filter((t) => needsReview(t, now)).length;
   }, [trainings, role]);
 
   // Same badge treatment as unreviewed trainings, so an unread alert is
@@ -148,33 +115,29 @@ export function DashboardLayout() {
     [notifications]
   );
 
-  const visibleItems = navItems.filter((item) => item.roles.includes(role));
+  const counts: NavBadgeCounts = { "/trainings": unreviewedCount, "/notifications": unreadNotificationCount };
 
   const handleLogout = async () => {
     await logout();
     navigate("/login");
   };
 
-  // `withSlot` is true for the desktop sidebar only (it owns the collapse
-  // button). The desktop sidebar and the mobile drawer render this same markup.
-  const renderSidebar = ({ withSlot = false }: { withSlot?: boolean } = {}) => (
+  const renderSidebar = () => (
     <>
       <div className="flex h-14 shrink-0 items-center gap-2 border-b border-border pl-6 pr-2">
         <span className="text-lg font-bold tracking-tight text-foreground">TennisAI</span>
         <RoleBadge role={role} />
         {isObserver && <ReadOnlyBadge />}
-        {withSlot && (
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={toggleNav}
-            title={t("dashboard.nav.collapse")}
-            aria-label={t("dashboard.nav.collapse")}
-            className="ml-auto h-7 w-7 text-muted-foreground hover:text-foreground coarse:min-h-11 coarse:min-w-11"
-          >
-            <PanelLeftClose className="h-4 w-4" />
-          </Button>
-        )}
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={toggleNav}
+          title={t("dashboard.nav.collapse")}
+          aria-label={t("dashboard.nav.collapse")}
+          className="ml-auto h-7 w-7 text-muted-foreground hover:text-foreground coarse:min-h-11 coarse:min-w-11"
+        >
+          <PanelLeftClose className="h-4 w-4" />
+        </Button>
       </div>
       {/* The discoverable half of the palette. Above the nav rather than in it,
           because it reaches everything below and more — and shrink-0 so it
@@ -182,82 +145,46 @@ export function DashboardLayout() {
       <div className="shrink-0 px-4 pt-4">
         <SearchTrigger onClick={openSearch} />
       </div>
-      {/* Scrolls rather than clipping: the sidebar column is h-screen, and on a
-          short window 12+ items would otherwise be cut off with no way to
-          reach them. min-h-0 lets a flex child actually shrink to allow it. */}
-      <nav className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto p-4">
-        {visibleItems.map((item) => (
-          <NavLink
-            key={item.to}
-            to={item.to}
-            // NOT `end` for /dashboard: that path immediately redirects to a
-            // role dashboard (/dashboard/coach etc.), so an exact match meant
-            // NO nav item was ever highlighted on the page users actually land
-            // on. Prefix matching keeps Dashboard lit for /dashboard/*.
-            end={false}
-            // The mobile drawer is an overlay sitting on top of the page, so
-            // choosing a destination has to dismiss it to reveal what was
-            // chosen. The desktop sidebar is a column beside the content and
-            // stays exactly where it is.
-            onClick={() => setMobileMenuOpen(false)}
-            className={({ isActive }) =>
-              cn(
-                // The highlight is each link's OWN background, cross-fading in
-                // place: switching pages fades the old row's green out while the
-                // new row's fades in, over the same 120ms. Deliberately not a
-                // shared element sliding down the column — that made a jump from
-                // the first item to the last visibly sweep past every row
-                // between them, which reads as travel time, not responsiveness.
-                "relative flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors duration-120 touch-manipulation coarse:min-h-11",
-                // A soft green tint rather than a solid fill: the active row
-                // should read as "you are here", not as a button.
-                isActive
-                  ? "bg-primary/10 font-semibold text-primary"
-                  : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
-              )
-            }
-          >
-            {({ isActive }) => (
-              <>
-                {/* The icon reacts once, on becoming active, then settles. The
-                    class is only present while the route matches, so React
-                    adding it is what starts the animation — no state, no timer,
-                    and nothing left running behind a page the user is reading. */}
-                <span className={cn("inline-flex shrink-0", isActive && "icon-activate")}>
+      {/* Scrolls rather than clipping: the sidebar is one screen high, and on a
+          short window the list would otherwise be cut off with no way to reach
+          the end of it. min-h-0 lets a flex child actually shrink to allow it. */}
+      <nav aria-label={t("dashboard.nav.menu")} className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-4">
+        {navGroupsFor(role).map((group) => (
+          <div key={group.id} role="group" aria-labelledby={group.id === "home" ? undefined : `nav-${group.id}`} className="flex flex-col gap-0.5">
+            {group.id !== "home" && (
+              <p id={`nav-${group.id}`} className="px-3 pb-0.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                {t(`nav.groups.${group.id}`)}
+              </p>
+            )}
+            {group.items.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                // NOT `end` for /dashboard: that path immediately redirects to a
+                // role dashboard (/dashboard/coach etc.), so an exact match meant
+                // NO nav item was ever highlighted on the page users land on.
+                end={false}
+                className={({ isActive }) =>
+                  cn(
+                    // Each link's OWN background, cross-fading in place, not a
+                    // shared element sliding down past every row between them.
+                    "relative flex items-center gap-3 rounded-md px-3 py-1.5 text-sm font-medium transition-colors duration-120 touch-manipulation coarse:min-h-11",
+                    isActive
+                      ? "bg-primary/10 font-semibold text-primary"
+                      : "text-muted-foreground hover:bg-accent hover:text-accent-foreground",
+                  )
+                }
+              >
+                {/* The icon reacts once, on becoming active, then settles: the
+                    class is only present while the route matches. */}
+                <span className={cn("inline-flex shrink-0", isUnder(location.pathname, item.to) && "icon-activate")}>
                   {item.icon}
                 </span>
-                <span className="flex-1">{t(item.labelKey)}</span>
-                {item.to === "/trainings" && unreviewedCount > 0 && (
-                  <span
-                    className={cn(
-                      "flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[10px] font-bold",
-                      // Genuinely live: a real count of things waiting. It stops
-                      // when the count does, because the badge unmounts at zero.
-                      "badge-live",
-                      "bg-primary text-primary-foreground",
-                    )}
-                    aria-label={t("nav.trainings.unreviewedAria", { count: unreviewedCount })}
-                  >
-                    {t("nav.trainings.unreviewedBadge", { count: formatBadgeCount(unreviewedCount) })}
-                  </span>
-                )}
-                {item.to === "/notifications" && unreadNotificationCount > 0 && (
-                  <span
-                    className={cn(
-                      "flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[10px] font-bold",
-                      // Genuinely live: a real count of things waiting. It stops
-                      // when the count does, because the badge unmounts at zero.
-                      "badge-live",
-                      "bg-primary text-primary-foreground",
-                    )}
-                    aria-label={t("nav.notifications.unreadAria", { count: unreadNotificationCount })}
-                  >
-                {t("nav.notifications.unreadBadge", { count: formatBadgeCount(unreadNotificationCount) })}
-                  </span>
-                )}
-              </>
-            )}
-          </NavLink>
+                <span className="min-w-0 flex-1">{t(item.labelKey)}</span>
+                <NavBadge to={item.to} counts={counts} />
+              </NavLink>
+            ))}
+          </div>
         ))}
       </nav>
 
@@ -293,11 +220,11 @@ export function DashboardLayout() {
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
               {role !== "admin" && (
-                <DropdownMenuItem onSelect={() => { setMobileMenuOpen(false); navigate("/profile"); }} className="gap-2">
+                <DropdownMenuItem onSelect={() => navigate("/profile")} className="gap-2">
                   <User className="h-4 w-4" /> {t("dashboard.nav.profile")}
                 </DropdownMenuItem>
               )}
-              <DropdownMenuItem onSelect={() => { setMobileMenuOpen(false); navigate("/notifications/settings"); }} className="gap-2">
+              <DropdownMenuItem onSelect={() => navigate("/notifications/settings")} className="gap-2">
                 <Bell className="h-4 w-4" /> {t("dashboard.account.notificationSettings")}
               </DropdownMenuItem>
               <DropdownMenuSub>
@@ -327,15 +254,10 @@ export function DashboardLayout() {
   );
 
   return (
-    // NO MOVING BACKGROUND IN HERE, deliberately.
-    //
-    // `AmbientCourt` used to be mounted right below, and this element carried
-    // `isolate` for the sole purpose of giving that -z-10 layer a stacking
-    // context. Both are gone: a coach reads a session plan or a roster on
-    // these pages for an hour at a time, and drifting court lines behind that
-    // work are a cost with no reader. Atmosphere is the landing page's job —
-    // which is now the layer's only mount, and a test holds it to that
-    // (src/components/motion/__tests__/ambientCourtMounts.test.ts).
+    // NO COURT BEHIND THE APP, deliberately. A coach reads a session plan or a
+    // roster on these pages for an hour at a time. The court belongs to the
+    // signed-out pages, and a test holds it there
+    // (src/components/courts/__tests__/courtBackdropMounts.test.ts).
     <div className="relative flex min-h-screen bg-background">
       {/* First-run, role-based onboarding questionnaire (empty new accounts). */}
       {user && <OnboardingDialog user={user} open={onboardingOpen} onOpenChange={setOnboardingOpen} />}
@@ -344,74 +266,42 @@ export function DashboardLayout() {
           its data hooks live inside the dialog and only run once it's open. */}
       <CommandPalette open={searchOpen} onOpenChange={handleSearchOpenChange} />
 
-      {/* Desktop sidebar.
+      {/* Desktop sidebar. Sticky, so it stays put while a long page scrolls.
           Collapsed → not rendered at all, so the page gets the full width. */}
       {!navCollapsed && (
-        <aside className="hidden h-dvh w-64 shrink-0 flex-col overflow-hidden border-r border-border bg-card md:flex">
-          {renderSidebar({ withSlot: true })}
+        <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col self-start overflow-hidden border-r border-border bg-card md:flex">
+          {renderSidebar()}
         </aside>
-      )}
-
-      {/* Mobile drawer. A real dialog: Escape closes it, the page behind it
-          can't be scrolled away underneath, and the panel is sized in dvh so
-          iOS Safari's collapsing URL bar can't hide the account row. */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label={t("dashboard.nav.menu")}>
-          <div className="absolute inset-0 bg-background/80 backdrop-blur-sm" onClick={() => setMobileMenuOpen(false)} />
-          {/* Was a flat w-64 (256px) — 68% of a 375px phone, which left an
-              awkward 119px strip of page. Capped at 82vw so the strip stays a
-              clearly tappable "close" area on every phone width. */}
-          <aside
-            className="relative flex h-dvh w-[min(17rem,82vw)] flex-col border-r border-border bg-card pl-[env(safe-area-inset-left)] pt-[env(safe-area-inset-top)]"
-          >
-            <Button
-              variant="ghost"
-              size="icon"
-              className="absolute right-1 top-[calc(0.25rem+env(safe-area-inset-top))] z-10"
-              onClick={() => setMobileMenuOpen(false)}
-              aria-label={t("dashboard.nav.close")}
-            >
-              <X className="h-5 w-5" />
-            </Button>
-            {renderSidebar()}
-          </aside>
-        </div>
       )}
 
       {/* Main content.
           `overflow-y-auto` is md-and-up only. On a phone this element is the
           ancestor of the header below, and an `overflow: auto` ancestor
-          silently disables `position: sticky` on everything inside it — the
-          header would scroll away and the only route to the nav with it. */}
+          silently disables `position: sticky` on everything inside it. */}
       <main className="min-w-0 flex-1 md:overflow-y-auto">
-        {/* Sticky so the way back to the nav is always one thumb-reach away,
-            however far down a long list the user has scrolled. */}
-        <div className="sticky top-0 z-40 flex min-h-14 items-center justify-between border-b border-border bg-background/95 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-[env(safe-area-inset-top)] backdrop-blur supports-[backdrop-filter]:bg-background/80 md:hidden">
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => setMobileMenuOpen(true)}
-            aria-label={t("dashboard.nav.menu")}
-            aria-expanded={mobileMenuOpen}
-          >
-            <Menu className="h-5 w-5" />
-          </Button>
-          <span className="text-lg font-bold text-foreground">TennisAI</span>
-          {/* Search sits in the header, not only in the drawer: on a phone the
-              drawer is the thing search exists to save you from opening.
-              Quick actions sit first: the courtside log/score is the thing
-              this header exists for. Phone-only by construction — this whole
-              header is md:hidden, so desktop keeps its full forms. */}
+        {/* The phone header: search and alerts. Navigation is at the bottom. */}
+        <div className="sticky top-0 z-40 flex min-h-14 items-center justify-between gap-2 border-b border-border bg-background/95 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(0.5rem,env(safe-area-inset-right))] pt-[env(safe-area-inset-top)] backdrop-blur supports-[backdrop-filter]:bg-background/80 md:hidden">
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="text-lg font-bold text-foreground">TennisAI</span>
+            <RoleBadge role={role} />
+          </div>
           <div className="flex items-center">
-            <QuickActions />
             <SearchTriggerIcon onClick={openSearch} />
-            <ThemeToggle />
+            <Button variant="ghost" size="icon" asChild className="relative">
+              <Link to="/notifications" aria-label={t("dashboard.nav.notifications")}>
+                <Bell className="h-5 w-5" />
+                <NavBadge to="/notifications" counts={counts} className="absolute right-0 top-0.5" />
+              </Link>
+            </Button>
           </div>
         </div>
         {/* 24px of gutter either side costs a phone 13% of its width. 16px
             below sm, the original 24 from sm up. The bottom pad clears the
             home indicator on a notched device. */}
-        <div className="p-4 pb-[max(1rem,env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:p-6">
+        {/* The extra bottom pad on a phone is the height of the bottom bar, so
+            the last row of any page can be scrolled clear of it. */}
+        <div className="p-4 pb-[calc(5rem+env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:p-6 sm:pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-6">
+          <SectionNav role={role} pathname={location.pathname} counts={counts} />
           {/* The only way back once the nav is hidden. Inline (not floating) so
               it can never sit on top of page content, and focus lands here the
               moment the sidebar it replaces unmounts. */}
@@ -443,6 +333,17 @@ export function DashboardLayout() {
           </div>
         </div>
       </main>
+
+      <BottomNav role={role} pathname={location.pathname} counts={counts} moreOpen={moreOpen} onMore={() => setMoreOpen(true)} />
+      <MoreSheet
+        open={moreOpen}
+        onOpenChange={setMoreOpen}
+        role={role}
+        pathname={location.pathname}
+        counts={counts}
+        name={`${user?.firstName ?? ""} ${user?.lastName ?? ""}`.trim()}
+        onLogout={handleLogout}
+      />
     </div>
   );
 }

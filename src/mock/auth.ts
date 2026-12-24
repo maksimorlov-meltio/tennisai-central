@@ -19,6 +19,7 @@ const delay = (ms = 500) => new Promise((r) => setTimeout(r, ms));
 const MOCK_USERS: Record<string, User & { password: string }> = {
   "player@test.com": {
     id: "p1",
+    publicId: "TAI-P-001",
     email: "player@test.com",
     role: "player",
     firstName: "Alex",
@@ -30,6 +31,7 @@ const MOCK_USERS: Record<string, User & { password: string }> = {
   } as PlayerProfile & { password: string },
   "coach@test.com": {
     id: "c1",
+    publicId: "TAI-C-001",
     email: "coach@test.com",
     role: "coach",
     firstName: "Jordan",
@@ -41,6 +43,7 @@ const MOCK_USERS: Record<string, User & { password: string }> = {
   } as CoachProfile & { password: string },
   "observer@test.com": {
     id: "o1",
+    publicId: "TAI-F-001",
     email: "observer@test.com",
     role: "observer",
     firstName: "Morgan",

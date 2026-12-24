@@ -34,6 +34,7 @@ import { ApiError } from "@/api/client";
 import { ReadOnlyBanner, ReadOnlyBadge, ErrorState, EmptyState } from "@/components/ui/shared";
 import { PageSkeleton } from "@/components/ui/PageSkeleton";
 import { DashboardCard } from "@/components/dashboard/DashboardCard";
+import { NoFinanceAccess } from "@/components/finance/NoFinanceAccess";
 import { PlayerFilterSelect } from "@/components/PlayerFilterSelect";
 import { CoachVisibilityNote } from "@/components/CoachVisibilityNote";
 import { playerFileHref } from "@/components/coach/entityLinks";
@@ -741,7 +742,7 @@ export default function FinancePage() {
           {header(true)}
           <div className="flex items-center gap-2 self-start">{playerSelect}</div>
         </div>
-        <EmptyState icon={<Lock className="h-6 w-6 text-muted-foreground" />} title={t("finance.noAccess.title")} description={t("finance.noAccess.description")} />
+        <NoFinanceAccess player={connectedPlayers.find((p) => p.id === playerId)} />
       </div>
     );
   }
@@ -749,6 +750,15 @@ export default function FinancePage() {
 
   const access: FinanceAccessLevel = role === "player" ? "owner" : summary?.access ?? "view";
   const readOnly = access === "view";
+  const isEmpty = entries.length === 0 && !summary?.budget;
+  const emptyLedger = (
+    <EmptyState
+      icon={<Wallet className="h-6 w-6 text-muted-foreground" />}
+      title={t("empty.finance.title")}
+      description={canAdd(access) ? t("empty.finance.player.description") : t("empty.finance.observer.description")}
+      action={canAdd(access) ? <Button onClick={() => setAddOpen("expense")} className="gap-1.5"><Plus className="h-4 w-4" /> {t("empty.finance.player.action")}</Button> : undefined}
+    />
+  );
 
   return (
     <div className="space-y-6">
@@ -771,13 +781,9 @@ export default function FinancePage() {
         <p className="rounded-lg border border-primary/20 bg-primary/5 px-4 py-2 text-sm text-foreground">{t(`finance.access.yours.${access}`)}</p>
       )}
 
-      {entries.length === 0 && !summary?.budget ? (
-        <EmptyState
-          icon={<Wallet className="h-6 w-6 text-muted-foreground" />}
-          title={t("empty.finance.title")}
-          description={canAdd(access) ? t("empty.finance.player.description") : t("empty.finance.observer.description")}
-          action={canAdd(access) ? <Button onClick={() => setAddOpen("expense")} className="gap-1.5"><Plus className="h-4 w-4" /> {t("empty.finance.player.action")}</Button> : undefined}
-        />
+      {/* The owner always gets the tabs: sharing must not wait for a first expense. */}
+      {isEmpty && access !== "owner" ? (
+        emptyLedger
       ) : (
         <Tabs defaultValue="overview" className="space-y-4">
           <TabsList className="flex-wrap">
@@ -788,8 +794,10 @@ export default function FinancePage() {
             {access === "owner" && <TabsTrigger value="access">{t("finance.tabs.access")}</TabsTrigger>}
           </TabsList>
           <TabsContent value="overview">
+            {isEmpty ? emptyLedger : <>
             {summary?.season && <p className="mb-3 text-xs text-muted-foreground">{t("finance.season", { season: summary.season.label, start: summary.season.start, end: summary.season.end })}</p>}
             <Overview summary={summary} entryCount={entries.length} />
+            </>}
           </TabsContent>
           <TabsContent value="entries"><EntriesTab playerId={playerId} entries={entries} access={access} userId={user.id} /></TabsContent>
           <TabsContent value="budget"><BudgetTab playerId={playerId} summary={summary} access={access} /></TabsContent>

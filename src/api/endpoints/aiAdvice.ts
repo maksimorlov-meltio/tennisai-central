@@ -39,6 +39,8 @@ export interface TrainingAdviceResult {
 export interface AiStatus {
   configured: boolean;
   provider: string | null;
+  /** Set when this account may only get model-written text through a coach. */
+  coachOnly?: boolean;
 }
 
 const liveApi = Boolean(import.meta.env.VITE_API_BASE_URL);

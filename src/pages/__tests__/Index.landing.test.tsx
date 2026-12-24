@@ -52,78 +52,68 @@ describe("landing page — English", () => {
     expect(container.textContent).not.toMatch(/\blanding\.[a-z]/i);
   });
 
-  // The moving background, and the scrim that makes the hero readable over it.
-  // The layer was taken off every screen inside the app, so this page is the
-  // only place it survives and the assertion belongs here. WHICH files may
-  // mount it at all is a separate, tree-wide check:
-  // src/components/motion/__tests__/ambientCourtMounts.test.ts.
-  it("keeps the moving court background - the one page it is still mounted on", () => {
+  it("puts the headline on a drawn court, with a ball over it and no image file", () => {
     const { container } = renderLanding("en");
 
-    // `ambient-pan` is the class the keyframes hang off in index.css, so its
-    // presence is what proves the animated layer rather than merely a div.
-    expect(container.querySelector(".ambient-pan")).not.toBeNull();
-    expect(container.querySelectorAll(".ambient-rally").length).toBeGreaterThan(0);
+    const hero = screen.getByRole("heading", { level: 1 }).closest("section") as HTMLElement;
+    const backdrop = hero.querySelector('[data-court-backdrop="hero"]');
+    expect(backdrop).not.toBeNull();
+    expect(backdrop).toHaveAttribute("aria-hidden", "true");
+    expect(backdrop?.querySelector("[data-court-plan]")).not.toBeNull();
+    // Text on the court takes the court's tokens.
+    expect(hero).toHaveClass("on-court");
+    expect(container.querySelector("img")).toBeNull();
+    expect(container.querySelector('[class*="animate-"] [data-court-plan]')).toBeNull();
+    // One ball, over the hero; the closing band has none.
+    expect(container.querySelectorAll("[data-court-ball]")).toHaveLength(1);
+    expect(hero.querySelector("[data-court-ball]")).not.toBeNull();
   });
 
-  it("backs the hero text with a scrim, so it reads over that background", () => {
+  it("offers sign-up and sign-in from the hero", () => {
     renderLanding("en");
 
-    const h1 = screen.getByRole("heading", { level: 1 });
-    const hero = h1.closest("section");
-    expect(hero).not.toBeNull();
-
-    // A presentational direct child of the section. Found by walking the
-    // children rather than with a descendant selector: the lucide arrows
-    // further down the page are aria-hidden too.
-    const scrim = Array.from((hero as HTMLElement).children).find(
-      (el) => el.tagName === "DIV" && el.getAttribute("aria-hidden") === "true",
-    ) as HTMLElement | undefined;
-    expect(scrim).toBeDefined();
-
-    const cls = (scrim as HTMLElement).className;
-    expect(cls).toContain("bg-gradient-to-r");
-    expect(cls).toContain("from-background");
-    // Ends at a zero-alpha BACKGROUND, never at `transparent` - see the note in
-    // Index.tsx: rgba(0,0,0,0) would drag the middle of the fade through grey.
-    expect(cls).toContain("to-background/0");
-    expect(cls).not.toContain("to-transparent");
-
-    // And the text paints above it: positioned, and later in the DOM.
-    expect(h1.parentElement?.className).toContain("relative");
+    const hero = within(screen.getByRole("heading", { level: 1 }).closest("section") as HTMLElement);
+    expect(hero.getByRole("link", { name: en.landing.hero.ctaPrimary })).toHaveAttribute("href", "/signup");
+    expect(hero.getByRole("link", { name: en.landing.hero.ctaSecondary })).toHaveAttribute("href", "/login");
   });
 
-  it("renders every section: capabilities, how it works, differentiators, roles, access, demo, closing", () => {
-    renderLanding("en");
+  it("renders every section: roles, features, how it works, juniors, access", () => {
+    const { container } = renderLanding("en");
 
-    for (const c of Object.values(en.landing.capabilities)) {
-      expect(screen.getByRole("heading", { name: c.title })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: en.landing.roles.title })).toBeInTheDocument();
+    for (const key of ["log", "calendar", "tournaments", "strings"] as const) {
+      expect(screen.getByRole("heading", { name: en.landing.features[key].title })).toBeInTheDocument();
     }
-    // Also the footer's own "How it works" link, hence getAllByText.
-    expect(screen.getAllByText(en.landing.how.eyebrow).length).toBeGreaterThan(0);
-    expect(screen.getByText(en.landing.how.step1.lead)).toBeInTheDocument();
-    expect(screen.getByText(en.landing.differentiators.eyebrow)).toBeInTheDocument();
-    expect(screen.getByText(en.landing.roles.eyebrow)).toBeInTheDocument();
+    for (const step of [en.landing.how.step1, en.landing.how.step2, en.landing.how.step3]) {
+      expect(screen.getByText(step.lead)).toBeInTheDocument();
+    }
+    expect(screen.getByRole("heading", { name: en.landing.juniors.title })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: en.landing.access.title })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: en.landing.demo.title })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: en.landing.closing.title })).toBeInTheDocument();
+    // The in-page links in the header and footer still have somewhere to land.
+    for (const id of ["how-it-works", "pricing", "demo"]) {
+      expect(container.querySelector(`#${id}`)).not.toBeNull();
+    }
   });
 
-  it("shows one card per role, each linking to the single sign-up flow", () => {
+  it("describes all four roles, the academy among them", () => {
     renderLanding("en");
 
-    const roles = Object.values(en.landing.roles).filter(
-      (r): r is { title: string; desc: string } => typeof r !== "string",
-    );
-    // Player, coach and parent. Academy admin has no self-service signup.
-    expect(roles).toHaveLength(3);
-
-    for (const role of roles) {
-      const heading = screen.getByRole("heading", { name: role.title });
-      const card = heading.closest("div");
+    for (const key of ["player", "coach", "parent", "academy"] as const) {
+      const role = en.landing.roles[key];
+      const card = screen.getByRole("heading", { name: role.title }).closest("article");
       expect(card).not.toBeNull();
-      expect(within(card as HTMLElement).getByRole("link")).toHaveAttribute("href", "/signup");
-      expect(screen.getByText(role.desc)).toBeInTheDocument();
+      for (const line of [role.desc, role.point1, role.point2, role.point3]) {
+        expect(within(card as HTMLElement).getByText(line)).toBeInTheDocument();
+      }
+    }
+  });
+
+  // AI features are switched off and payments are out of scope, so the page
+  // must promise neither.
+  it("claims no AI feature and quotes no price", () => {
+    for (const bundle of [en, es]) {
+      const copy = JSON.stringify(bundle.landing).replace(/Tennis AI/g, "");
+      expect(copy).not.toMatch(/\bAI\b|\bIA\b|[€$]\s?\d|\d\s?€/);
     }
   });
 
@@ -141,26 +131,6 @@ describe("landing page — English", () => {
 
     expect(screen.getByText(en.landing.demo.addressPending)).toBeInTheDocument();
     expect(screen.getByText(DEMO_CONTACT_EMAIL)).toBeInTheDocument();
-  });
-
-  it("shows the three differentiator screenshots, each lazy, sized and described", () => {
-    renderLanding("en");
-
-    const images = screen.getAllByRole("img");
-    expect(images).toHaveLength(3);
-
-    const alts = Object.values(en.landing.differentiators)
-      .filter((d): d is { title: string; desc: string; alt: string } => typeof d !== "string")
-      .map((d) => d.alt);
-
-    for (const img of images) {
-      expect(alts).toContain(img.getAttribute("alt"));
-      expect(img).toHaveAttribute("loading", "lazy");
-      // Intrinsic size present, so the page reserves the box and does not jump.
-      expect(Number(img.getAttribute("width"))).toBeGreaterThan(0);
-      expect(Number(img.getAttribute("height"))).toBeGreaterThan(0);
-      expect(img.getAttribute("src")).toMatch(/^\/landing\/.+\.png$/);
-    }
   });
 
   it("links the footer to the privacy policy, the terms and the status page", () => {
@@ -189,7 +159,7 @@ describe("landing page — Spanish", () => {
     expect(screen.getByRole("heading", { level: 1, name: es.landing.hero.title })).toBeInTheDocument();
     expect(screen.getByText(es.landing.hero.subtitle)).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: es.landing.roles.coach.title })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: es.landing.demo.title })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: es.landing.access.title })).toBeInTheDocument();
     expect(container.textContent).not.toMatch(/\blanding\.[a-z]/i);
   });
 

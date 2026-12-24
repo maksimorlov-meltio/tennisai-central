@@ -51,6 +51,7 @@ vi.mock("@/hooks/api/matches", () => ({
   useOpponents: () => ({ data: opponents }),
   useMatches: () => ({ data: matches }),
   useCreateMatch: () => createMatch,
+  useUpdateMatch: () => ({ mutateAsync: vi.fn() }),
   useCreateOpponent: () => createOpponent,
 }));
 

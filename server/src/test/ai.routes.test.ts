@@ -21,6 +21,8 @@ const provider = vi.hoisted(() => ({
   text: "",
   fail: null as Error | null,
   lastPrompt: null as { system: string; user: string } | null,
+  calls: 0,
+  delayMs: 0,
 }));
 
 vi.mock("../ai/provider", () => {
@@ -38,6 +40,8 @@ vi.mock("../ai/provider", () => {
     isAiConfigured: () => provider.config !== null,
     completeText: async (args: { system: string; user: string }) => {
       provider.lastPrompt = args;
+      provider.calls++;
+      if (provider.delayMs) await new Promise((r) => setTimeout(r, provider.delayMs));
       if (provider.fail) throw provider.fail;
       return { text: provider.text, model: "test-model", provider: "anthropic", latencyMs: 7 };
     },
@@ -402,7 +406,7 @@ describe("POST /api/ai/training-advice — quota", () => {
 
 describe("POST /api/ai/match-prep — notifications", () => {
   it("tells every coach — assigned or connected — when a player prepares for their own event", async () => {
-    db.user.findUnique.mockResolvedValue({ role: "player", firstName: "Ana" });
+    db.user.findUnique.mockResolvedValue({ role: "player", firstName: "Ana", dateOfBirth: "1999-05-01" });
     db.coachAssignment.findMany.mockResolvedValue([{ coachId: COACH }]);
     // One connected coach, one connected observer: only the coach counts.
     db.connectionRequest.findMany.mockResolvedValue([
@@ -436,7 +440,8 @@ describe("POST /api/ai/match-prep — notifications", () => {
     // Only ACTIVE assignments were asked for, and only coaches among the connections.
     const where = (db.coachAssignment.findMany.mock.calls[0] as [{ where: Record<string, unknown> }])[0].where;
     expect(where).toMatchObject({ playerId: PLAYER, status: "active" });
-    const userWhere = (db.user.findMany.mock.calls[0] as [{ where: Record<string, unknown> }])[0].where;
+    const coachLookup = db.user.findMany.mock.calls.find(([a]) => a.where.role);
+    const userWhere = (coachLookup as [{ where: Record<string, unknown> }])[0].where;
     expect(userWhere).toMatchObject({ id: { in: ["user-coach-2", "user-observer"] }, role: "coach" });
   });
 
@@ -456,8 +461,25 @@ describe("POST /api/ai/match-prep — notifications", () => {
     expect(db.notification.create).not.toHaveBeenCalled();
   });
 
+  it.each([
+    ["a teenager", "2012-05-01"],
+    ["a player of unknown age", null],
+  ])("refuses %s, who only gets model text through a coach, and calls no provider", async (_who, dateOfBirth) => {
+    db.user.findUnique.mockResolvedValue({ role: "player", firstName: "Ana", dateOfBirth });
+
+    const res = await request(app)
+      .post("/api/ai/match-prep")
+      .set("Authorization", bearer(PLAYER))
+      .send({ tournamentId: "t-1" });
+    const status = await request(app).get("/api/ai/status").set("Authorization", bearer(PLAYER));
+
+    expect(res.status).toBe(403);
+    expect(provider.lastPrompt).toBeNull();
+    expect(status.body.data).toMatchObject({ configured: true, coachOnly: true });
+  });
+
   it("still returns the report when the coach notification fails", async () => {
-    db.user.findUnique.mockResolvedValue({ role: "player", firstName: "Ana" });
+    db.user.findUnique.mockResolvedValue({ role: "player", firstName: "Ana", dateOfBirth: "1999-05-01" });
     db.coachAssignment.findMany.mockRejectedValue(new Error("db down"));
     provider.text = VALID_PREP;
 
@@ -491,5 +513,52 @@ describe("training advice carries only the advised players' check-ins", () => {
 
     expect(rows[0].checkIns).toEqual([{ player: 0, feeling: "okay", energyLevel: 2, tags: [] }]);
     expect(JSON.stringify(rows)).not.toContain("TEAM-MATE-NOTE");
+  });
+});
+
+describe("what the pre-existing AI features cost and send", () => {
+  const advise = () =>
+    request(app).post("/api/ai/training-advice").set("Authorization", bearer(COACH)).send({ playerIds: [PLAYER] });
+
+  beforeEach(() => {
+    provider.config = { provider: "anthropic", model: "test-model", apiKey: "unused" };
+    provider.text = VALID_ADVICE;
+    provider.fail = null;
+    provider.calls = 0;
+    provider.delayMs = 0;
+    asRole("coach");
+    connected();
+    db.aiUsageCounter.findUnique.mockResolvedValue({ reportsGenerated: 99 });
+    db.aiGeneration.create.mockResolvedValue({ id: "gen" });
+  });
+
+  it("lets parallel requests spend one generation, not one each, of the last in the month", async () => {
+    provider.delayMs = 100;
+    db.training.findMany.mockResolvedValue([sessionRow()]);
+    const statuses = (await Promise.all([advise(), advise(), advise()])).map((r) => r.status).sort();
+    expect(statuses).toEqual([200, 429, 429]);
+    expect(provider.calls).toBe(1);
+    provider.delayMs = 0;
+    expect((await advise()).status).toBe(200); // released afterwards
+  });
+
+  it("replaces the player's own name wherever the coach or the player typed it", async () => {
+    db.user.findMany.mockResolvedValue([{ id: PLAYER, firstName: "Zoë", lastName: "Quill" }]);
+    db.training.findMany.mockResolvedValue([
+      sessionRow({
+        title: "Zoë: serve block",
+        goal: "Get ZOË QUILL to the net",
+        review: { rating: 4, workedOn: "Quill's toss", nextSteps: "zoë serves first", private: "UNREAD" },
+        playerSessionFeedback: { feeling: "good", energyLevel: 4, tags: [], note: "Zoë here, Quilliam was late" },
+      }),
+    ]);
+    const res = await advise();
+    expect(res.status).toBe(200);
+    const sent = provider.lastPrompt!.user;
+    expect(sent).not.toMatch(/zoë|quill\b/i);
+    expect(sent).not.toContain("UNREAD");
+    expect(sent).toContain("Player 1's toss");
+    expect(sent).toContain("Quilliam"); // whole names only
+    expect(res.body.data.advice.summary).toContain("Zoë"); // the coach still reads the name
   });
 });

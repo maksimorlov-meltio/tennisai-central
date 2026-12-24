@@ -18,6 +18,7 @@
 // always produce the same report.
 // ============================================================
 
+import { effectiveResult, readScoreSets } from "../stats/setRules";
 import { MATCH_ISSUE_TAGS, type MatchIssueTag } from "./issues.schema";
 
 // ── Rules, in one place ─────────────────────────────────────────────────────
@@ -84,6 +85,9 @@ export interface IssueRow {
 export interface MatchIssuesRow {
   id: string;
   date: Date | string;
+  /** Both optional: without them a match simply never counts as a loss. */
+  result?: string | null;
+  scoreSets?: unknown;
   issues: IssueRow[];
 }
 
@@ -120,6 +124,8 @@ export interface MatchIssueSummary {
 export interface PlayerTagCount extends TagCount {
   /** Matches (within the window) in which the tag appears at least once. */
   matches: number;
+  /** How many of those matches were lost. */
+  losses: number;
 }
 
 export type ConfidenceLevel = "low" | "medium" | "high";
@@ -130,6 +136,8 @@ export interface PlayerIssueSummary {
     requested: number;
     matchesConsidered: number;
     matchesWithIssues: number;
+    /** Tagged matches that were lost: the "of" for every tag's `losses`. */
+    lossesWithIssues: number;
     /** Oldest and newest match dates in the window (ISO), null when empty. */
     from: string | null;
     to: string | null;
@@ -263,6 +271,7 @@ export function summarizePlayer(
     date: toIso(row.date),
     entries: presentEntries(row.issues, playerId),
     tags: new Set<MatchIssueTag>(),
+    lost: effectiveResult({ result: row.result, scoreSets: readScoreSets(row.scoreSets) }).result === "loss",
   }));
   for (const m of perMatch) for (const e of m.entries) m.tags.add(e.tag);
 
@@ -272,7 +281,10 @@ export function summarizePlayer(
   // Counts: how many matches each tag appears in, and how many entries carry it.
   const counts = countTags(allEntries);
   const byTag: PlayerTagCount[] = counts
-    .map((c) => ({ ...c, matches: perMatch.filter((m) => m.tags.has(c.tag)).length }))
+    .map((c) => {
+      const tagged = perMatch.filter((m) => m.tags.has(c.tag));
+      return { ...c, matches: tagged.length, losses: tagged.filter((m) => m.lost).length };
+    })
     .sort((a, b) => b.matches - a.matches || b.count - a.count || byTagOrder(a, b));
 
   const presentIn = (tag: MatchIssueTag, from: number, to: number) =>
@@ -316,6 +328,7 @@ export function summarizePlayer(
       requested,
       matchesConsidered: perMatch.length,
       matchesWithIssues,
+      lossesWithIssues: perMatch.filter((m) => m.lost && m.tags.size > 0).length,
       from: perMatch.length ? perMatch[perMatch.length - 1].date : null,
       to: perMatch.length ? perMatch[0].date : null,
     },

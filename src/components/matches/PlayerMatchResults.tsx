@@ -1,10 +1,8 @@
 // ============================================================
-// One player's match record, for the coach.
+// One player's match record, for the coach and the parent.
 //
-// The stats drawer used to show training only: how many sessions, how many
-// hours, what the reviews said. A coach looking at that had no idea whether
-// the player was winning. This adds the three figures that answer it — played,
-// won–lost, win rate — then the last few results and the split by surface.
+// The same record block as the player's own Stats page, then who they played
+// (not for a parent, who gets counts only here), surfaces and rackets.
 //
 // Every number comes from GET /api/matches/stats, computed server-side, and is
 // rendered through the same helpers and components as the player's own Stats
@@ -13,10 +11,9 @@
 // implementation of the arithmetic is how that stops being true.
 // ============================================================
 
-import { Activity, Swords, Target, Zap } from "lucide-react";
-import { HeadlineCard, RacquetSplitList, RecentFormStrip, SurfaceSplitList } from "@/components/stats";
+import { Swords, Target, Users, Zap } from "lucide-react";
+import { OpponentRecordList, RacquetSplitList, RecordBlock, SurfaceSplitList } from "@/components/stats";
 import { useMatchStats } from "@/hooks/api/matches";
-import { formatPct, formatWinLoss, matchCountLabel } from "@/lib/stats/format";
 import { useT } from "@/lib/i18n";
 import type { ConnectedPlayer } from "@/types";
 
@@ -33,7 +30,7 @@ function SubHeading({ icon, children }: { icon: React.ReactNode; children: React
 }
 
 export function PlayerMatchResults({ player }: { player: ConnectedPlayer }) {
-  const { t, formatNumber } = useT();
+  const { t } = useT();
   // What actually stops one player's figures appearing under another's name is
   // the `key={player.id}` on this component in PlayerStatsDrawer: a remount has
   // no previous query for `useMatchStats`'s `keepPreviousData` to carry over,
@@ -57,51 +54,25 @@ export function PlayerMatchResults({ player }: { player: ConnectedPlayer }) {
         <p className="text-sm text-muted-foreground">{t("nextUp.matches.empty")}</p>
       ) : (
         <div className="space-y-4">
-          <div className="grid grid-cols-2 gap-3">
-            <HeadlineCard
-              label={t("stats.headline.matchesPlayed")}
-              value={formatNumber(stats.matchesPlayed)}
-              caption={
-                stats.resultsRecorded === stats.matchesPlayed
-                  ? t("stats.headline.allWithResult")
-                  : t("stats.headline.someWithResult", { count: stats.resultsRecorded })
-              }
-            />
-            <HeadlineCard
-              label={t("stats.headline.winLoss")}
-              value={formatWinLoss(stats.wins, stats.losses)}
-              caption={stats.resultsRecorded > 0 ? t("stats.headline.winsLosses") : t("stats.headline.noResults")}
-            />
-            {/* Full width: the win rate is the figure a coach came for, and at
-                390px a third half-card would leave a hole beside it. */}
-            <div className="col-span-2">
-              <HeadlineCard
-                label={t("stats.headline.winRate")}
-                value={formatPct(stats.winRatePct)}
-                caption={
-                  stats.resultsRecorded > 0
-                    ? t("stats.headline.fromWithResult", { sample: matchCountLabel(stats.resultsRecorded) })
-                    : t("stats.headline.noResults")
-                }
-              />
-            </div>
-          </div>
+          <RecordBlock stats={stats} />
 
-          <div>
-            <SubHeading icon={<Activity className="h-3 w-3" />}>{t("stats.cards.recentForm")}</SubHeading>
-            <RecentFormStrip form={stats.recentForm} />
-          </div>
+          {stats.record.opponents.length > 0 && (
+            <div>
+              <SubHeading icon={<Users className="h-3 w-3" />}>{t("statsRecord.opponents")}</SubHeading>
+              <OpponentRecordList opponents={stats.record.opponents} />
+            </div>
+          )}
 
           <div>
             <SubHeading icon={<Target className="h-3 w-3" />}>{t("stats.cards.bySurface")}</SubHeading>
-            <SurfaceSplitList splits={stats.surfaces} />
+            <SurfaceSplitList splits={stats.surfaces} minResults={stats.minimum.results} />
           </div>
 
           {/* Only when there is something to say: a coach's drawer is short. */}
           {stats.racquets.length > 0 && (
             <div>
               <SubHeading icon={<Zap className="h-3 w-3" />}>{t("stats.cards.byRacquet")}</SubHeading>
-              <RacquetSplitList splits={stats.racquets} untagged={stats.matchesWithoutRacquet} />
+              <RacquetSplitList splits={stats.racquets} untagged={stats.matchesWithoutRacquet} minimum={stats.minimum} />
             </div>
           )}
         </div>

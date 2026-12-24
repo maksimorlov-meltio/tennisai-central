@@ -20,6 +20,7 @@ Project-scoped Claude Code subagents live in [`.claude/agents/`](../.claude/agen
 | **tennis-coach** | Opus | The coach's voice: turns the coach's own answers (`docs/coach/`) into requirements; the coach's one-screen file on each player | "what does the coach need", coach overview, before any player-facing feature is specified |
 | **player** | Sonnet | The player's voice (13–17, on a phone): onboarding, 30-second entry flows, the player dashboard and what a player gets back | "too much to fill in", quick entry, onboarding, "why would a player open this" |
 | **string** | Opus | Stringing: the strings engine, venue-conditions adjustment, string log and restring reminders, the string and racket catalogue | "what tension", "string for clay / altitude / cold", restring reminders, catalogue |
+| **ai-insights** | Opus | "What to work on" for the player, the coach's briefing, and the optional LLM layer (evidence only, coach-first, off without a key) | "what should they work on", focus rules, coach briefing, AI advice, prompts, AI cost |
 
 \* `db` runs on Opus for schema/architecture reasoning.
 

@@ -48,7 +48,7 @@ vi.mock("../email/mailer", () => {
       if (typeof prop === "symbol" || passthrough.has(prop as string)) {
         return Reflect.get(target, prop);
       }
-      if (!(prop in target)) target[prop as string] = vi.fn(async () => ({ sent: false }));
+      if (!(prop in target)) target[prop as string] = vi.fn(async () => ({ sent: true }));
       return target[prop as string];
     },
   });

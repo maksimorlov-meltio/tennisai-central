@@ -1,11 +1,11 @@
-import { Router } from "express";
+import { Router, type Response } from "express";
 import { randomUUID } from "node:crypto";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
 import type { User } from "@prisma/client";
 import { prisma } from "../db";
 import { env, emailEnabled } from "../env";
-import { signToken, signPurposeToken, verifyPurposeToken, signResetToken, verifyResetToken } from "./jwt";
+import { signToken, signVerifyToken, readVerifyToken, signResetToken, verifyResetToken } from "./jwt";
 import {
   sendWelcomeEmail,
   sendVerificationEmail,
@@ -25,11 +25,12 @@ import {
   GUARDIAN_CONSENT_PENDING_STATUS,
   GUARDIAN_CONSENT_PENDING_CODE,
   GUARDIAN_CONSENT_PENDING_MESSAGE,
+  GUARDIAN_CONSENT_NOT_SENT_CODE,
+  GUARDIAN_CONSENT_NOT_SENT_MESSAGE,
+  GUARDIAN_CONSENT_EXPIRED_CODE,
+  GUARDIAN_CONSENT_EXPIRED_MESSAGE,
   GUARDIAN_CONSENT_INVALID_MESSAGE,
 } from "./guardianConsent";
-
-const VERIFY_PURPOSE = "verify_email";
-const VERIFY_TTL = "1d";
 
 /**
  * The one password rule, declared once. Both signup and reset validate against
@@ -41,8 +42,8 @@ const PASSWORD_TOO_SHORT = `Password must be at least ${PASSWORD_MIN_LENGTH} cha
 
 /** Build the front-end verification link a user clicks from their email. */
 /** Exported so the profile router can re-send verification on an email change. */
-export function verifyUrlFor(userId: string): string {
-  const token = signPurposeToken(userId, VERIFY_PURPOSE, VERIFY_TTL);
+export function verifyUrlFor(userId: string, email: string): string {
+  const token = signVerifyToken(userId, email);
   return `${env.appUrl}/verify-email?token=${encodeURIComponent(token)}`;
 }
 
@@ -78,7 +79,8 @@ const RESET_REQUESTED_MESSAGE = "If that email is registered, a reset link is on
  * anything, concluding the app is broken, and being right.
  */
 const RESET_UNAVAILABLE_MESSAGE =
-  "Password reset is unavailable right now — this server cannot send email yet. Please ask your coach or the person who set this up to reset it for you.";
+  "Password reset by email is unavailable because this server cannot send email. Your coach cannot reset it in the app. " +
+  "Whoever runs this TennisAI server can make you a reset link: ask your coach to contact them.";
 
 /** One uniform failure for every bad-token case (unknown, expired, already used). */
 const RESET_INVALID_MESSAGE = "This password reset link is invalid or has expired. Please request a new one.";
@@ -147,6 +149,60 @@ function guardianConsentPending(u: Pick<User, "guardianConsentRequired" | "guard
   return u.guardianConsentRequired && !u.guardianConsentAt;
 }
 
+/** Email a guardian their approval link. True only if the mail was accepted. */
+async function sendGuardianLink(
+  child: { firstName: string; lastName: string; email: string },
+  guardian: { name: string; email: string },
+  token: string,
+): Promise<boolean> {
+  const { sent } = await sendNotificationEmail({
+    to: guardian.email,
+    firstName: guardian.name,
+    title: "Approve a TennisAI account for your child",
+    message:
+      `${child.firstName} ${child.lastName} (${child.email}) signed up for TennisAI — a training, ` +
+      `calendar and tournament app — and gave your address as their parent or guardian.\n\n` +
+      `Because they are under ${minorAgeThreshold()}, the account is locked and cannot be used until you ` +
+      `approve it. Follow the link below to read what it involves and confirm.\n\n` +
+      `The link stops working in 30 days. If you were not expecting this, do nothing: without ` +
+      `your approval the account stays locked.`,
+    linkUrl: guardianConsentUrlFor(token),
+  });
+  return sent;
+}
+
+/**
+ * An account created while this server had no mail was never sent a link. Once
+ * mail works, send it at the next sign-in with the right password: once, to the
+ * address already on the account. Returns when it went out, or null.
+ */
+async function sendOverdueGuardianLink(user: User): Promise<Date | null> {
+  if (!emailEnabled || user.guardianConsentSentAt || !user.guardianEmail) return null;
+  const consent = mintGuardianConsentToken();
+  const sentAt = new Date();
+  await prisma.user.update({
+    where: { id: user.id },
+    data: { guardianConsentToken: consent.digest, guardianConsentSentAt: sentAt },
+  });
+  const guardian = { name: user.guardianName ?? "there", email: user.guardianEmail };
+  if (await sendGuardianLink(user, guardian, consent.token)) return sentAt;
+  await prisma.user.update({
+    where: { id: user.id },
+    data: { guardianConsentToken: null, guardianConsentSentAt: null },
+  });
+  return null;
+}
+
+/** 423, saying only what actually happened to the approval email. */
+function consentPending(res: Response, sentAt: Date | null) {
+  const [code, message] = !sentAt
+    ? [GUARDIAN_CONSENT_NOT_SENT_CODE, GUARDIAN_CONSENT_NOT_SENT_MESSAGE]
+    : consentLinkExpired(sentAt)
+      ? [GUARDIAN_CONSENT_EXPIRED_CODE, GUARDIAN_CONSENT_EXPIRED_MESSAGE]
+      : [GUARDIAN_CONSENT_PENDING_CODE, GUARDIAN_CONSENT_PENDING_MESSAGE];
+  return res.status(GUARDIAN_CONSENT_PENDING_STATUS).json({ message, code });
+}
+
 /**
  * Strip everything secret before sending a user to the client.
  *
@@ -194,6 +250,18 @@ authRouter.post(
       }
     }
 
+    // With no mail the guardian can never be asked, and there is no other way to
+    // approve. Refuse before anything is written, rather than create an account
+    // that can never be opened. The consent requirement itself is unchanged.
+    if (isMinor && !emailEnabled) {
+      throw new HttpError(
+        503,
+        `Accounts for under-${threshold}s cannot be opened on this server yet, because it cannot send the ` +
+          "approval email to a parent or guardian. Nothing has been saved. Please ask your coach.",
+        "guardian_mail_unavailable",
+      );
+    }
+
     // Below the threshold the account cannot be self-authorised, so a guardian
     // must be named before anything is created.
     let guardianEmail: string | undefined;
@@ -229,7 +297,9 @@ authRouter.post(
     if (env.requireEmailVerification && !emailEnabled) {
       throw new HttpError(
         503,
-        "Registration is temporarily unavailable — this server cannot send verification emails yet. Please try again later.",
+        "Registration is temporarily unavailable — this server cannot send verification emails yet. " +
+          "Nothing has been saved. Please ask your coach.",
+        "signup_mail_unavailable",
       );
     }
 
@@ -258,14 +328,8 @@ authRouter.post(
     const passwordHash = await bcrypt.hash(data.password, BCRYPT_COST);
     const now = new Date();
 
-    // Mint the consent token ONLY when there is a transport to carry it.
-    //
-    // With no mail configured the account is still created and still locked —
-    // it simply waits. That is the honest outcome: the alternative shortcuts
-    // (echo the token in the response, print the link to the log) would turn
-    // the gate into decoration, because anyone who can read either can approve
-    // any child's account.
-    const consent = isMinor && emailEnabled ? mintGuardianConsentToken() : null;
+    // A minor only reaches this line when there is mail to carry the link.
+    const consent = isMinor ? mintGuardianConsentToken() : null;
 
     const user = await prisma.user.create({
       data: {
@@ -289,44 +353,43 @@ authRouter.post(
               guardianConsentRequired: true,
               guardianName: data.guardianName,
               guardianEmail,
-              // Only the DIGEST is stored, and only when a link actually went out.
+              // Only the DIGEST is stored. If the mail fails the account is removed below.
               ...(consent ? { guardianConsentToken: consent.digest, guardianConsentSentAt: now } : {}),
             }
           : {}),
       },
     });
 
-    // Send the verification link only when verification is required. Fire-and-forget:
-    // a failed/queued email must never block account creation.
-    if (!autoVerified) {
-      void sendVerificationEmail(email, user.firstName, verifyUrlFor(user.id));
+    // Both links are awaited: an account whose link never left is one nobody can
+    // open, and saying "we've emailed you" about it would be false. Verification
+    // goes first, so a guardian is not written to about an account we then remove.
+    let unsent: "verification" | "guardian" | null = null;
+    if (!autoVerified && !(await sendVerificationEmail(email, user.firstName, verifyUrlFor(user.id, email))).sent) {
+      unsent = "verification";
+    } else if (
+      consent &&
+      guardianEmail &&
+      !(await sendGuardianLink(user, { name: data.guardianName!, email: guardianEmail }, consent.token))
+    ) {
+      unsent = "guardian";
+    }
+    if (unsent) {
+      await prisma.user.delete({ where: { id: user.id } });
+      throw new HttpError(
+        503,
+        unsent === "guardian"
+          ? "We couldn't send the approval email to your parent or guardian, so no account was created. " +
+            "Check their address and try again in a few minutes, or ask your coach."
+          : "We couldn't send your verification email, so no account was created. " +
+            "Check your address and try again in a few minutes, or ask your coach.",
+        `${unsent}_send_failed`,
+      );
     }
 
-    // The guardian's approval link. Sent through the ordinary transactional
-    // mailer, and only when `consent` exists — which is only when a transport
-    // exists, so the mailer's no-transport branch (which logs the link) can
-    // never be reached with this URL.
-    if (consent && guardianEmail) {
-      void sendNotificationEmail({
-        to: guardianEmail,
-        firstName: data.guardianName!,
-        title: "Approve a TennisAI account for your child",
-        message:
-          `${user.firstName} ${user.lastName} (${user.email}) signed up for TennisAI — a training, ` +
-          `calendar and tournament app — and gave your address as their parent or guardian.\n\n` +
-          `Because they are under ${threshold}, the account is locked and cannot be used until you ` +
-          `approve it. Follow the link below to read what it involves and confirm.\n\n` +
-          `The link stops working in 30 days. If you were not expecting this, do nothing: without ` +
-          `your approval the account stays locked.`,
-        linkUrl: guardianConsentUrlFor(consent.token),
-      });
-    }
-
-    const minorMessage = emailEnabled
-      ? "Account created. We've emailed your parent or guardian to ask for their approval — " +
-        "you'll be able to sign in as soon as they confirm."
-      : "Account created, but it's waiting for a parent or guardian to approve it. This server " +
-        "cannot send email yet, so ask your coach or whoever set up TennisAI to sort it out.";
+    const minorMessage =
+      "Account created. We've emailed your parent or guardian to ask for their approval — " +
+      "you'll be able to sign in as soon as they confirm." +
+      (autoVerified ? "" : " We've also emailed you a link to confirm your own address.");
 
     return ok(
       res,
@@ -351,7 +414,14 @@ authRouter.post(
  * than duplicating a number that is deployment-specific by design.
  */
 authRouter.get("/signup-policy", (_req, res) =>
-  ok(res, { minorAgeThreshold: minorAgeThreshold(), passwordMinLength: PASSWORD_MIN_LENGTH }),
+  ok(res, {
+    minorAgeThreshold: minorAgeThreshold(),
+    passwordMinLength: PASSWORD_MIN_LENGTH,
+    // Facts about the server, also on /api/health. The form states them before
+    // anyone fills it in.
+    signupOpen: !env.requireEmailVerification || emailEnabled,
+    emailAvailable: emailEnabled,
+  }),
 );
 
 // POST /api/auth/login — verify credentials, issue a JWT.
@@ -371,7 +441,14 @@ authRouter.post(
     // Require a verified email before issuing a session (unless verification is
     // disabled for a local no-email test — see REQUIRE_EMAIL_VERIFICATION).
     if (env.requireEmailVerification && !user.emailVerified) {
-      throw new HttpError(403, "Please verify your email first — check your inbox for the verification link.");
+      throw emailEnabled
+        ? new HttpError(403, "Please verify your email first — check your inbox for the verification link.")
+        : new HttpError(
+            403,
+            "Your email address is not verified, and this server cannot send email to verify it. " +
+              "Ask your coach to contact whoever runs TennisAI.",
+            "email_unverified_no_mail",
+          );
     }
 
     // THE GATE. Checked AFTER the password comparison above, deliberately: put
@@ -382,9 +459,7 @@ authRouter.post(
     // whose parent has not clicked yet has not got their password wrong, and
     // telling them so would send them round the reset loop forever.
     if (guardianConsentPending(user)) {
-      return res
-        .status(GUARDIAN_CONSENT_PENDING_STATUS)
-        .json({ message: GUARDIAN_CONSENT_PENDING_MESSAGE, code: GUARDIAN_CONSENT_PENDING_CODE });
+      return consentPending(res, user.guardianConsentSentAt ?? (await sendOverdueGuardianLink(user)));
     }
 
     const accessToken = signToken(user.id);
@@ -411,9 +486,7 @@ authRouter.get(
     // operation does not cover: a token minted before the gate existed, and a
     // consent that is somehow withdrawn while a session is live.
     if (guardianConsentPending(user)) {
-      return res
-        .status(GUARDIAN_CONSENT_PENDING_STATUS)
-        .json({ message: GUARDIAN_CONSENT_PENDING_MESSAGE, code: GUARDIAN_CONSENT_PENDING_CODE });
+      return consentPending(res, user.guardianConsentSentAt);
     }
 
     return ok(res, publicUser(user));
@@ -471,15 +544,21 @@ authRouter.post(
   "/verify-email",
   asyncHandler(async (req, res) => {
     const { token } = z.object({ token: z.string().min(1) }).parse(req.body);
-    const userId = verifyPurposeToken(token, VERIFY_PURPOSE);
-    if (!userId) throw new HttpError(400, "This verification link is invalid or has expired.");
+    const claims = readVerifyToken(token);
+    if (!claims) throw new HttpError(400, "This verification link is invalid or has expired.");
 
-    const user = await prisma.user.findUnique({ where: { id: userId } });
-    if (!user) throw new HttpError(400, "This verification link is invalid or has expired.");
+    const user = await prisma.user.findUnique({ where: { id: claims.userId } });
+    // A link sent to an address the account no longer has proves nothing about the one it has now.
+    if (!user || !claims.isFor(user.email)) throw new HttpError(400, "This verification link is invalid or has expired.");
 
     // Idempotent: a second click on an already-verified account still succeeds.
     if (!user.emailVerified) {
-      await prisma.user.update({ where: { id: user.id }, data: { emailVerified: true } });
+      // Only if the address is still the one just checked.
+      const { count } = await prisma.user.updateMany({
+        where: { id: user.id, email: user.email },
+        data: { emailVerified: true },
+      });
+      if (count === 0) throw new HttpError(400, "This verification link is invalid or has expired.");
       void sendWelcomeEmail(user.email, user.firstName, user.role);
     }
     return ok(res, null, "Email verified! You can now sign in.");
@@ -500,7 +579,7 @@ authRouter.post(
       const email = parsed.data.email.trim().toLowerCase();
       const user = await prisma.user.findUnique({ where: { email } });
       if (user && !user.emailVerified) {
-        void sendVerificationEmail(email, user.firstName, verifyUrlFor(user.id));
+        void sendVerificationEmail(email, user.firstName, verifyUrlFor(user.id, email));
       }
     }
     return ok(res, null, "If an unverified account exists for that email, a new verification link is on its way.");

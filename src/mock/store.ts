@@ -362,12 +362,28 @@ class MockStore {
   }
   getFinanceSummary(playerId?: string): FinanceSummary {
     const entries = playerId ? this.financeEntries.filter((f) => f.playerId === playerId) : this.financeEntries;
+    const year = String(new Date().getFullYear());
+    const costs = entries.filter((e) => (e.kind ?? "expense") === "expense");
+    const currency = costs[0]?.currency ?? "EUR";
+    const sum = (cat: string) =>
+      costs.filter((e) => e.category === cat && e.currency === currency).reduce((s, e) => s + e.amount, 0);
+    const blocks = new Map<string, NonNullable<FinanceSummary["perCurrency"]>[number]>();
+    for (const e of costs.filter((c) => c.date.startsWith(year))) {
+      const b = blocks.get(e.currency) ?? { currency: e.currency, entries: 0, income: 0, expenses: 0, net: 0, byCategory: {}, incomeByCategory: {} };
+      b.entries += 1;
+      b.expenses += e.amount;
+      b.net -= e.amount;
+      b.byCategory[e.category] = (b.byCategory[e.category] ?? 0) + e.amount;
+      blocks.set(e.currency, b);
+    }
     return {
-      totalTraining: entries.filter((e) => e.category === "training").reduce((s, e) => s + e.amount, 0),
-      totalTravel: entries.filter((e) => e.category === "travel").reduce((s, e) => s + e.amount, 0),
-      totalTournament: entries.filter((e) => e.category === "tournament").reduce((s, e) => s + e.amount, 0),
-      totalEquipment: entries.filter((e) => e.category === "equipment").reduce((s, e) => s + e.amount, 0),
-      currency: "USD",
+      totalTraining: sum("training"),
+      totalTravel: sum("travel"),
+      totalTournament: sum("tournament"),
+      totalEquipment: sum("equipment"),
+      currency,
+      season: { label: year, start: `${year}-01-01`, end: `${year}-12-31` },
+      perCurrency: [...blocks.values()],
     };
   }
   createFinanceEntry(data: Omit<FinanceEntry, "id" | "createdAt">) {

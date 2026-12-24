@@ -125,7 +125,7 @@
           "description": "A connection links you to your child's account so you can follow their schedule and expenses. Send a request with their public ID, or approve the one they sent you."
         },
         "admin": {
-          "description": "Active relationships between players, coaches and families are listed here as they are approved."
+          "description": "Connections you approve or send appear here."
         },
         "action": "New request"
       },
@@ -201,7 +201,7 @@
     },
     "stats": {
       "title": "No match data yet",
-      "description": "Log a match and your win rate, surface splits, serve and return percentages, recent form and trend appear here — all computed from what you entered.",
+      "description": "Log one match and your record starts here: matches, sets and games won, your results by surface, and what went wrong most.",
       "action": "Log your first match"
     },
     "teams": {
@@ -337,12 +337,38 @@
   },
   "nav": {
     "trainings": {
-      "unreviewedBadge": "{count}",
       "unreviewedAria": "{count, plural, one {# session needs review} other {# sessions need review}}"
     },
     "notifications": {
-      "unreadBadge": "{count}",
       "unreadAria": "{count, plural, one {# unread notification} other {# unread notifications}}"
+    },
+    "tabs": {
+      "aria": "Main",
+      "sectionAria": "Related pages",
+      "home": "Home",
+      "training": "Training",
+      "matches": "Matches",
+      "gear": "Gear",
+      "players": "Players",
+      "calendar": "Calendar",
+      "child": "My child",
+      "tournaments": "Events",
+      "academy": "Academy",
+      "connections": "Connect",
+      "more": "More",
+      "log": "Log",
+      "logAria": "Log something (quick actions)"
+    },
+    "groups": {
+      "matches": "Matches",
+      "training": "Training",
+      "season": "Season",
+      "people": "People",
+      "players": "Players",
+      "child": "Family",
+      "academy": "Academy",
+      "system": "System",
+      "account": "Account"
     }
   },
   "tournaments": {
@@ -421,6 +447,7 @@
         "working": "Analysing…",
         "playerLabel": "Prepare for",
         "reason": {
+          "coachOnly": "AI-written preparation goes to your coach first. Ask your coach to run it.",
           "aiOff": "AI analysis is not enabled on this server. The conditions above are unaffected.",
           "noWeather": "Needs weather data before there is anything to analyse.",
           "noPlayer": "Add a player to this tournament first — the preparation is written for one player.",
@@ -721,26 +748,6 @@
       "workOnOne": "Work on: {tag} — mentioned most.",
       "split": "{player} from the player · {coach} from the coach"
     },
-    "recurring": {
-      "title": "What keeps coming back",
-      "description": "From the last {count, plural, one {# match} other {# matches}} with notes",
-      "recurringLabel": "Keeps coming back:",
-      "recurringNone": "nothing yet — no tag in 3 of the last 5 matches.",
-      "fadingLabel": "Gone quiet:",
-      "freshLabel": "New this time:",
-      "nextStep": "Next: work on {tag}",
-      "buildSession": "Build a session",
-      "confidence": {
-        "low": "Early days — fewer than 3 matches with notes, so no pattern yet.",
-        "medium": "Based on {count} matches with notes.",
-        "high": "Solid — based on {count} matches with notes."
-      },
-      "notedBy": "noted by {who}",
-      "whoPlayer": "the player",
-      "whoCoach": "the coach",
-      "whoBoth": "player and coach",
-      "empty": "No notes yet. After the next match, tap what went wrong and the pattern shows up here."
-    },
     "coach": {
       "recentMatches": "Recent matches",
       "noMatches": "No matches logged for this player yet."
@@ -748,100 +755,100 @@
   },
   "landing": {
     "hero": {
-      "title": "Run the season like a system.",
-      "subtitle": "Tennis AI keeps the season between coach and player in one place — trainings scheduled, sessions planned, tournaments chosen, kit logged. Built for coaches, players and the parents who drive.",
+      "eyebrow": "For players, coaches, parents and academies",
+      "title": "The whole season, on one court.",
+      "subtitle": "Log a session, a match or a string job in a few taps. Coach, parents and academy each see what is theirs to see.",
       "ctaPrimary": "Get started",
-      "ctaSecondary": "See how it works"
+      "ctaSecondary": "Sign in"
     },
-    "capabilities": {
+    "roles": {
+      "eyebrow": "Who it's for",
+      "title": "Four people, one season.",
+      "player": {
+        "title": "Player",
+        "desc": "Your week and your own record.",
+        "point1": "Quick logging for sessions, matches, string jobs and expenses",
+        "point2": "Your results over time, month by month",
+        "point3": "String tension advice for the tournament you pick"
+      },
+      "coach": {
+        "title": "Coach",
+        "desc": "Every player without chasing messages.",
+        "point1": "One file per player: sessions, matches, rackets, spending",
+        "point2": "Teams with attendance and activity for the last 28 days",
+        "point3": "A session builder that starts from the focus you set"
+      },
+      "parent": {
+        "title": "Parent",
+        "desc": "Your child's week, read-only.",
+        "point1": "Trainings and the next seven days",
+        "point2": "Match results as they are logged",
+        "point3": "Tournaments your child is entered in"
+      },
+      "academy": {
+        "title": "Academy",
+        "desc": "Sign up as a coach, then create your academy.",
+        "point1": "Invite your coaches and players",
+        "point2": "Assign each player to a coach",
+        "point3": "Sessions and hours for each coach"
+      }
+    },
+    "features": {
+      "eyebrow": "What's in it",
+      "title": "Built around the things you do every week.",
+      "log": {
+        "title": "A few taps to log",
+        "desc": "Check in after a session, record a score, note a restring. Each save tells you what changed."
+      },
       "calendar": {
         "title": "One season calendar",
-        "desc": "Trainings, matches and tournament entries on a single colour-coded calendar — the same view for coach, player and parent."
-      },
-      "sessions": {
-        "title": "Session Builder",
-        "desc": "Set the focus and get a structured, best-practice training session to start from — the coach adjusts, never starts from zero."
-      },
-      "kit": {
-        "title": "Kit log",
-        "desc": "Each player keeps their own list of rackets, strings and shoes — brand, model, condition and when it was bought."
+        "desc": "Trainings, matches and tournament entries together, colour-coded."
       },
       "tournaments": {
         "title": "Tournaments",
-        "desc": "Browse tournaments by surface, level and location, and keep entries on the shared calendar."
+        "desc": "Browse by surface, level and location, and keep your entries on the calendar."
+      },
+      "strings": {
+        "title": "Strings for the venue",
+        "desc": "Tension advice that takes the court surface and the air at that event into account."
       }
     },
     "how": {
       "eyebrow": "How it works",
       "step1": {
         "n": "01",
-        "lead": "Connect the roster.",
-        "desc": "Coaches, players and parents join one workspace and connect their accounts."
+        "lead": "Sign up.",
+        "desc": "Choose player, coach or parent."
       },
       "step2": {
         "n": "02",
-        "lead": "Let it build.",
-        "desc": "Set the focus for a session and the builder assembles a structured plan for the coach to fine-tune."
+        "lead": "Connect.",
+        "desc": "Send a request and the other side accepts it. Nobody sees your data without a link."
       },
       "step3": {
         "n": "03",
-        "lead": "Play the right events.",
-        "desc": "Tournament entries and training sessions sit on one shared calendar, so the season is visible to everyone at once."
+        "lead": "Log as you go.",
+        "desc": "The calendar, the player file and the figures over time fill from what you record."
       }
     },
-    "differentiators": {
-      "eyebrow": "Three things we did differently",
-      "intro": "Screenshots below are of the running app with demo data — no mock-ups.",
-      "feeds": {
-        "title": "Every tournament says where it came from",
-        "desc": "Every row imported from a federation feed carries a chip naming that feed and the date it last confirmed the event — UTR events across the trial data, ITF Juniors where a deployment enables it. A feed that quietly stops updating shows on the card instead of hiding.",
-        "alt": "The tournaments list filtered to Spain: three event cards, each with a chip reading “via UTR · checked 7 minutes ago”, above a line explaining that each chip names the feed that listed the event."
-      },
-      "prep": {
-        "title": "Conditions before the draw",
-        "desc": "Surface, altitude, indoor or outdoor and the expected weather sit next to the event, each labelled with how it was obtained — a five-year average is never dressed up as a forecast. Written match preparation is an optional extra that only runs when whoever hosts the server configures an AI provider; with none configured the app says so instead of guessing.",
-        "alt": "The conditions panel on a tournament page: surface, altitude and expected weather with a label on each figure saying how it was obtained, and a match preparation section reporting that no AI provider is configured."
-      },
-      "guardian": {
-        "title": "A junior's account waits for the guardian",
-        "desc": "Sign-up asks for a date of birth. Under the deployment's age of digital consent — 16 by default, configurable because GDPR Article 8 leaves the age to each member state — the account is created but stays inert until a parent or guardian approves it from an e-mail.",
-        "alt": "The sign-up form for a junior: a date of birth under the age threshold reveals a guardian e-mail field and a note that the account stays inactive until the guardian approves it."
-      }
-    },
-    "roles": {
-      "eyebrow": "Who it's for",
-      "player": {
-        "title": "Player",
-        "desc": "See your week, log a match with set scores and what went wrong in it, and keep every racket, string and pair of shoes in one list."
-      },
-      "coach": {
-        "title": "Coach",
-        "desc": "Build a session from a focus, review it afterwards with what was worked on and what comes next, and filter the calendar down to one player or one team."
-      },
-      "parent": {
-        "title": "Parent",
-        "desc": "Follow your child's week, trainings, match results and tournaments, read-only, once the two accounts are linked."
-      }
+    "juniors": {
+      "eyebrow": "Juniors",
+      "title": "Made with under-18s in mind.",
+      "consent": "Below the age of digital consent, 16 by default, an account stays locked until a parent or guardian approves it from an e-mail.",
+      "money": "A coach can see a player's expenses. Income is never shown to them."
     },
     "access": {
       "eyebrow": "Access",
-      "title": "Currently a free early trial.",
-      "desc": "Tennis AI is being trialled with a small group of coaches, players and parents. There's no paid plan yet — sign up and we'll get you connected.",
-      "cta": "Get started"
+      "title": "A free early trial.",
+      "desc": "Tennis AI is being trialled with a small group. There is no paid plan.",
+      "cta": "Create your account"
     },
     "demo": {
-      "eyebrow": "Book a demo",
-      "title": "Rather be walked through it?",
-      "desc": "Write to us and we'll show you the app on a call. There's no form behind this button and no automated sequence — it opens your mail app with the subject filled in.",
+      "desc": "Rather be shown around first? The button opens your mail app with the subject filled in.",
       "cta": "E-mail us about a demo",
       "subject": "Tennis AI — demo request",
       "addressLabel": "Address:",
-      "addressPending": "This trial build ships without a demo address configured, so the button below is a placeholder until it is filled in."
-    },
-    "closing": {
-      "title": "Step on court with the season already handled.",
-      "cta": "Get started",
-      "signIn": "Already on Tennis AI? Sign in"
+      "addressPending": "This trial build has no demo address configured yet, so the demo button is a placeholder."
     },
     "footer": {
       "copyright": "© {year} Tennis AI",
@@ -1212,7 +1219,6 @@
       "academy": "Academy",
       "adminAlerts": "System Alerts",
       "collapse": "Hide menu",
-      "close": "Close menu",
       "expand": "Show menu",
       "menu": "Menu"
     },
@@ -1245,10 +1251,6 @@
       "unreadCount": "{count} unread",
       "finance": "Finance",
       "financeDescription": "Season cost breakdown",
-      "financeTraining": "Training",
-      "financeTravel": "Travel",
-      "financeTournaments": "Tournaments",
-      "financeEquipment": "Equipment",
       "financeTotal": "Total",
       "playerTournamentsTitle": "Player Tournaments"
     },
@@ -1357,9 +1359,7 @@
       "finance": {
         "title": "Player Finance",
         "emptyTitle": "No connected players",
-        "emptyDescription": "Connect with a player to view their season cost breakdown.",
-        "selectPrompt": "Select a connected player on the Finance page to view their cost breakdown.",
-        "open": "Open Finance"
+        "emptyDescription": "Connect with a player to view their season cost breakdown."
       }
     },
     "admin": {
@@ -1699,12 +1699,12 @@
       "decline": "If you decline, they cannot ask you again for at least 90 days. You can still send them a request yourself."
     },
     "title": "Connections & Requests",
-    "adminTitle": "Relationship Management",
+    "adminTitle": "Your connections",
     "subtitle": {
       "player": "Approve or reject connection requests from coaches and fans.",
       "coach": "Send requests to players and manage your active connections.",
       "observer": "Request access to follow a player's progress.",
-      "admin": "View all platform relationship records."
+      "admin": "Lists the connections of your own account. Academy links between coaches and players are on the Academy page."
     },
     "newRequest": "New Request",
     "searchPlaceholder": "Search by name…",
@@ -1790,6 +1790,18 @@
       "relationshipNotFound": "Relationship not found.",
       "notActive": "Only active relationships can be revoked.",
       "notYours": "You are not part of this relationship."
+    },
+    "myId": {
+      "title": "Your ID",
+      "copy": "Copy ID",
+      "copied": "Copied",
+      "copyFailed": "Could not copy. Press and hold the ID to select it.",
+      "hint": {
+        "player": "Give this to your coach or parent so they can send you a connection request.",
+        "coach": "Give this to a player so they can send you a connection request.",
+        "observer": "Give this to your child so they can send you a connection request.",
+        "admin": "This identifies your account."
+      }
     }
   },
   "admin": {
@@ -2283,8 +2295,7 @@
       "noneAction": "Go to Connections"
     },
     "noAccess": {
-      "title": "No access to this player's finances",
-      "description": "The player decides who sees their money. Ask them to grant you access from their Finance page."
+      "title": "No access to this player's finances"
     },
     "coach": {
       "subtitle": "Cost per tournament and per training hour for your players.",
@@ -2677,31 +2688,15 @@
     "computedFrom": "Computed from the {sample} you logged",
     "computedFromRange": "Computed from the {sample} you logged ({from} – {to}).",
     "overview": "Your season performance overview.",
-    "headline": {
-      "matchesPlayed": "Matches played",
-      "allWithResult": "all with a recorded result",
-      "someWithResult": "{count} with a recorded result",
-      "winRate": "Win rate (all matches)",
-      "fromWithResult": "from {sample} with a result",
-      "noResults": "no win/loss recorded yet",
-      "winLoss": "Win – loss (all matches)",
-      "winsLosses": "wins – losses"
-    },
     "cards": {
       "bySurface": "By surface",
-      "bySurfaceDescription": "Win rate per court type — only surfaces you have played · all matches",
-      "recentForm": "Recent form",
-      "recentFormDescription": "Newest first · {sample}",
       "serve": "Serve",
-      "serveDescription": "Pooled from the serve counts you entered · all matches",
       "returnRally": "Return & rally",
-      "returnRallyDescription": "Pooled from the return and rally counts you entered · all matches",
       "recentMatches": "Recent matches",
       "recentMatchesDescription": "Open a match to see the percentages computed from its own counts",
       "viewAll": "View all",
       "noMatches": "No matches to show.",
-      "byRacquet": "By racket & tension",
-      "byRacquetDescription": "Win rate per frame and string tension · only matches tagged with a racket · all matches"
+      "byRacquet": "By racket & tension"
     },
     "metric": {
       "firstServeIn": "1st serve in",
@@ -2717,20 +2712,12 @@
       "winnerToUnforced": "Winners : unforced errors",
       "netPointsWon": "Net points won"
     },
-    "surfaces": {
-      "noResult": "no result recorded",
-      "none": "No surfaces recorded yet."
-    },
     "form": {
       "resultNotRecorded": "Result not recorded",
       "win": "W",
-      "loss": "L",
-      "nothingLogged": "Nothing logged in this window.",
-      "noWinRate": "None of these matches has a recorded win or loss, so there is no win rate for this window.",
-      "summary": "{record} · {rate} win rate over this window."
+      "loss": "L"
     },
     "racquets": {
-      "none": "No match has a racket recorded yet. Pick one when you log a match.",
       "untagged": "{count, plural, one {# match has} other {# matches have}} no racket recorded.",
       "unknownTension": "tension unknown",
       "firstServe": "1st serve in",
@@ -3346,7 +3333,6 @@
       "done": {
         "waiting": "Waiting for your parent or guardian",
         "checkEmail": "Check your email",
-        "default": "Account created! Check your email to verify.",
         "resend": "Didn't get the email? Resend it"
       },
       "errors": {
@@ -3417,7 +3403,7 @@
       "errorTitle": "This link didn't work",
       "errorDefault": "This approval link is invalid or has expired.",
       "noToken": "This page needs the approval link from the email we sent you.",
-      "errorHelp": "Approval links stop working after 30 days, and each one can only be used once. If you have already approved this account, nothing more is needed. Otherwise ask your child's coach, or whoever set up TennisAI for them, to send a new approval link.",
+      "errorHelp": "Approval links stop working after 30 days, and each one can only be used once. If you have already approved this account, nothing more is needed. Otherwise a new link cannot be sent from inside the app yet: ask your child's coach to contact whoever runs TennisAI.",
       "title": "Approve your child's account",
       "subtitle": "Your child gave your address as their parent or guardian when they signed up for TennisAI. Their account is locked until you approve it.",
       "agreeingTitle": "What you're agreeing to",
@@ -4187,14 +4173,11 @@
     "tooFew": "{from} · too few for a percentage",
     "none": "Nothing entered",
     "quarter": "{from} – {to}",
-    "notEnough": "Not enough matches yet",
-    "soFar": "So far there is data from {sample}. Every match you log counts towards it.",
     "ruleResults": "A percentage needs {results} matches with a result in the period. A trend needs {buckets} such periods.",
     "ruleGames": "A percentage needs {matches} matches and {points} games in the period. A trend needs {buckets} such periods. Match tie-breaks are not counted as games.",
     "rulePoints": "A percentage needs {matches} matches and {points} counted points in the period. A trend needs {buckets} such periods.",
-    "notCounted": "Not entered yet: {list}.",
-    "countsTitle": "Want serve and return numbers?",
-    "countsBody": "Open a match in Matches and add the counts you know, such as first serves in or double faults. They are optional."
+    "notCounted": "Not counted yet: {list}. Edit a match to add them.",
+    "progress": "{done} of the {needed} periods a trend needs are ready."
   },
   "checkIn": {
     "menu": {
@@ -4219,5 +4202,253 @@
   "sessionFeedback": {
     "unsigned": "Not signed",
     "unnamedPlayer": "A player"
+  },
+  "focus": {
+    "card": {
+      "title": "What to work on",
+      "error": "Could not load this.",
+      "tooLittle": "Not enough logged yet to say anything true.",
+      "nothing": "Nothing stands out in what you have logged.",
+      "logNext": "Log next",
+      "early": "Early sign, from little data.",
+      "how": "Worked out by fixed rules from what you and your coach logged. It is not AI."
+    },
+    "racket": "Your racket",
+    "tournamentIn": "Next tournament in {days, plural, one {# day} other {# days}}.",
+    "confidence": {
+      "low": "Confidence: low",
+      "medium": "Confidence: medium",
+      "high": "Confidence: high"
+    },
+    "player": {
+      "items": {
+        "repeated_issue": {
+          "title": "{tag} keeps coming up",
+          "evidence": "{tag} was tagged after {tagged} of your last {of} losses.",
+          "next": "Worth asking your coach how to work on it."
+        },
+        "deciding_sets_lost": {
+          "title": "Deciding sets",
+          "evidence": "You lost {lost} of your last {of} matches that went to a deciding set.",
+          "next": "You could ask to play some deciding-set situations in practice."
+        },
+        "low_energy": {
+          "title": "Tired lately",
+          "evidence": "After {low} of your last {of} check-ins you reported low energy, 'Felt tired' or 'Too hard'.",
+          "next": "Tell your coach, so sessions can be planned around it."
+        },
+        "session_unclear": {
+          "title": "Something to go over",
+          "evidence": "After {count} of your last {of} check-ins you picked 'Felt confused' or 'Need more practice'.",
+          "next": "It is fine to ask your coach to go over it again."
+        },
+        "missed_sessions": {
+          "title": "Sessions",
+          "evidence": "{absent} of {of} marked sessions.",
+          "next": ""
+        },
+        "restring_due": {
+          "title": "Check your strings",
+          "evidence": "{racket}: {hours} h played. Your earlier sets lasted about {dueAt} h.",
+          "next": "Look at them and decide whether to restring."
+        },
+        "session_gap": {
+          "title": "Last session",
+          "evidence": "{days, plural, one {# day} other {# days}} since the last session on record.",
+          "next": "If you have trained since, your coach can add it."
+        }
+      },
+      "missing": {
+        "match_results": "Match results. There {have, plural, one {is # so far} other {are # so far}}; three are needed to spot a pattern.",
+        "loss_tags": "What went wrong: {untagged} of your last {of} losses have no tag.",
+        "checkins": "How sessions went: you answered {done} of the last {of}.",
+        "sessions": "No session on record yet.",
+        "string_hours": "Hours on your strings, and when a set broke or went dead.",
+        "tournament": "Your next tournament."
+      }
+    },
+    "coach": {
+      "items": {
+        "repeated_issue": {
+          "title": "{tag} recurring",
+          "evidence": "{tag} tagged after {tagged} of the last {of} losses."
+        },
+        "deciding_sets_lost": {
+          "title": "Deciding sets",
+          "evidence": "Lost {lost} of the last {of} matches that went to a deciding set."
+        },
+        "low_energy": {
+          "title": "Low energy",
+          "evidence": "Low energy, 'Felt tired' or 'Too hard' in {low} of the last {of} check-ins from your sessions."
+        },
+        "session_unclear": {
+          "title": "Asked for another go",
+          "evidence": "'Felt confused' or 'Need more practice' in {count} of the last {of} check-ins from your sessions."
+        },
+        "missed_sessions": {
+          "title": "Missed sessions",
+          "evidence": "Marked absent from {absent} of the last {of} sessions you took the register for (excused ones left out)."
+        },
+        "restring_due": {
+          "title": "Restring due",
+          "evidence": "{racket}: {hours} h on the set, {over} h past the {dueAt} h earlier sets lasted (from {jobs} finished sets)."
+        },
+        "session_gap": {
+          "title": "No recent session",
+          "evidence": "{days, plural, one {# day} other {# days}} since the last session on record."
+        }
+      },
+      "missing": {
+        "match_results": "Match results: {have} in the last 180 days; three are needed.",
+        "loss_tags": "{untagged} of the last {of} losses have no issue tag.",
+        "checkins": "Check-ins: {done} of your last {of} sessions.",
+        "sessions": "No session on record in the last 120 days.",
+        "string_hours": "String hours or finished sets, so no restring date can be worked out.",
+        "tournament": "No upcoming tournament entered."
+      }
+    },
+    "briefing": {
+      "title": "Briefing",
+      "description": "What to work on, from fixed rules over the logged data.",
+      "error": "Could not load the briefing.",
+      "tooLittle": "Not enough logged by or about {name} to say anything yet.",
+      "nothing": "Nothing stands out in {name}'s recent data.",
+      "totals": "Last 180 days: {wins} won, {losses} lost.",
+      "how": "Rules, not AI.",
+      "since": "Since your last session",
+      "noSession": "No session of yours with this player in the last 120 days.",
+      "sinceDate": "Session on {date}.",
+      "sinceMatches": "Matches logged since: {logged} ({wins} won, {losses} lost).",
+      "sinceTags": "Tagged since: {tags}",
+      "sinceCheckIn": "Check-in for that session",
+      "sinceNoCheckIn": "No check-in for that session.",
+      "sinceRestrings": "Restrung since: {count}",
+      "notLogged": "Not being logged"
+    },
+    "ai": {
+      "off": "Written briefings are not switched on for this server. Everything here works without them.",
+      "write": "Write it up with AI",
+      "writing": "Writing…",
+      "used": "{used} of {limit} used today.",
+      "tooLittle": "Too little data to write from.",
+      "monthly": "This month's AI allowance is used up.",
+      "daily": "Today's limit is reached.",
+      "cooldown": "Available again for this player in {minutes} min.",
+      "refused": "The limit was reached. Try again later.",
+      "unreadable": "The AI returned an answer that could not be read. Nothing was written.",
+      "failed": "Could not write the briefing. Nothing was written.",
+      "label": "AI-written — check it against the evidence",
+      "copyOne": "Copy suggestion {n}",
+      "copyAll": "Copy all",
+      "copied": "Copied.",
+      "copyFailed": "Could not copy. Select the text instead.",
+      "notSaved": "Not saved and not sent to the player. Copy what you agree with into your session notes before leaving this page."
+    }
+  },
+  "statsRecord": {
+    "title": "Your record",
+    "outOf": "{won} of {total}",
+    "wonOf": "won {won} of {total}",
+    "matchesWon": "Matches won",
+    "setsWon": "Sets won",
+    "gamesWon": "Games won",
+    "lastResults": "Last results, newest first",
+    "tieBreaks": "Tie-breaks",
+    "decidingSets": "Deciding sets",
+    "nonePlayed": "none played",
+    "noClose": "No tie-break or deciding set so far.",
+    "fromScore": "{count, plural, one {# result was} other {# results were}} read from the score, because nobody picked win or loss.",
+    "fromScoreShort": "from the score",
+    "missing": "{count, plural, one {# match has} other {# matches have}} no result: the score does not say who won.",
+    "noResult": "{sample}, no result",
+    "opponents": "Opponents played",
+    "lastPlayed": "Last played {date}",
+    "counted": "Only what was counted, with the matches it came from",
+    "noCounts": "No serve or rally counts were entered for this match.",
+    "form": {
+      "unfinished": "Fills in by itself when the score is finished. If the match stopped early, enter the last set as it stood.",
+      "fromScore": "Read from the score. Change it if the match ended another way. If it stopped early, add the unfinished set as it stood."
+    },
+    "quick": {
+      "title": "Remember your aces and double faults?",
+      "hint": "Optional. Leave the dash if you did not count.",
+      "less": "{label}: one less",
+      "more": "{label}: one more",
+      "failed": "That count was not saved. The match itself is saved. Try again."
+    },
+    "next": {
+      "title": "What adds more here",
+      "winRate": "{count, plural, one {# more match} other {# more matches}} with a result for a win rate.",
+      "serve": "Aces and double faults: tap them in right after you save your next score.",
+      "points": "First-serve and return percentages: ask someone to count one match from the side, then edit that match and add the counts.",
+      "racket": "Results by racket and tension: pick the racket when you edit a match.",
+      "result": "{count, plural, one {# match has} other {# matches have}} no result yet: edit it and pick win or loss.",
+      "open": "Open Matches"
+    },
+    "issues": {
+      "title": "What went wrong most, lately",
+      "description": "Tags the player and the coach added after matches",
+      "empty": "No tags yet. After you save a match, tap what needs work and it is counted here.",
+      "emptyCoach": "No tags yet. Open a match and tap what went wrong. You and the player can both add tags.",
+      "inMatches": "{count} of {total}",
+      "lost": "{count, plural, one {# of them lost} other {# of them lost}}",
+      "mark": {
+        "recurring": "keeps coming back",
+        "fading": "not in the last 2 matches",
+        "fresh": "new in the last match"
+      },
+      "sample": "Counted over the matches that have a tag: {tagged} of the last {total}.",
+      "build": "Build a session: {tag}"
+    }
+  },
+  "accountStatus": {
+    "restore": {
+      "title": "We couldn't check your sign-in",
+      "offline": "There seems to be no connection to the server.",
+      "busy": "The server is receiving a lot of requests from your network right now.",
+      "server": "The server had a problem answering.",
+      "kept": "You have not been signed out. We'll keep trying.",
+      "retry": "Try now",
+      "signOut": "Sign out"
+    },
+    "error": {
+      "too_many_attempts": "Too many attempts from this network. Please wait a few minutes and try again.",
+      "signup_mail_unavailable": "New accounts can't be opened on this server yet, because it cannot send the verification email. Nothing has been saved. Please ask your coach.",
+      "guardian_mail_unavailable": "Under {age}? Accounts for under-{age}s can't be opened on this server yet, because it cannot send the approval email to a parent or guardian. Please ask your coach.",
+      "verification_send_failed": "We couldn't send your verification email, so no account was created. Check your address and try again in a few minutes, or ask your coach.",
+      "guardian_send_failed": "We couldn't send the approval email to your parent or guardian, so no account was created. Check their address and try again in a few minutes, or ask your coach.",
+      "guardian_consent_pending": "This account is waiting for your parent or guardian to approve it. We've emailed them a link — you can sign in as soon as they confirm.",
+      "guardian_consent_not_sent": "This account needs a parent or guardian's approval, but no approval email has been sent to them. It cannot be approved from inside the app. Ask your coach to contact whoever runs TennisAI.",
+      "guardian_consent_expired": "This account still needs a parent or guardian's approval, and the link we emailed them has expired. A new one cannot be sent from inside the app. Ask your coach to contact whoever runs TennisAI.",
+      "email_unverified_no_mail": "Your email address is not verified, and this server cannot send email to verify it. Ask your coach to contact whoever runs TennisAI."
+    },
+    "login": {
+      "lockedTitle": "This account can't be used yet"
+    },
+    "signup": {
+      "createdTitle": "Account created",
+      "canSignIn": "You can sign in now.",
+      "verifyEmailed": "We've emailed you a link. Open it to activate your account.",
+      "guardianEmailed": "Account created. We've emailed your parent or guardian to ask for their approval. You can sign in as soon as they confirm.",
+      "alsoVerify": "We've also emailed you a link to confirm your own address."
+    },
+    "forgot": {
+      "unavailableBody": "This server cannot send email, so it can't send a reset link. Your coach can't reset your password in the app either. Whoever runs this TennisAI server can make you a reset link: ask your coach to contact them."
+    },
+    "verify": {
+      "noMailTitle": "Email isn't available",
+      "noMailBody": "This server cannot send email, so no verification link has been sent and none can be. Try signing in; if you can't, ask your coach to contact whoever runs TennisAI."
+    },
+    "finance": {
+      "ask": "Only {name} can share this. Ask them to sign in, open {page}, choose the {tab} tab, pick “{level}” next to your name and press {button}.",
+      "notGuardian": "{name}'s finances can't be shared with this account. While they are under the age of consent, only the parent or guardian who approved their account, signed in with that verified email address, can be given access.",
+      "yourChild": "your child",
+      "noCosts": "No expenses recorded for {season}.",
+      "totalIn": "Total in {currency}",
+      "alsoSpent": "Also spent, not included in that total: {list}"
+    },
+    "requests": {
+      "coach": "Coach"
+    }
   }
 }

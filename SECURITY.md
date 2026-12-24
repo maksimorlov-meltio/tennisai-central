@@ -113,10 +113,13 @@ means tests, a code reading, or an executed drill — not a third-party audit.
 
 ### Rate limits
 
-- `/api/auth/*`: 30 requests per 15 minutes per address.
+- Sign-in: 30 failed attempts; sign-up: 30; reset and resend requests: 10; one-time links: 30; all per 15
+  minutes per address (an IPv6 address counts as its /64). Profile changes: 20 per person and 60 per
+  address. Session restore: 600 per signed-in person. The table is in `server/src/rateLimits.ts`.
+- Nothing counts failures per account: many addresses guessing at one account are not slowed down.
 - `/api/me/photo`: 20 requests per 15 minutes per address — each upload costs a
   decode, a re-encode and two disk operations.
-- All other `/api/*`: 300 requests per 15 minutes per address.
+- All other `/api/*`: 300 requests per 15 minutes per signed-in person, or per address if signed out.
 - `/api/health`: outside the general limiter so uptime monitors are never
   throttled into a false alarm, with its own ceiling of 120 requests per
   minute per address (`server/src/health.ts`, tested).
@@ -125,10 +128,11 @@ means tests, a code reading, or an executed drill — not a third-party audit.
 
 - The API runs behind `helmet()` defaults; CORS is locked to `APP_URL`.
 - In the self-hosted deploy (`deploy/hetzner/`) Caddy terminates TLS with
-  Let's Encrypt, adds HSTS, `X-Content-Type-Options: nosniff`,
+  Let's Encrypt, adds `X-Content-Type-Options: nosniff`,
   `X-Frame-Options: DENY` and `Referrer-Policy: strict-origin-when-cross-origin`,
   and is the only container with published ports. The API and PostgreSQL have
-  none — they are reachable only on the compose network.
+  none — they are reachable only on the compose network. HSTS is **not** sent; the
+  Caddyfile says why (this file claimed otherwise until 2026-12-24).
 - The public health endpoint (`/api/health`, shown on `/status`) returns
   operational facts only — process up, database reachable and its latency,
   API version, uptime, whether sign-up is currently possible and which kind
@@ -335,6 +339,71 @@ nothing verifies that a "parent" is one.
    from the coach or from a guardian's verified email?
 3. May an academy assign a player a coach whom that player has declined or
    removed? Today it may; the player is notified and can leave the academy.
+
+## Review of 2026-12-24 (round 2, before deployment)
+
+What was reviewed: the server, `src/auth` and `src/lib` changes in `release/round-2` —
+rate limits, session restore, under-age sign-up without mail, match facts, the
+focus and briefing routes, the optional AI write-up, the finance summary. Same
+method and same limits as the reviews above: a code reading with route tests
+against a mocked database, by a reviewing agent that did not write the code. No
+real PostgreSQL, browser, mail server, AI provider or live server was involved.
+
+**Holes fixed**
+
+- `POST /api/auth//login` (doubled slash) reached the sign-in handler and no
+  sign-in limiter; reset, resend and the other one-time routes likewise. New in
+  this release. The photo limit could be passed the same way before it. A doubled
+  slash is now a 404 (`server/src/rateLimits.ts`).
+- An email-verification link proved an account, not an address: a link received
+  at one's own address still verified the account after its address had been
+  changed to somebody else's. A verified address is what makes a parent account a
+  young child's guardian, so this undid part of the 2026-12-23 fix. Older than
+  this release. The link now names its address; links sent before the deploy stop
+  working and have to be requested again.
+- Limits by address counted single IPv6 addresses, and the new per-person limit on
+  profile changes, which send mail, multiplied with the number of accounts.
+- Signing out left everything already fetched in memory, photos included, and form
+  drafts on the device. Several cache keys name no user, so the next person to sign
+  in on the same tab could be shown the last one's sessions. Sign-out also waited
+  for the server. Both older than this release (`src/auth/AuthContext.tsx`).
+- Parallel requests for AI advice or match preparation all passed the same monthly
+  cap. The AI features now share one running generation per person.
+- An AI provider's error body, which can echo the key or the prompt, was stored
+  with the attempt. Only the status and the error type are kept.
+
+**What the AI features send, if a key is ever set**
+
+They are off without `AI_PROVIDER` and `AI_API_KEY`. Text goes to
+`api.anthropic.com/v1/messages` or `api.openai.com/v1/chat/completions`.
+
+- *Coach briefing*: rule codes, counts and words from fixed lists. No free text.
+- *Training advice* and *match preparation*: for up to 15 past sessions the
+  requesting coach ran, the session's date, type, intensity, length and rating; the
+  coach's own **title, goal, "worked on" and "next steps"**; and each advised
+  player's check-in: feeling, energy, tags and their **note**. Match preparation
+  adds the tournament's **name, city, country and start date**. Those texts are
+  typed by hand and can say anything, including about health or other children. The
+  advised players' exact names in them are replaced since this review; nicknames,
+  misspellings and other people's names are not.
+
+**Known and not fixed**
+
+- No per-account limit on failed sign-ins (none existed before either). A lockout
+  would let a stranger lock a child out, so it needs a design, not a number.
+- An AI answer that cannot be read is paid for but not counted towards the monthly
+  cap in training advice and match preparation. The caps are per account, and
+  accounts are free to create; set a spending limit at the provider.
+- Changing one's email address does not ask for the password, and a password reset
+  does not end sessions already open (they last up to `JWT_EXPIRES_IN`).
+- With `REQUIRE_EMAIL_VERIFICATION=false`, sign-up marks every address verified
+  without proof, including the one a guardian is recognised by.
+- Sign-up says when an address is already registered, and sign-in answers an
+  unknown address faster than a wrong password.
+
+**Open decision for the owner:** may the free text listed above be sent to an AI
+provider at all, given that it is about minors? Until that is decided, no key
+should be set.
 
 ## Keeping this file honest
 

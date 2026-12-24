@@ -71,15 +71,16 @@ export function QuickMatchScore({ onSaved }: { onSaved: (match: Match) => void }
   const lastSurface = [...matches].sort((a, b) => b.date.localeCompare(a.date))[0]?.surface;
   const surface: Surface = pickedSurface ?? lastSurface ?? "hard";
   const [sets, setSets] = useState<SetRowInput[]>(() => [emptyRow(), emptyRow()]);
-  // undefined: follow the score. A tap overrides it, and null means "leave it out".
-  const [pickedResult, setPickedResult] = useState<MatchResult | null | undefined>(undefined);
+  // null: follow the score. A match with a finished score always has a result
+  // (the server reads it the same way), so there is no "leave it out" for one.
+  const [pickedResult, setPickedResult] = useState<MatchResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const boxes = useRef<(HTMLInputElement | null)[]>([]);
 
   const saving = createMatch.isPending || createOpponent.isPending;
   const parsedNow = parseSetRows(sets);
   const scoreResult = parsedNow.ok ? resultFromSets(parsedNow.sets) : null;
-  const result = pickedResult === undefined ? scoreResult : pickedResult;
+  const result = pickedResult ?? scoreResult;
 
   const typeGames = (index: number, side: "player" | "opponent", value: string) => {
     const wasEmpty = sets[index][side] === "";
@@ -195,12 +196,12 @@ export function QuickMatchScore({ onSaved }: { onSaved: (match: Match) => void }
         <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t("quick.player.result")}>
           <span className="mr-1 text-sm font-medium">{t("quick.player.result")}</span>
           {RESULTS.map((r) => (
-            <QuickChip key={r} selected={result === r} onClick={() => setPickedResult(result === r ? null : r)}>
+            <QuickChip key={r} selected={result === r} onClick={() => setPickedResult(result === r || r === scoreResult ? null : r)}>
               {t(`quick.player.${r}`)}
             </QuickChip>
           ))}
         </div>
-        {scoreResult && result === scoreResult && pickedResult === undefined && (
+        {scoreResult && result === scoreResult && (
           <p className="text-xs text-muted-foreground">{t("quickMatch.fromScore")}</p>
         )}
         {scoreResult && result && result !== scoreResult && (

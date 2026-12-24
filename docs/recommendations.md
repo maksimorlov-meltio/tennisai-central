@@ -365,9 +365,71 @@ hold nothing private, so there is no further check on them.
 
 ---
 
+## 4. Focus — `focus/engine.ts` → `computeFocus(input, audience)`
+
+"What to work on". It lives in `server/src/focus/`, not `recommend/`, with the
+same discipline: pure engine, loader (`focus/load.ts`), routes. Version
+`focus/1`. Output is codes and counts; the sentences are in the locale files.
+At most **three** items. Not AI.
+
+### Inputs
+Matches of the last 180 days (date, result, format, number of sets, issue
+tags); sessions of the last 120 days that were not cancelled (end time,
+register mark, check-in energy / feeling / tags, read through
+`sessionFeedback.ts`); string jobs; the start date of the next planned or
+registered tournament. **Not read:** profile, injury or pain fields, notes,
+titles, opponents, money. A coach reads check-ins and register marks only from
+sessions that coach ran.
+
+### Rules, in priority order
+
+| Code | Fires when | Counts | Confidence | Why |
+|---|---|---|---|---|
+| `restring_due` (tournament within 14 days) | a racket's current set has reached the interval from `restringDue.ts` | hours, dueAt, over, jobs, days | jobs ≥ 4 high, 3 medium, 2 low | The player's own history, and there is a date to be ready for. |
+| `repeated_issue` (max 2) | ≥ 3 losses, and a tag on ≥ 3 and at least half of the newest 6 | tagged, of | tagged ≥ 5 high, 4 medium, 3 low | What keeps going wrong. Untagged losses stay in the denominator. |
+| `deciding_sets_lost` | ≥ 3 of the newest 4 deciding-set matches lost (3rd set of 3, 5th of 5) | lost, of | 4 lost medium, else low | Small sample by nature; never high. |
+| `low_energy` | ≥ 3 of the newest 5 check-ins (30 days) have energy ≤ 2, "Felt tired" or "Too hard" | low, of | ≥ 4 high; 4+ answers medium | For planning load. No health reading is made of it. |
+| `session_unclear` | ≥ 2 of those check-ins have "Felt confused" or "Need more practice" | count, of | ≥ 3 medium, else low | The player's own request for another go. |
+| `missed_sessions` (**coach only**) | ≥ 3 marked sessions in 60 days, ≥ 2 absent; excused ones left out | absent, of | ≥ 3 high, else medium | An absence can have reasons a rule cannot see, so a teenager is not told this by a machine. |
+| `restring_due` (no tournament soon) | as above | as above | as above | — |
+| `session_gap` | ≥ 10 days since the last session on record that was attended | days | medium | "On record": training without a coach is not in the data. |
+
+With nothing to show, `status` is `too_little_data` (fewer than 3 results and
+fewer than 3 check-ins) or `nothing_stands_out`. `missing[]` says what to log
+next: `match_results`, `loss_tags`, `checkins`, `sessions`, `string_hours`,
+`tournament`.
+
+**Considered and not shipped.** Low mood from the feeling answer (psychological
+reading of a minor); serve and error percentages against a target (no sourced
+target, and few players enter the counts); surface or opponent-handedness
+splits (samples too small); drill suggestions (that is the coach's call);
+comparison with other players; anything from injury, body or weight fields.
+
+### Routes
+
+| Route | Who |
+|---|---|
+| `GET /api/players/:playerId/focus` | the player only |
+| `GET /api/players/:playerId/briefing` | a coach currently linked |
+| `POST /api/players/:playerId/briefing/writeup` `{language}` | the same coach; LLM, optional |
+
+Parents get neither in this version.
+
+### The written briefing (optional, LLM)
+
+Prompt `player-briefing/1`, built by the whitelist in `focus/writeup.ts`: rule
+codes, confidence, counts, issue tags, check-in tags, totals, the label
+"Player 1", and the language. The answer goes to the coach, is not stored and
+not sent to the player. Caps: 20 a day per coach, the shared 100 a month, 10
+minutes between write-ups of one player, one in flight per coach (in memory, so
+per server process). Every attempt is recorded in `ai_generations` before the
+call; token counts are returned and logged, not stored.
+
+---
+
 ## What v1 deliberately does not do
 
-- **No AI phrasing, no `/explain`.** Every sentence is a template over the inputs. An AI layer, if it comes, will paraphrase these structured reasons — never generate advice.
+- **No AI phrasing, no `/explain`** (strings, tournaments, money; the focus briefing in section 4 is separate and coach-only). Every sentence is a template over the inputs. An AI layer, if it comes, will paraphrase these structured reasons — never generate advice.
 - **No budget model, no what-if, no compare.** The users are players, parents and coaches, not analysts; the sprint's owner decision is recommendation first.
 - **No caching tables.** `TournamentRecommendation` / `GearRecommendation` from the sprint document are not created; results are computed at read time and versioned.
 - **No home location.** There is no profile field for it, so distance is scored as unknown rather than guessed from a city name.

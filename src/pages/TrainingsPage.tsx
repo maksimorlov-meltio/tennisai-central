@@ -42,6 +42,7 @@ import type {
   TrainingBlockInput, TrainingScope,
 } from "@/types";
 import { useAuth } from "@/auth/AuthContext";
+import { defaultTrainingView, needsReview, type TrainingView } from "@/lib/training/trainingView";
 import { checkInsOf, feedbackBy } from "@/lib/roster/playerFile";
 import { useTrainings, useCreateTraining, useUpdateTraining, useDeleteTraining, useDuplicateTraining, useTeams, useAnalyzeTraining, useSaveTrainingFeedback } from "@/hooks/api/queries";
 import { useMarkAttendance } from "@/hooks/api/useTrainingAttendance";
@@ -640,6 +641,7 @@ export default function TrainingsPage() {
   const [reviewTarget, setReviewTarget] = useState<TrainingSession | null>(null);
   const [feedbackTarget, setFeedbackTarget] = useState<TrainingSession | null>(null);
 
+  const [searchParams, setSearchParams] = useSearchParams();
   const [search, setSearch] = useState("");
   const [playerFilter, setPlayerFilter] = useState("__all__");
   const [teamFilter, setTeamFilter] = useState("__all__");
@@ -656,7 +658,10 @@ export default function TrainingsPage() {
     if (!connectedPlayers.some((p) => p.id === playerFilter)) setPlayerFilter("__all__");
   }, [connectedPlayers, playerFilter]);
   const [typeFilter, setTypeFilter] = useState("__all__");
-  const [timeFilter, setTimeFilter] = useState<"upcoming" | "past" | "all">("upcoming");
+  // null until the reader (or the address) picks a tab; until then the page
+  // decides, once, from the first list that arrives.
+  const [timeChoice, setTimeFilter] = useState<TrainingView | null>(null);
+  const openingView = useRef<TrainingView | null>(null);
 
   // Player detail drawer
   const [playerDetailOpen, setPlayerDetailOpen] = useState(false);
@@ -674,6 +679,20 @@ export default function TrainingsPage() {
     return connectedPlayers.filter((p) => teamPlayerIds.has(p.id));
   }, [connectedPlayers, teamPlayerIds]);
 
+  // Decided from what the address scopes to (?player= / ?team=), else from all.
+  if (!openingView.current && !isLoading && trainings.length > 0) {
+    const player = searchParams.get("player");
+    const team = searchParams.get("team");
+    const teamIds = team ? teams.find((x) => x.id === team)?.players.map((p) => p.id) : undefined;
+    const scoped = trainings.filter(
+      (s) =>
+        (!player || s.playerIds.includes(player)) &&
+        (!teamIds || s.playerIds.some((id) => teamIds.includes(id))),
+    );
+    openingView.current = defaultTrainingView(scoped, role, user?.id ?? "", new Date());
+  }
+  const timeFilter: TrainingView = timeChoice ?? openingView.current ?? "upcoming";
+
   const filtered = useMemo(() => {
     return trainings.filter((t) => {
       const q = search.toLowerCase();
@@ -684,7 +703,11 @@ export default function TrainingsPage() {
       if (timeFilter === "upcoming" && isPast(parseISO(t.endDate))) return false;
       if (timeFilter === "past" && !isPast(parseISO(t.endDate))) return false;
       return true;
-    }).sort((a, b) => new Date(a.startDate).getTime() - new Date(b.startDate).getTime());
+    }).sort((a, b) => {
+      // Past reads newest first: the session still waiting is at the top.
+      const order = new Date(a.startDate).getTime() - new Date(b.startDate).getTime();
+      return timeFilter === "past" ? -order : order;
+    });
     // `teamFilter` is not read here — only the memoised `teamPlayerIds` it
     // derives, which is already listed and changes identity whenever the team
     // selection does.
@@ -695,7 +718,6 @@ export default function TrainingsPage() {
   // as it is consumed so a refresh doesn't reopen the dialog; `filter`, `player`
   // and `team` stay so the list the coach was sent to remains shareable.
   // `player`/`team` come from the player and team action menus ("Schedule").
-  const [searchParams, setSearchParams] = useSearchParams();
   const deepLinkApplied = useRef(false);
   const [pendingReviewId, setPendingReviewId] = useState<string | null>(null);
 
@@ -921,10 +943,10 @@ export default function TrainingsPage() {
                   if (e.target !== e.currentTarget) return;
                   if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDetail(session); }
                 }}
-                className={`flex w-full cursor-pointer items-start gap-4 rounded-xl border border-border bg-card p-4 text-left transition-all hover:border-primary/20 hover:bg-accent/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${past ? "opacity-60" : ""}`}
+                className={`flex w-full cursor-pointer flex-wrap items-start gap-4 sm:flex-nowrap rounded-xl border border-border bg-card p-4 text-left transition-all hover:border-primary/20 hover:bg-accent/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${past ? "opacity-60" : ""}`}
               >
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary"><Dumbbell className="h-5 w-5" /></div>
-                <div className="min-w-0 flex-1">
+                <div className="min-w-0 flex-1 basis-48">
                   {/* Wraps: a cancelled occurrence of a series carries four
                       badges beside its title, which does not fit on one line
                       at 390px. */}
@@ -945,7 +967,7 @@ export default function TrainingsPage() {
                         <Star className="h-2.5 w-2.5 fill-current" /> {session.review.rating}
                       </span>
                     )}
-                    {past && !session.review && isCoach && (
+                    {isCoach && needsReview(session, new Date()) && (
                       <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium text-muted-foreground">{t("training.list.unreviewed")}</span>
                     )}
                     {/* Only for the owning coach, and only once the session is
@@ -971,7 +993,7 @@ export default function TrainingsPage() {
                   {session.goal && <p className="mt-1 text-xs text-muted-foreground"><Target className="mr-1 inline h-3 w-3" />{session.goal}</p>}
                 </div>
                 {isCoach && (
-                  <div className="flex items-center gap-1 shrink-0">
+                  <div className="flex w-full shrink-0 items-center justify-end gap-1 sm:w-auto [&>button]:coarse:h-11 [&>button]:coarse:w-11">
                     {past && (
                       <Button size="icon" variant="ghost" className="h-8 w-8" onClick={(e) => { e.stopPropagation(); setReviewTarget(session); }} title={t("training.list.reviewSession")}><ClipboardCheck className="h-3.5 w-3.5" /></Button>
                     )}

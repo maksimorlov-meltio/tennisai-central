@@ -17,6 +17,7 @@ import {
   ArrowRight,
   Clock,
 } from "lucide-react";
+import { ParentFinanceSummaries } from "@/components/finance/ParentFinanceSummaries";
 import { useAuth } from "@/auth/AuthContext";
 import { useConnections } from "@/store/ConnectionStore";
 import { useParentChildren } from "@/hooks/api/parent";
@@ -56,6 +57,11 @@ export default function ObserverDashboard() {
   const { data: children = [], isLoading: loadingChildren, error: errorChildren, refetch: refetchChildren } = useParentChildren();
   // Connected, but not (yet) theirs to read: say so instead of showing nothing.
   const notReadable = connectedPlayers.filter((p) => !children.some((c) => c.id === p.id));
+
+  const financePlayers = [
+    ...children.map((c) => ({ id: c.id, firstName: c.firstName, shareable: true })),
+    ...notReadable.map((p) => ({ id: p.id, firstName: p.firstName, shareable: false })),
+  ];
 
   const isLoading = loadingEvents || loadingPT || loadingNotif || loadingChildren;
   const hasError = errorEvents || errorPT || errorNotif || errorChildren;
@@ -274,19 +280,14 @@ export default function ObserverDashboard() {
             </Button>
           }
         >
-          {connectedPlayers.length === 0 ? (
+          {financePlayers.length === 0 ? (
             <EmptyState
               icon={<Wallet className="h-6 w-6 text-muted-foreground" />}
               title={t("dashboard.observer.finance.emptyTitle")}
               description={t("dashboard.observer.finance.emptyDescription")}
             />
           ) : (
-            <div className="py-4 text-center">
-              <p className="text-sm text-muted-foreground">{t("dashboard.observer.finance.selectPrompt")}</p>
-              <Button size="sm" variant="outline" className="mt-3" asChild>
-                <Link to="/finance">{t("dashboard.observer.finance.open")}</Link>
-              </Button>
-            </div>
+            <ParentFinanceSummaries players={financePlayers} />
           )}
         </DashboardCard>
 

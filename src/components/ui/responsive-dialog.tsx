@@ -52,7 +52,7 @@ const Dialog = ({ children, ...props }: DialogProps) => {
     <SheetModeContext.Provider value={sheet}>
       {sheet ? (
         // `shouldScaleBackground={false}`: the page behind is the app shell,
-        // and scaling it fights the fixed header and the ambient court.
+        // and scaling it fights the fixed header.
         <Drawer shouldScaleBackground={false} {...props}>
           {children}
         </Drawer>

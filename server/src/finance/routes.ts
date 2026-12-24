@@ -48,6 +48,7 @@ import {
   isExpenseCategory,
   isIncomeCategory,
   kindOf,
+  mainCurrency,
   perCurrency,
   seasonWindow,
   sumByCategory,
@@ -261,11 +262,6 @@ financeRouter.get(
     const rows = (await prisma.financeEntry.findMany({ where: { playerId } })) ?? [];
     const expenses = rows.filter((e) => kindOf(e) === "expense");
 
-    // The four original totals and `total` stay all-time and expense-only, so
-    // the dashboards and the player drawer keep reading what they always did.
-    const sum = (cat: string) => expenses.filter((e) => e.category === cat).reduce((s, e) => s + e.amount, 0);
-    const byCategory = Object.fromEntries(EXPENSE_CATEGORIES.map((c) => [c, sum(c)]));
-
     // The season block: one calendar year by default, or the budget's own
     // window when a plan exists for that label.
     const requested = seasonWindow(label, new Date());
@@ -275,6 +271,18 @@ financeRouter.get(
     const window = budget ? { label: budget.season, start: budget.seasonStart, end: budget.seasonEnd } : requested;
     const seasonRows = rows.filter((e) => inWindow(e.date, window.start, window.end));
     const blocks = perCurrency(seasonRows);
+
+    // Money is never added across currencies. The single-figure fields are
+    // all-time costs in the main currency only; `perCurrency` has the rest.
+    const currency = mainCurrency(
+      budget?.currency,
+      perCurrency(seasonRows.filter((e) => kindOf(e) === "expense")),
+      perCurrency(expenses),
+    );
+    const inMain = expenses.filter((e) => e.currency === currency);
+    const spentByCategory = sumByCategory(inMain);
+    const sum = (cat: string) => spentByCategory[cat] ?? 0;
+    const byCategory = Object.fromEntries(EXPENSE_CATEGORIES.map((c) => [c, sum(c)]));
 
     let budgetBlock = null;
     if (budget) {
@@ -294,8 +302,8 @@ financeRouter.get(
       totalTournament: sum("tournament"),
       totalEquipment: sum("equipment"),
       byCategory,
-      total: expenses.reduce((s, e) => s + e.amount, 0),
-      currency: budget?.currency ?? blocks[0]?.currency ?? expenses[0]?.currency ?? "EUR",
+      total: perCurrency(inMain)[0]?.expenses ?? 0,
+      currency,
       access,
       season: window,
       perCurrency: blocks,

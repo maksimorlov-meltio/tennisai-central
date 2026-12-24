@@ -6,7 +6,7 @@ import { DashboardCard } from "@/components/dashboard/DashboardCard";
 import { MetricTile, type MetricKind } from "@/components/stats/MetricTile";
 import { hasValue } from "@/lib/stats/format";
 import { useT } from "@/lib/i18n";
-import type { StatMetric } from "@/types";
+import type { PctMinimum, StatMetric } from "@/types";
 
 export interface MetricGroupItem {
   label: string;
@@ -14,11 +14,12 @@ export interface MetricGroupItem {
   kind: MetricKind;
 }
 
-export function MetricGroupCard({ title, description, icon, items }: {
+export function MetricGroupCard({ title, description, icon, items, minimum }: {
   title: string;
   description: string;
   icon: ReactNode;
   items: MetricGroupItem[];
+  minimum: PctMinimum;
 }) {
   const { t } = useT();
   const shown = items.filter((i) => hasValue(i.metric));
@@ -28,7 +29,7 @@ export function MetricGroupCard({ title, description, icon, items }: {
     <DashboardCard title={title} description={description} icon={icon}>
       <div>
         {shown.map((item) => (
-          <MetricTile key={item.label} {...item} />
+          <MetricTile key={item.label} {...item} minimum={minimum} />
         ))}
       </div>
       {missing.length > 0 && (

@@ -203,7 +203,7 @@ describe("summarizePlayer", () => {
     const s = summarizePlayer(PLAYER, [], { matches: 5 });
     expect(s).toEqual({
       playerId: PLAYER,
-      window: { requested: 5, matchesConsidered: 0, matchesWithIssues: 0, from: null, to: null },
+      window: { requested: 5, matchesConsidered: 0, matchesWithIssues: 0, lossesWithIssues: 0, from: null, to: null },
       totalEntries: 0,
       byTag: [],
       recurring: [],
@@ -220,5 +220,23 @@ describe("summarizePlayer", () => {
     expect(s.byTag).toEqual([]);
     expect(s.nextStep).toBeNull();
     expect(s.confidence.level).toBe("low");
+  });
+});
+
+describe("summarizePlayer — how the tagged matches ended", () => {
+  it("counts losses per tag, reading an unrecorded result from a finished score", () => {
+    const s = summarizePlayer(
+      PLAYER,
+      [
+        { ...match("m1", 1, ["serve", "serve"]), result: "loss" },
+        { ...match("m2", 2, ["serve"]), scoreSets: [{ player: 3, opponent: 6 }, { player: 4, opponent: 6 }] },
+        { ...match("m3", 3, ["serve", "net"]), result: "win" },
+        { ...match("m4", 4, ["net"]), scoreSets: [{ player: 2, opponent: 3 }] }, // retired, nobody said who won
+        { ...match("m5", 5, []), result: "loss" },
+      ],
+      { matches: 5 },
+    );
+    expect(s.window).toMatchObject({ matchesConsidered: 5, matchesWithIssues: 4, lossesWithIssues: 2 });
+    expect(s.byTag.map((t) => [t.tag, t.matches, t.losses])).toEqual([["serve", 3, 2], ["net", 2, 0]]);
   });
 });

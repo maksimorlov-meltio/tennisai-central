@@ -88,6 +88,8 @@ export interface MatchIssueSummary {
 
 export interface PlayerIssueTagCount extends IssueTagCount {
   matches: number;
+  /** How many of those matches were lost. */
+  losses: number;
 }
 
 export type IssueConfidenceLevel = "low" | "medium" | "high";
@@ -98,6 +100,7 @@ export interface PlayerIssueSummary {
     requested: number;
     matchesConsidered: number;
     matchesWithIssues: number;
+    lossesWithIssues: number;
     from: string | null;
     to: string | null;
   };
@@ -114,7 +117,7 @@ export interface PlayerIssueSummary {
 export function emptyPlayerIssueSummary(playerId: string, requested = 5): PlayerIssueSummary {
   return {
     playerId,
-    window: { requested, matchesConsidered: 0, matchesWithIssues: 0, from: null, to: null },
+    window: { requested, matchesConsidered: 0, matchesWithIssues: 0, lossesWithIssues: 0, from: null, to: null },
     totalEntries: 0,
     byTag: [],
     recurring: [],

@@ -6,7 +6,6 @@ import {
   emptyAggregateStats,
   DEFAULT_RECENT_COUNT,
   type StatsMatchRow,
-  type TrendMatchRow,
   type TrendMetricId,
 } from "./compute";
 
@@ -206,29 +205,29 @@ describe("computeAggregateStats — known numbers", () => {
 
   it("pools serve percentages over summed counts", () => {
     // (36 + 24) / (60 + 40) = 60%
-    expect(stats.serve.firstServePct).toEqual({ value: 60, sample: 2 });
+    expect(stats.serve.firstServePct).toEqual({ value: 60, sample: 2, won: 60, total: 100 });
     // (27 + 15) / (36 + 24) = 70%
-    expect(stats.serve.firstServeWonPct).toEqual({ value: 70, sample: 2 });
+    expect(stats.serve.firstServeWonPct).toMatchObject({ value: 70, sample: 2 });
     // (12 + 6) / (24 + 16) = 45%
-    expect(stats.serve.secondServeWonPct).toEqual({ value: 45, sample: 2 });
+    expect(stats.serve.secondServeWonPct).toMatchObject({ value: 45, sample: 2 });
     expect(stats.serve.aces).toEqual({ value: 6, sample: 2 });
     expect(stats.serve.doubleFaults).toEqual({ value: 8, sample: 2 });
   });
 
   it("pools return, break-point and rally metrics", () => {
     // (20 + 15) / (50 + 50) = 35%
-    expect(stats.returnGame.returnPointsWonPct).toEqual({ value: 35, sample: 2 });
+    expect(stats.returnGame.returnPointsWonPct).toMatchObject({ value: 35, sample: 2 });
     // (3 + 0) / (8 + 4) = 25%
-    expect(stats.breakPoints.conversionPct).toEqual({ value: 25, sample: 2 });
+    expect(stats.breakPoints.conversionPct).toMatchObject({ value: 25, sample: 2 });
     // (4 + 1) / (6 + 4) = 50%
-    expect(stats.breakPoints.savePct).toEqual({ value: 50, sample: 2 });
+    expect(stats.breakPoints.savePct).toMatchObject({ value: 50, sample: 2 });
     expect(stats.rally.winners).toEqual({ value: 30, sample: 2 });
     expect(stats.rally.forcedErrors).toEqual({ value: 12, sample: 2 });
     expect(stats.rally.unforcedErrors).toEqual({ value: 25, sample: 2 });
     // 30 / 25 = 1.2
     expect(stats.rally.winnerToUnforcedRatio).toEqual({ value: 1.2, sample: 2 });
     // (7 + 2) / (10 + 6) = 56.25 → 56.3 (1 dp)
-    expect(stats.rally.netPointsWonPct).toEqual({ value: 56.3, sample: 2 });
+    expect(stats.rally.netPointsWonPct).toMatchObject({ value: 56.3, sample: 2 });
   });
 
   it("rounds percentages to one decimal and ratios to two", () => {
@@ -247,7 +246,7 @@ describe("computeAggregateStats — known numbers", () => {
       row({ id: "m3", surface: "clay", result: "win" }), // no counts at all
     ]);
     // Unchanged from the single populated match: 36/60 = 60%
-    expect(mixed.serve.firstServePct).toEqual({ value: 60, sample: 1 });
+    expect(mixed.serve.firstServePct).toMatchObject({ value: 60, sample: 1 });
     expect(mixed.matchesPlayed).toBe(2);
   });
 
@@ -340,7 +339,7 @@ describe("computeAggregateStats — racquet splits", () => {
 
   it("pools only the counts that were entered, and says how many matches fed each", () => {
     const at24 = stats.racquets[0];
-    expect(at24.firstServePct).toEqual({ value: 60, sample: 1 });
+    expect(at24.firstServePct).toMatchObject({ value: 60, sample: 1 });
     expect(at24.unforcedErrors).toEqual({ value: null, sample: 0 });
     const at22 = stats.racquets[1];
     expect(at22.winnerToUnforcedRatio).toEqual({ value: 2, sample: 1 });
@@ -470,13 +469,13 @@ describe("computeMatchTrends", () => {
   const NOW = new Date("2026-12-23T12:00:00.000Z");
   let n = 0;
   /** `count` matches in a month, the first `wins` of them won. */
-  const inMonth = (month: string, count: number, wins = 0, extra: Partial<TrendMatchRow> = {}): TrendMatchRow[] =>
+  const inMonth = (month: string, count: number, wins = 0, extra: Partial<StatsMatchRow> = {}): StatsMatchRow[] =>
     Array.from({ length: count }, (_, i) => ({
       ...row({ id: `t${(n += 1)}`, date: `${month}-${String(i + 1).padStart(2, "0")}T00:00:00.000Z` }),
       result: i < wins ? "win" : "loss",
       ...extra,
     }));
-  const of = (rows: TrendMatchRow[], metric: TrendMetricId) =>
+  const of = (rows: StatsMatchRow[], metric: TrendMetricId) =>
     computeMatchTrends(rows, NOW).series.find((s) => s.metric === metric)!;
 
   it("has no buckets and claims no trend when nothing was logged", () => {

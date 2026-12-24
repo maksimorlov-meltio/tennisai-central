@@ -3,6 +3,7 @@ import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
 import rateLimit from "express-rate-limit";
+import { mountRateLimits } from "./rateLimits";
 import { env, emailEnabled, mailTransport } from "./env";
 import { prisma } from "./db";
 import { authRouter } from "./auth/routes";
@@ -34,6 +35,7 @@ import { matchIssuesRouter } from "./matches/issues.routes";
 import { academiesRouter } from "./academies/routes";
 import { opponentsRouter } from "./opponents/routes";
 import { aiRouter } from "./ai/routes";
+import { focusRouter } from "./focus/routes";
 import { conditionsRouter } from "./conditions/routes";
 import { feedRouter } from "./tournaments/feedRoutes";
 import { startTournamentSchedule } from "./tournaments/schedule";
@@ -54,17 +56,8 @@ app.use(cors({ origin: env.appUrl, credentials: true }));
 app.use(express.json({ limit: "1mb" }));
 app.use(morgan(env.isProd ? "combined" : "dev"));
 
-// Throttle auth endpoints — brute-force / credential-stuffing defence.
-const authLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 30,
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: { message: "Too many attempts. Please try again later." },
-});
-
 // Throttle changing your own profile photo. Same shape and window as
-// authLimiter above deliberately, because the reason is the same kind of
+// the auth limiters in rateLimits.ts deliberately, because the reason is the same kind of
 // reason: each request costs a decode, a re-encode and two disk operations, so
 // a loop is a cheap way to spend the box's CPU. Twenty a window is far more
 // than a person who is choosing a picture will ever need. Mounted on the path
@@ -79,25 +72,13 @@ const photoWriteLimiter = rateLimit({
   message: { message: "Too many photo changes. Please try again in a few minutes." },
 });
 
-// General API throttle — a coarse ceiling on all /api traffic per client to
-// blunt scraping / abuse. The stricter authLimiter still applies to /api/auth
-// (both counters increment on an auth request). Health checks are excluded
-// because they are mounted before this limiter.
-const apiLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 300,
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: { message: "Too many requests. Please slow down and try again shortly." },
-});
-
 // Liveness + DB readiness — public, unauthenticated, and mounted BEFORE the
 // general limiter so an uptime monitor is never throttled into a false alarm.
 // The payload rules live in health.ts.
 app.use("/api/health", healthRouter);
 
-// Coarse per-client throttle across every API router (mounted before them).
-app.use("/api", apiLimiter);
+// Every other throttle, before any router. The table is in rateLimits.ts.
+mountRateLimits(app);
 // Parent accounts may not write to a player's records. Before every router.
 app.use("/api", parentReadOnly);
 
@@ -109,7 +90,7 @@ app.use("/api", parentReadOnly);
 // check was ever reached.
 app.use("/api/feed", feedRouter);
 
-app.use("/api/auth", authLimiter, authRouter);
+app.use("/api/auth", authRouter);
 app.use("/api/parent", parentRouter);
 app.use("/api/trainings", trainingsRouter);
 app.use("/api/tournaments", tournamentsRouter);
@@ -158,6 +139,7 @@ app.use("/api", recommendRouter);
 app.use("/api", homeCountryRouter);
 app.use("/api", notificationsRouter);
 app.use("/api/ai", aiRouter);
+app.use("/api", focusRouter);
 // Mounted alongside tournamentsRouter — adds the per-tournament conditions and
 // ball endpoints without enlarging the catalog router.
 app.use("/api/tournaments", conditionsRouter);

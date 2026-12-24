@@ -2,7 +2,7 @@ import { Router } from "express";
 import { z } from "zod";
 import { Prisma } from "@prisma/client";
 import { prisma } from "../db";
-import { env } from "../env";
+import { env, emailEnabled } from "../env";
 import { asyncHandler, requireAuth, ok, HttpError, type AuthedRequest } from "../http";
 import { sendVerificationEmail } from "../email/mailer";
 import { verifyUrlFor } from "../auth/routes";
@@ -44,10 +44,22 @@ profileRouter.patch(
     // address (owning the old inbox must not vouch for a new one).
     const current = await prisma.user.findUnique({
       where: { id: req.userId! },
-      select: { email: true },
+      select: { email: true, emailVerified: true },
     });
     if (!current) throw new HttpError(404, "User not found");
     const emailChanged = email !== undefined && email !== current.email;
+
+    // A new address has to be verified. With no mail that can never happen, and
+    // the account would be locked out at the next sign-in.
+    const mustVerify = emailChanged && env.requireEmailVerification;
+    if (mustVerify && !emailEnabled) {
+      throw new HttpError(
+        503,
+        "Your email address cannot be changed yet, because this server cannot send the verification link. " +
+          "Nothing has been saved.",
+        "email_change_unavailable",
+      );
+    }
 
     // Prisma raises P2002 on a duplicate email → the error handler maps it to 409.
     const user = await prisma.user.update({
@@ -61,17 +73,24 @@ profileRouter.patch(
       },
     });
 
-    // Fire-and-forget a fresh verification link when verification is enabled.
-    if (emailChanged && env.requireEmailVerification) {
-      void sendVerificationEmail(user.email, user.firstName, verifyUrlFor(user.id));
+    // Awaited: if the link does not leave, the old address is put back, or the
+    // person could not sign in again.
+    if (mustVerify && !(await sendVerificationEmail(user.email, user.firstName, verifyUrlFor(user.id, user.email))).sent) {
+      await prisma.user.update({
+        where: { id: req.userId! },
+        data: { email: current.email, emailVerified: current.emailVerified },
+      });
+      throw new HttpError(
+        503,
+        "We couldn't send a verification link to that address, so your email was not changed.",
+        "email_change_send_failed",
+      );
     }
 
     return ok(
       res,
       publicUser(user),
-      emailChanged && env.requireEmailVerification
-        ? "Profile updated — check your new email for a verification link."
-        : "Profile updated",
+      mustVerify ? "Profile updated — check your new email for a verification link." : "Profile updated",
     );
   }),
 );

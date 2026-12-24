@@ -8,7 +8,7 @@
 export const conditionsQueryKey = (tournamentId: string | null) =>
   ["tournament-conditions", tournamentId] as const;
 
-export type PrepBlocker = "aiOff" | "readOnly" | "noPlayer" | "pickPlayer" | "noWeather" | "quota";
+export type PrepBlocker = "aiOff" | "coachOnly" | "readOnly" | "noPlayer" | "pickPlayer" | "noWeather" | "quota";
 
 /**
  * Why "Prepare for this match" cannot run right now, or null when it can.
@@ -22,6 +22,8 @@ export type PrepBlocker = "aiOff" | "readOnly" | "noPlayer" | "pickPlayer" | "no
  */
 export function prepBlocker(input: {
   aiConfigured: boolean;
+  /** The server refuses model text to this account: a junior gets it through a coach. */
+  coachOnly?: boolean;
   role: string | undefined;
   targetPlayerId: string | null;
   /** How many players the coach could choose between (0 when there is no picker). */
@@ -30,6 +32,7 @@ export function prepBlocker(input: {
   remaining: number | undefined;
 }): PrepBlocker | null {
   if (!input.aiConfigured) return "aiOff";
+  if (input.coachOnly) return "coachOnly";
   if (input.role === "observer") return "readOnly";
   if (!input.targetPlayerId) return (input.candidateCount ?? 0) > 1 ? "pickPlayer" : "noPlayer";
   if (!input.hasPhysics) return "noWeather";

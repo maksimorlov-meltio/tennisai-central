@@ -10,7 +10,7 @@
 // fact rather than invisible.
 // ============================================================
 
-import { Router } from "express";
+import { Router, type Response } from "express";
 import { z } from "zod";
 import { prisma } from "../db";
 import { asyncHandler, requireAuth, ok, HttpError, type AuthedRequest } from "../http";
@@ -37,6 +37,7 @@ import {
 } from "./matchPrep";
 import { loadConditions } from "../conditions/service";
 import { createAndDeliverNotification } from "../notifications/deliver";
+import { ageYearsAt } from "../recommend/profileFacts";
 
 export const aiRouter = Router();
 
@@ -44,6 +45,39 @@ aiRouter.use(requireAuth);
 
 /** Generations per user per calendar month. Deliberately conservative. */
 export const MONTHLY_LIMIT = 100;
+
+/**
+ * A teenager is never handed model-written advice directly: it goes to the
+ * coach, who passes on what they agree with. A player account under 18, or of
+ * unknown age, is refused. Coaches and others are unaffected.
+ */
+async function mayReadModelText(userId: string): Promise<boolean> {
+  const user = await prisma.user.findUnique({ where: { id: userId }, select: { role: true, dateOfBirth: true } });
+  if (user?.role !== "player") return true;
+  const age = ageYearsAt(user.dateOfBirth, new Date().toISOString());
+  return age !== undefined && age >= 18;
+}
+
+/** People with a generation running, whichever feature it is for. */
+export const generating = new Set<string>();
+
+/**
+ * One generation at a time per person. The caps are read before the call and
+ * counted after it, so parallel requests would all pass the same check. Held
+ * until the handler ends, not until the client hangs up.
+ */
+function oneAtATime(handler: (req: AuthedRequest, res: Response) => Promise<unknown>) {
+  return asyncHandler(async (req: AuthedRequest, res) => {
+    const userId = req.userId!;
+    if (generating.has(userId)) throw new HttpError(429, "Something is already being written for you. Wait for it.");
+    generating.add(userId);
+    try {
+      await handler(req, res);
+    } finally {
+      generating.delete(userId);
+    }
+  });
+}
 
 /** Calendar month the counter table is keyed on: "yyyy-MM". */
 function currentPeriodKey(): string {
@@ -67,9 +101,11 @@ const requestSchema = z
  */
 aiRouter.get(
   "/status",
-  asyncHandler(async (_req, res) => {
+  asyncHandler(async (req: AuthedRequest, res) => {
     const cfg = aiConfig();
-    ok(res, { configured: cfg !== null, provider: cfg?.provider ?? null });
+    // `coachOnly` lets the screen say why instead of offering a button that 403s.
+    const coachOnly = cfg !== null && !(await mayReadModelText(req.userId!));
+    ok(res, { configured: cfg !== null, provider: cfg?.provider ?? null, ...(coachOnly ? { coachOnly } : {}) });
   }),
 );
 
@@ -105,7 +141,7 @@ aiRouter.get(
 aiRouter.post(
   "/training-advice",
   requireRole("coach", "admin"),
-  asyncHandler(async (req: AuthedRequest, res) => {
+  oneAtATime(async (req: AuthedRequest, res) => {
     const coachId = req.userId!;
     const parsed = requestSchema.safeParse(req.body);
     if (!parsed.success) {
@@ -298,13 +334,16 @@ const matchPrepRequestSchema = z.object({
  */
 aiRouter.post(
   "/match-prep",
-  asyncHandler(async (req: AuthedRequest, res) => {
+  oneAtATime(async (req: AuthedRequest, res) => {
     const actorId = req.userId!;
     const parsed = matchPrepRequestSchema.safeParse(req.body);
     if (!parsed.success) throw new HttpError(400, "A tournament is required.");
 
     const playerId = parsed.data.playerId ?? actorId;
     await assertCanActOnPlayer(actorId, playerId);
+    if (!(await mayReadModelText(actorId))) {
+      throw new HttpError(403, "AI-written preparation goes to your coach first. Ask your coach to run it.");
+    }
 
     const cfg = aiConfig();
     if (!cfg) {

@@ -387,14 +387,24 @@ describe("MINOR_AGE_THRESHOLD", () => {
     const res = await request(app).get("/api/auth/signup-policy");
 
     expect(res.status).toBe(200);
-    expect(res.body.data).toEqual({ minorAgeThreshold: 13, passwordMinLength: 8 });
+    expect(res.body.data).toEqual({
+      minorAgeThreshold: 13,
+      passwordMinLength: 8,
+      signupOpen: true,
+      emailAvailable: true,
+    });
   });
 });
 
 // ── The gate: login and /me ─────────────────────────────────────────────────
 
 describe("login while consent is pending", () => {
-  const pending = userRow({ guardianConsentRequired: true, guardianConsentAt: null });
+  // A link went out: "we've emailed them" is true for this row.
+  const pending = userRow({
+    guardianConsentRequired: true,
+    guardianConsentAt: null,
+    guardianConsentSentAt: new Date(),
+  });
 
   it("refuses with a DISTINCT status and code — never 'invalid email or password'", async () => {
     db.user.findUnique.mockResolvedValue(pending);
@@ -631,5 +641,88 @@ describe("POST /api/auth/guardian-consent", () => {
       .send({ email: "junior@example.com", password: PASSWORD });
     expect(allowed.status).toBe(200);
     expect(allowed.body.data.tokens.accessToken).toEqual(expect.any(String));
+  });
+});
+
+// ── Saying only what happened to the approval email ─────────────────────────
+
+describe("a pending account whose link never left, or has lapsed", () => {
+  const neverSent = () =>
+    userRow({
+      guardianConsentRequired: true,
+      guardianName: "Marta Ramirez",
+      guardianEmail: "marta@example.com",
+    });
+  const login = () =>
+    request(app).post("/api/auth/login").send({ email: "junior@example.com", password: PASSWORD });
+
+  it("sends the overdue link once the server has mail, and only then says it was emailed", async () => {
+    db.user.findUnique.mockResolvedValue(neverSent());
+
+    const res = await login();
+
+    expect(res.status).toBe(GUARDIAN_CONSENT_PENDING_STATUS);
+    expect(res.body.code).toBe(GUARDIAN_CONSENT_PENDING_CODE);
+    expect(sendNotificationEmail).toHaveBeenCalledTimes(1);
+    expect(asMock(sendNotificationEmail).mock.calls[0][0]).toMatchObject({ to: "marta@example.com" });
+    expect(JSON.stringify(res.body)).not.toContain("token=");
+  });
+
+  it("never sends it for a wrong password", async () => {
+    db.user.findUnique.mockResolvedValue(neverSent());
+
+    const res = await request(app)
+      .post("/api/auth/login")
+      .send({ email: "junior@example.com", password: "not-it" });
+
+    expect(res.status).toBe(401);
+    expect(sendNotificationEmail).not.toHaveBeenCalled();
+  });
+
+  it("does not claim a link was sent when the mail fails, and leaves it to be retried", async () => {
+    db.user.findUnique.mockResolvedValue(neverSent());
+    asMock(sendNotificationEmail).mockResolvedValueOnce({ sent: false });
+
+    const res = await login();
+
+    expect(res.body.code).toBe("guardian_consent_not_sent");
+    expect(res.body.message).not.toMatch(/we've emailed/i);
+    expect(db.user.update).toHaveBeenLastCalledWith({
+      where: { id: "u-1" },
+      data: { guardianConsentToken: null, guardianConsentSentAt: null },
+    });
+  });
+
+  it("says an expired link has expired", async () => {
+    db.user.findUnique.mockResolvedValue({ ...neverSent(), guardianConsentSentAt: new Date("2020-01-01") });
+
+    const res = await login();
+
+    expect(res.body.code).toBe("guardian_consent_expired");
+    expect(sendNotificationEmail).not.toHaveBeenCalled();
+  });
+
+  it("removes the account and says so when the guardian cannot be emailed at signup", async () => {
+    db.user.findUnique.mockResolvedValue(null);
+    asMock(sendNotificationEmail).mockResolvedValueOnce({ sent: false });
+
+    const res = await request(app)
+      .post("/api/auth/signup")
+      .send({
+        email: "junior@example.com",
+        password: PASSWORD,
+        firstName: "Juana",
+        lastName: "Ramirez",
+        role: "player",
+        termsAccepted: true,
+        dateOfBirth: dobForAge(DEFAULT_MINOR_AGE_THRESHOLD - 1),
+        guardianName: "Marta Ramirez",
+        guardianEmail: "marta@example.com",
+      });
+
+    expect(res.status).toBe(503);
+    expect(res.body.code).toBe("guardian_send_failed");
+    expect(res.body.message).toMatch(/no account was created/i);
+    expect(db.user.delete).toHaveBeenCalledWith({ where: { id: expect.any(String) } });
   });
 });

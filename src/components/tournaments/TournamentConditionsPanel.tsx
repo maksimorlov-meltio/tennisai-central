@@ -140,6 +140,7 @@ export function TournamentConditionsPanel({
   const blocker = aiStatus
     ? prepBlocker({
         aiConfigured,
+        coachOnly: aiStatus.coachOnly,
         role,
         targetPlayerId,
         candidateCount: showPicker ? candidates?.length ?? 0 : 0,

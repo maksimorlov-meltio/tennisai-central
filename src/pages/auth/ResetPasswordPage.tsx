@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
 import { useT } from "@/lib/i18n";
+import { AuthHeading, AuthStatus } from "@/components/auth/AuthStatus";
 
 const MIN_PASSWORD_LENGTH = 8;
 
@@ -52,52 +53,37 @@ export default function ResetPasswordPage() {
   // Arrived without a token — the link was mangled or copied incompletely.
   if (!token) {
     return (
-      <div className="flex flex-col items-center gap-4 py-6 text-center">
-        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-muted">
-          <AlertCircle className="h-6 w-6 text-destructive" />
-        </div>
-        <div className="space-y-1">
-          <h2 className="text-xl font-semibold text-foreground">{t("auth.reset.noTokenTitle")}</h2>
-          <p className="text-sm text-muted-foreground">{t("auth.reset.noTokenBody")}</p>
-        </div>
+      <AuthStatus icon={AlertCircle} tone="problem" title={t("auth.reset.noTokenTitle")}>
+        <p className="text-sm text-muted-foreground">{t("auth.reset.noTokenBody")}</p>
         <div className="flex flex-col items-center gap-2">
-          <Button asChild>
+          <Button asChild size="lg" className="w-full">
             <Link to="/forgot-password">{t("auth.reset.requestNew")}</Link>
           </Button>
           <Link
             to="/login"
-            className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+            className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline coarse:inline-flex coarse:min-h-11 coarse:items-center"
           >
             {t("auth.backToLogin")}
           </Link>
         </div>
-      </div>
+      </AuthStatus>
     );
   }
 
   if (success) {
     return (
-      <div className="flex flex-col items-center gap-4 py-6 text-center">
-        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
-          <CheckCircle2 className="h-6 w-6 text-primary" />
-        </div>
-        <div className="space-y-1">
-          <h2 className="text-xl font-semibold text-foreground">{t("auth.reset.successTitle")}</h2>
-          <p className="text-sm text-muted-foreground">{message} {t("auth.reset.successHint")}</p>
-        </div>
-        <Button asChild>
+      <AuthStatus icon={CheckCircle2} title={t("auth.reset.successTitle")}>
+        <p className="text-sm text-muted-foreground">{message} {t("auth.reset.successHint")}</p>
+        <Button asChild size="lg" className="w-full">
           <Link to="/login">{t("auth.signIn")}</Link>
         </Button>
-      </div>
+      </AuthStatus>
     );
   }
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="space-y-2 text-center">
-        <h2 className="text-xl font-semibold text-foreground">{t("auth.reset.title")}</h2>
-        <p className="text-sm text-muted-foreground">{t("auth.reset.subtitle")}</p>
-      </div>
+      <AuthHeading title={t("auth.reset.title")}>{t("auth.reset.subtitle")}</AuthHeading>
       {error && (
         <div role="alert" className="space-y-2 rounded-md bg-destructive/10 p-3 text-sm text-destructive">
           <p>{error}</p>
@@ -135,7 +121,7 @@ export default function ResetPasswordPage() {
           placeholder="••••••••"
         />
       </div>
-      <Button type="submit" className="w-full" disabled={loading || !password || !confirm}>
+      <Button type="submit" size="lg" className="w-full" disabled={loading || !password || !confirm}>
         {loading ? (
           <>
             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -146,7 +132,7 @@ export default function ResetPasswordPage() {
         )}
       </Button>
       <p className="text-center text-sm">
-        <Link to="/login" className="text-muted-foreground hover:text-foreground">
+        <Link to="/login" className="text-muted-foreground hover:text-foreground coarse:inline-flex coarse:min-h-11 coarse:items-center">
           {t("auth.backToLogin")}
         </Link>
       </p>

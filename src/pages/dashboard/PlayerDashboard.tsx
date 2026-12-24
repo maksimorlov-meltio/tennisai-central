@@ -5,8 +5,10 @@ import { StatCard } from "@/components/dashboard/StatCard";
 import { GetStartedCard } from "@/components/dashboard/GetStartedCard";
 import { hasCoachCounterpart, isProfileComplete, playerItems } from "@/components/dashboard/firstRunItems";
 import { IncomingRequestsCard } from "@/components/dashboard/IncomingRequestsCard";
+import { SeasonCosts } from "@/components/finance/SeasonCosts";
 import { StatisticsSummaryCard } from "@/components/dashboard/StatisticsSummaryCard";
 import { SessionCheckInNudge } from "@/components/dashboard/SessionCheckInNudge";
+import { FocusCard } from "@/components/focus/FocusCard";
 import { NextTournamentCard } from "@/components/tournaments/NextTournamentCard";
 import { statCardClass, statLinkClass } from "@/components/dashboard/statLinkStyles";
 import { StatusBadge, ErrorState } from "@/components/ui/shared";
@@ -51,7 +53,7 @@ const eventTypeColor: Record<string, string> = {
 };
 
 export default function PlayerDashboard() {
-  const { t, formatCurrency } = useT();
+  const { t } = useT();
   const { user } = useAuth();
   // Incoming pending requests are rendered by <IncomingRequestsCard />, which
   // reads the same store and hides itself when the inbox is empty.
@@ -81,16 +83,6 @@ export default function PlayerDashboard() {
   // Archived notifications are filed away: not in this list, not in the count.
   const inbox = notifications.filter(inInbox);
   const unreadNotifications = inbox.filter((n) => !n.read);
-  const finance = {
-    totalTraining: financeSummary?.totalTraining ?? 0,
-    totalTravel: financeSummary?.totalTravel ?? 0,
-    totalTournament: financeSummary?.totalTournament ?? 0,
-    totalEquipment: financeSummary?.totalEquipment ?? 0,
-    // The account's own currency. USD only as the last resort, so an amount is
-    // never silently relabelled as dollars when the summary says otherwise.
-    currency: financeSummary?.currency ?? "USD",
-  };
-
   // First-run checklist. Every tick comes from data already on this page —
   // nothing is assumed done. Builders live in firstRunItems.ts.
   const getStartedItems = playerItems(t, {
@@ -158,6 +150,9 @@ export default function PlayerDashboard() {
       </div>
 
       {/* Calendar + Tournaments row */}
+      {/* What to work on: worked out by rules from what the player logged. */}
+      <FocusCard playerId={uid} />
+
       <div className="grid gap-6 lg:grid-cols-2">
         <DashboardCard
           title={t("dashboard.player.schedule.title")}
@@ -240,27 +235,7 @@ export default function PlayerDashboard() {
             </Button>
           }
         >
-          <div className="space-y-3">
-            {[
-              { label: t("dashboard.common.financeTraining"), amount: finance.totalTraining },
-              { label: t("dashboard.common.financeTravel"), amount: finance.totalTravel },
-              { label: t("dashboard.common.financeTournaments"), amount: finance.totalTournament },
-              { label: t("dashboard.common.financeEquipment"), amount: finance.totalEquipment },
-            ].map((item) => (
-              <div key={item.label} className="flex items-center justify-between">
-                <p className="text-sm text-muted-foreground">{item.label}</p>
-                <p className="text-sm font-semibold text-foreground">{formatCurrency(item.amount, finance.currency)}</p>
-              </div>
-            ))}
-            <div className="border-t border-border pt-2">
-              <div className="flex items-center justify-between">
-                <p className="text-sm font-medium text-foreground">{t("dashboard.common.financeTotal")}</p>
-                <p className="text-sm font-bold text-foreground">
-                  {formatCurrency(finance.totalTraining + finance.totalTravel + finance.totalTournament + finance.totalEquipment, finance.currency)}
-                </p>
-              </div>
-            </div>
-          </div>
+          <SeasonCosts summary={financeSummary} />
         </DashboardCard>
 
         <DashboardCard

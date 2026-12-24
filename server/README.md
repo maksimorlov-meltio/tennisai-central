@@ -41,7 +41,7 @@ npm test                       # vitest (jwt unit tests)
 ## Security hardening (production)
 - **`JWT_SECRET` is mandatory** and must be ≥ 32 chars in production — the process
   refuses to boot with a missing/default/short secret when `NODE_ENV=production`.
-- Auth endpoints are **rate-limited** (30 req / 15 min / IP).
+- Sign-in, sign-up, mail and one-time-link endpoints are **rate-limited** (the table is in `src/rateLimits.ts`).
 - **helmet** sets security headers; **CORS** is locked to `APP_URL`.
 - JSON body limit 1 MB; all input validated with **zod**; a global error handler
   never leaks internals (generic 500 in production).

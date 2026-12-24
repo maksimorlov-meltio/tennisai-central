@@ -125,7 +125,7 @@
           "description": "Una conexión le vincula con la cuenta de su hijo o hija para seguir su agenda y sus gastos. Envíe una solicitud con su ID público o apruebe la que le haya enviado."
         },
         "admin": {
-          "description": "Las relaciones activas entre jugadores, entrenadores y familias se listan aquí a medida que se aprueban."
+          "description": "Aquí aparecen las conexiones que apruebe o envíe."
         },
         "action": "Nueva solicitud"
       },
@@ -201,7 +201,7 @@
     },
     "stats": {
       "title": "Todavía no hay datos de partidos",
-      "description": "Registra un partido y aquí aparecerán tu porcentaje de victorias, el desglose por superficie, los porcentajes de saque y resto, tu forma reciente y la tendencia, todo calculado a partir de lo que introduces.",
+      "description": "Registra un partido y aquí empieza tu balance: partidos, sets y juegos ganados, tus resultados por superficie y lo que más falló.",
       "action": "Registra tu primer partido"
     },
     "teams": {
@@ -337,12 +337,38 @@
   },
   "nav": {
     "trainings": {
-      "unreviewedBadge": "{count}",
       "unreviewedAria": "{count, plural, one {# sesión pendiente de revisión} other {# sesiones pendientes de revisión}}"
     },
     "notifications": {
-      "unreadBadge": "{count}",
       "unreadAria": "{count, plural, one {# notificación sin leer} other {# notificaciones sin leer}}"
+    },
+    "tabs": {
+      "aria": "Principal",
+      "sectionAria": "Páginas relacionadas",
+      "home": "Inicio",
+      "training": "Entrenos",
+      "matches": "Partidos",
+      "gear": "Material",
+      "players": "Jugadores",
+      "calendar": "Agenda",
+      "child": "Mi hijo",
+      "tournaments": "Torneos",
+      "academy": "Academia",
+      "connections": "Contactos",
+      "more": "Más",
+      "log": "Anotar",
+      "logAria": "Anotar algo (acciones rápidas)"
+    },
+    "groups": {
+      "matches": "Partidos",
+      "training": "Entrenamiento",
+      "season": "Temporada",
+      "people": "Personas",
+      "players": "Jugadores",
+      "child": "Familia",
+      "academy": "Academia",
+      "system": "Sistema",
+      "account": "Cuenta"
     }
   },
   "tournaments": {
@@ -421,6 +447,7 @@
         "working": "Analizando…",
         "playerLabel": "Preparar a",
         "reason": {
+          "coachOnly": "La preparación redactada por IA pasa primero por tu entrenador. Pídele que la genere.",
           "aiOff": "El análisis con IA no está activado en este servidor. Las condiciones de arriba no se ven afectadas.",
           "noWeather": "Hacen falta datos meteorológicos antes de poder analizar nada.",
           "noPlayer": "Añade primero un jugador a este torneo: la preparación se escribe para un jugador concreto.",
@@ -721,26 +748,6 @@
       "workOnOne": "A trabajar: {tag} — lo más mencionado.",
       "split": "{player} del jugador · {coach} del entrenador"
     },
-    "recurring": {
-      "title": "Lo que se repite",
-      "description": "De {count, plural, one {el último partido} other {los últimos # partidos}} con notas",
-      "recurringLabel": "Se repite:",
-      "recurringNone": "nada todavía: ninguna etiqueta en 3 de los últimos 5 partidos.",
-      "fadingLabel": "Ya no aparece:",
-      "freshLabel": "Nuevo esta vez:",
-      "nextStep": "Siguiente: trabajar {tag}",
-      "buildSession": "Crear sesión",
-      "confidence": {
-        "low": "Es pronto: menos de 3 partidos con notas, así que aún no hay patrón.",
-        "medium": "Basado en {count} partidos con notas.",
-        "high": "Sólido: basado en {count} partidos con notas."
-      },
-      "notedBy": "anotado por {who}",
-      "whoPlayer": "el jugador",
-      "whoCoach": "el entrenador",
-      "whoBoth": "jugador y entrenador",
-      "empty": "Aún no hay notas. Tras el próximo partido, toca qué falló y el patrón aparecerá aquí."
-    },
     "coach": {
       "recentMatches": "Partidos recientes",
       "noMatches": "Este jugador aún no tiene partidos registrados."
@@ -748,100 +755,100 @@
   },
   "landing": {
     "hero": {
-      "title": "Lleva la temporada como un sistema.",
-      "subtitle": "Tennis AI reúne en un solo sitio la temporada entre entrenador y jugador: entrenamientos programados, sesiones planificadas, torneos elegidos y material registrado. Pensado para entrenadores, jugadores y los padres que conducen hasta el club.",
+      "eyebrow": "Para jugadores, entrenadores, padres y academias",
+      "title": "Toda la temporada, en una sola pista.",
+      "subtitle": "Registra un entrenamiento, un partido o un encordado en pocos toques. Entrenador, padres y academia ven cada uno lo que les corresponde.",
       "ctaPrimary": "Empezar",
-      "ctaSecondary": "Mira cómo funciona"
+      "ctaSecondary": "Iniciar sesión"
     },
-    "capabilities": {
+    "roles": {
+      "eyebrow": "Para quién es",
+      "title": "Cuatro personas, una temporada.",
+      "player": {
+        "title": "Jugador",
+        "desc": "Tu semana y tu propio historial.",
+        "point1": "Registro rápido de sesiones, partidos, encordados y gastos",
+        "point2": "Tus resultados a lo largo del tiempo, mes a mes",
+        "point3": "Consejo de tensión de cuerdas para el torneo que elijas"
+      },
+      "coach": {
+        "title": "Entrenador",
+        "desc": "Todos tus jugadores sin perseguir mensajes.",
+        "point1": "Una ficha por jugador: sesiones, partidos, raquetas y gastos",
+        "point2": "Equipos con asistencia y actividad de los últimos 28 días",
+        "point3": "Un creador de sesiones que parte del objetivo que marcas"
+      },
+      "parent": {
+        "title": "Padre o madre",
+        "desc": "La semana de tu hijo o hija, solo lectura.",
+        "point1": "Entrenamientos y los próximos siete días",
+        "point2": "Resultados de los partidos según se registran",
+        "point3": "Torneos en los que está inscrito"
+      },
+      "academy": {
+        "title": "Academia",
+        "desc": "Regístrate como entrenador y crea tu academia.",
+        "point1": "Invita a tus entrenadores y jugadores",
+        "point2": "Asigna cada jugador a un entrenador",
+        "point3": "Sesiones y horas de cada entrenador"
+      }
+    },
+    "features": {
+      "eyebrow": "Qué incluye",
+      "title": "Pensado para lo que haces cada semana.",
+      "log": {
+        "title": "Registrar en pocos toques",
+        "desc": "Valora una sesión, anota un resultado o un encordado. Cada vez que guardas, te dice qué ha cambiado."
+      },
       "calendar": {
-        "title": "Un calendario para toda la temporada",
-        "desc": "Entrenamientos, partidos e inscripciones en torneos en un único calendario por colores: la misma vista para entrenador, jugador y padre o madre."
-      },
-      "sessions": {
-        "title": "Constructor de sesiones",
-        "desc": "Define el foco y recibe una sesión de entrenamiento estructurada de la que partir: el entrenador la ajusta, nunca empieza de cero."
-      },
-      "kit": {
-        "title": "Registro de material",
-        "desc": "Cada jugador mantiene su lista de raquetas, cordajes y zapatillas: marca, modelo, estado y fecha de compra."
+        "title": "Un calendario de temporada",
+        "desc": "Entrenamientos, partidos e inscripciones a torneos juntos, con colores."
       },
       "tournaments": {
         "title": "Torneos",
-        "desc": "Busca torneos por superficie, nivel y ubicación, y mantén las inscripciones en el calendario compartido."
+        "desc": "Busca por superficie, nivel y lugar, y ten tus inscripciones en el calendario."
+      },
+      "strings": {
+        "title": "Cuerdas según la sede",
+        "desc": "Un consejo de tensión que tiene en cuenta la superficie y el aire de ese torneo."
       }
     },
     "how": {
       "eyebrow": "Cómo funciona",
       "step1": {
         "n": "01",
-        "lead": "Conecta al grupo.",
-        "desc": "Entrenadores, jugadores y padres entran en un mismo espacio y conectan sus cuentas."
+        "lead": "Regístrate.",
+        "desc": "Elige jugador, entrenador o padre."
       },
       "step2": {
         "n": "02",
-        "lead": "Deja que lo construya.",
-        "desc": "Define el foco de una sesión y el constructor arma un plan estructurado que el entrenador afina."
+        "lead": "Conecta.",
+        "desc": "Envía una solicitud y la otra parte la acepta. Nadie ve tus datos sin ese vínculo."
       },
       "step3": {
         "n": "03",
-        "lead": "Juega los torneos adecuados.",
-        "desc": "Las inscripciones en torneos y las sesiones de entrenamiento viven en un mismo calendario, así que toda la temporada se ve de una vez."
+        "lead": "Ve registrando.",
+        "desc": "El calendario, la ficha del jugador y la evolución se llenan con lo que anotas."
       }
     },
-    "differentiators": {
-      "eyebrow": "Tres cosas que hicimos distinto",
-      "intro": "Las capturas de abajo son de la aplicación en marcha con datos de demostración: no son maquetas.",
-      "feeds": {
-        "title": "Cada torneo dice de dónde salió",
-        "desc": "Cada fila importada de una fuente federativa lleva una etiqueta con el nombre de esa fuente y la fecha en que confirmó el evento por última vez: UTR events en los datos de la prueba, e ITF Juniors donde una instalación lo active. Si una fuente deja de actualizarse en silencio, se ve en la tarjeta en vez de quedar oculto.",
-        "alt": "El listado de torneos filtrado por España: tres tarjetas de eventos, cada una con una etiqueta que dice «via UTR · checked 7 minutes ago», sobre una línea que explica que cada etiqueta nombra la fuente que listó el evento."
-      },
-      "prep": {
-        "title": "Las condiciones antes que el cuadro",
-        "desc": "Superficie, altitud, pista cubierta o descubierta y el tiempo previsto aparecen junto al evento, y cada dato lleva escrito cómo se obtuvo: una media de cinco años nunca se disfraza de pronóstico. La preparación escrita del partido es un extra opcional que solo funciona si quien aloja el servidor configura un proveedor de IA; si no hay ninguno, la aplicación lo dice en lugar de inventar.",
-        "alt": "El panel de condiciones de un torneo: superficie, altitud y tiempo previsto, con una etiqueta en cada dato que indica cómo se obtuvo, y una sección de preparación del partido que informa de que no hay ningún proveedor de IA configurado."
-      },
-      "guardian": {
-        "title": "La cuenta de un menor espera a su tutor",
-        "desc": "El registro pide la fecha de nacimiento. Por debajo de la edad de consentimiento digital configurada en la instalación —16 años por defecto, ajustable porque el artículo 8 del RGPD deja la edad a cada Estado miembro— la cuenta se crea pero queda inactiva hasta que un padre, madre o tutor la aprueba desde un correo.",
-        "alt": "El formulario de registro de un menor: una fecha de nacimiento por debajo del umbral muestra un campo para el correo del tutor y un aviso de que la cuenta seguirá inactiva hasta que el tutor la apruebe."
-      }
-    },
-    "roles": {
-      "eyebrow": "Para quién es",
-      "player": {
-        "title": "Jugador",
-        "desc": "Consulta tu semana, registra un partido con los sets y lo que falló en él, y guarda cada raqueta, cordaje y par de zapatillas en una sola lista."
-      },
-      "coach": {
-        "title": "Entrenador",
-        "desc": "Construye una sesión a partir de un foco, revísala después con lo trabajado y lo siguiente, y filtra el calendario por un jugador o un equipo."
-      },
-      "parent": {
-        "title": "Padre o madre",
-        "desc": "Siga la semana, los entrenamientos, los resultados y los torneos de su hijo o hija, en modo de solo lectura, una vez vinculadas las dos cuentas."
-      }
+    "juniors": {
+      "eyebrow": "Juveniles",
+      "title": "Pensado para menores de 18.",
+      "consent": "Por debajo de la edad de consentimiento digital, 16 por defecto, la cuenta queda bloqueada hasta que un padre, madre o tutor la aprueba desde un correo.",
+      "money": "Un entrenador puede ver los gastos de un jugador. Los ingresos nunca se le muestran."
     },
     "access": {
       "eyebrow": "Acceso",
-      "title": "Por ahora, una prueba inicial gratuita.",
-      "desc": "Tennis AI se está probando con un grupo pequeño de entrenadores, jugadores y padres. Todavía no hay plan de pago: regístrate y te conectamos.",
-      "cta": "Empezar"
+      "title": "Una prueba inicial gratuita.",
+      "desc": "Tennis AI se está probando con un grupo pequeño. No hay plan de pago.",
+      "cta": "Crea tu cuenta"
     },
     "demo": {
-      "eyebrow": "Pide una demo",
-      "title": "¿Prefieres que te lo enseñemos?",
-      "desc": "Escríbenos y te enseñamos la aplicación en una llamada. Detrás de este botón no hay ningún formulario ni ninguna secuencia automática: abre tu programa de correo con el asunto ya puesto.",
+      "desc": "¿Prefieres que te lo enseñemos antes? El botón abre tu correo con el asunto ya escrito.",
       "cta": "Escríbenos para una demo",
       "subject": "Tennis AI — solicitud de demo",
       "addressLabel": "Dirección:",
-      "addressPending": "Esta versión de prueba no lleva configurada una dirección para demos, así que el botón de abajo es un marcador de posición hasta que se rellene."
-    },
-    "closing": {
-      "title": "Sal a la pista con la temporada ya resuelta.",
-      "cta": "Empezar",
-      "signIn": "¿Ya usas Tennis AI? Inicia sesión"
+      "addressPending": "Esta versión de prueba aún no tiene dirección para demos, así que el botón de demo es provisional."
     },
     "footer": {
       "copyright": "© {year} Tennis AI",
@@ -1212,7 +1219,6 @@
       "academy": "Academia",
       "adminAlerts": "Alertas del sistema",
       "collapse": "Ocultar menú",
-      "close": "Cerrar menú",
       "expand": "Mostrar menú",
       "menu": "Menú"
     },
@@ -1245,10 +1251,6 @@
       "unreadCount": "{count} sin leer",
       "finance": "Finanzas",
       "financeDescription": "Desglose de gastos de la temporada",
-      "financeTraining": "Entrenamiento",
-      "financeTravel": "Viajes",
-      "financeTournaments": "Torneos",
-      "financeEquipment": "Material",
       "financeTotal": "Total",
       "playerTournamentsTitle": "Torneos del jugador"
     },
@@ -1357,9 +1359,7 @@
       "finance": {
         "title": "Finanzas del jugador",
         "emptyTitle": "Sin jugadores conectados",
-        "emptyDescription": "Conecte con un jugador para ver el desglose de gastos de su temporada.",
-        "selectPrompt": "Seleccione un jugador conectado en la página de Finanzas para ver su desglose de gastos.",
-        "open": "Abrir Finanzas"
+        "emptyDescription": "Conecte con un jugador para ver el desglose de gastos de su temporada."
       }
     },
     "admin": {
@@ -1699,12 +1699,12 @@
       "decline": "Si la rechazas, no podrá volver a pedírtelo durante al menos 90 días. Tú sí puedes enviarle una solicitud."
     },
     "title": "Conexiones y solicitudes",
-    "adminTitle": "Gestión de relaciones",
+    "adminTitle": "Sus conexiones",
     "subtitle": {
       "player": "Acepta o rechaza las solicitudes de conexión de entrenadores y familiares.",
       "coach": "Envía solicitudes a jugadores y gestiona tus conexiones activas.",
       "observer": "Solicite acceso para seguir el progreso de un jugador.",
-      "admin": "Consulte todos los registros de relaciones de la plataforma."
+      "admin": "Muestra las conexiones de su propia cuenta. Los vínculos de la academia entre entrenadores y jugadores están en la página Academia."
     },
     "newRequest": "Nueva solicitud",
     "searchPlaceholder": "Buscar por nombre…",
@@ -1790,6 +1790,18 @@
       "relationshipNotFound": "No encontramos la conexión.",
       "notActive": "Solo se pueden revocar las conexiones activas.",
       "notYours": "No formas parte de esta conexión."
+    },
+    "myId": {
+      "title": "Tu ID",
+      "copy": "Copiar ID",
+      "copied": "Copiado",
+      "copyFailed": "No se pudo copiar. Mantén pulsado el ID para seleccionarlo.",
+      "hint": {
+        "player": "Dáselo a tu entrenador o a tu familia para que te envíen una solicitud de conexión.",
+        "coach": "Dáselo a un jugador para que te envíe una solicitud de conexión.",
+        "observer": "Dáselo a tu hijo o hija para que te envíe una solicitud de conexión.",
+        "admin": "Identifica tu cuenta."
+      }
     }
   },
   "admin": {
@@ -2283,8 +2295,7 @@
       "noneAction": "Ir a Conexiones"
     },
     "noAccess": {
-      "title": "Sin acceso a las finanzas de este jugador",
-      "description": "El jugador decide quién ve su dinero. Pídale que le dé acceso desde su página de Finanzas."
+      "title": "Sin acceso a las finanzas de este jugador"
     },
     "coach": {
       "subtitle": "Coste por torneo y por hora de entrenamiento de tus jugadores.",
@@ -2677,31 +2688,15 @@
     "computedFrom": "Calculadas a partir de {sample} que has registrado",
     "computedFromRange": "Calculadas a partir de {sample} que has registrado ({from} – {to}).",
     "overview": "Resumen de tu rendimiento en la temporada.",
-    "headline": {
-      "matchesPlayed": "Partidos jugados",
-      "allWithResult": "todos con resultado registrado",
-      "someWithResult": "{count} con resultado registrado",
-      "winRate": "Porcentaje de victorias (todos)",
-      "fromWithResult": "de {sample} con resultado",
-      "noResults": "todavía sin victorias ni derrotas registradas",
-      "winLoss": "Victorias – derrotas (todos)",
-      "winsLosses": "victorias – derrotas"
-    },
     "cards": {
       "bySurface": "Por superficie",
-      "bySurfaceDescription": "Porcentaje de victorias por tipo de pista — solo las superficies en las que has jugado · todos los partidos",
-      "recentForm": "Estado de forma",
-      "recentFormDescription": "Primero los más recientes · {sample}",
       "serve": "Saque",
-      "serveDescription": "Acumulado de los datos de saque que has introducido · todos los partidos",
       "returnRally": "Resto y peloteo",
-      "returnRallyDescription": "Acumulado de los datos de resto y peloteo que has introducido · todos los partidos",
       "recentMatches": "Partidos recientes",
       "recentMatchesDescription": "Abre un partido para ver los porcentajes calculados con sus propios datos",
       "viewAll": "Ver todos",
       "noMatches": "No hay partidos que mostrar.",
-      "byRacquet": "Por raqueta y tensión",
-      "byRacquetDescription": "Porcentaje de victorias por raqueta y tensión del cordaje · solo partidos con raqueta indicada · todos los partidos"
+      "byRacquet": "Por raqueta y tensión"
     },
     "metric": {
       "firstServeIn": "Primer saque dentro",
@@ -2717,20 +2712,12 @@
       "winnerToUnforced": "Ganadores : errores no forzados",
       "netPointsWon": "Puntos ganados en la red"
     },
-    "surfaces": {
-      "noResult": "sin resultado registrado",
-      "none": "Todavía no hay superficies registradas."
-    },
     "form": {
       "resultNotRecorded": "Resultado sin registrar",
       "win": "V",
-      "loss": "D",
-      "nothingLogged": "No hay nada registrado en esta ventana.",
-      "noWinRate": "Ninguno de estos partidos tiene victoria o derrota registrada, así que no hay porcentaje para esta ventana.",
-      "summary": "{record} · {rate} de victorias en esta ventana."
+      "loss": "D"
     },
     "racquets": {
-      "none": "Ningún partido tiene raqueta registrada todavía. Elige una al registrar un partido.",
       "untagged": "{count, plural, one {# partido sin} other {# partidos sin}} raqueta registrada.",
       "unknownTension": "tensión desconocida",
       "firstServe": "Primer saque dentro",
@@ -3346,7 +3333,6 @@
       "done": {
         "waiting": "Esperando a tu madre, padre o tutor legal",
         "checkEmail": "Revisa tu correo",
-        "default": "¡Cuenta creada! Revisa tu correo para confirmarla.",
         "resend": "¿No te ha llegado? Envíalo otra vez"
       },
       "errors": {
@@ -3417,7 +3403,7 @@
       "errorTitle": "Este enlace no ha funcionado",
       "errorDefault": "Este enlace de aprobación no es válido o ha caducado.",
       "noToken": "Esta página necesita el enlace de aprobación del correo que le enviamos.",
-      "errorHelp": "Los enlaces de aprobación caducan a los 30 días y solo se pueden usar una vez. Si ya ha aprobado esta cuenta, no hace falta nada más. Si no, pida al entrenador de su hijo o hija —o a quien le haya configurado TennisAI— que le envíe un enlace nuevo.",
+      "errorHelp": "Los enlaces de aprobación caducan a los 30 días y solo se pueden usar una vez. Si ya ha aprobado esta cuenta, no hace falta nada más. Si no, todavía no se puede enviar un enlace nuevo desde la aplicación: pida al entrenador de su hijo o hija que contacte con quien gestiona TennisAI.",
       "title": "Apruebe la cuenta de su hijo o hija",
       "subtitle": "Su hijo o hija indicó su dirección como la de su madre, padre o tutor legal al registrarse en TennisAI. La cuenta está bloqueada hasta que usted la apruebe.",
       "agreeingTitle": "Qué está autorizando",
@@ -4187,14 +4173,11 @@
     "tooFew": "{from} · muy pocos para un porcentaje",
     "none": "Nada introducido",
     "quarter": "{from} – {to}",
-    "notEnough": "Todavía no hay suficientes partidos",
-    "soFar": "Por ahora hay datos de {sample}. Cada partido que registres suma.",
     "ruleResults": "Un porcentaje necesita {results} partidos con resultado en el periodo. Una tendencia necesita {buckets} periodos así.",
     "ruleGames": "Un porcentaje necesita {matches} partidos y {points} juegos en el periodo. Una tendencia necesita {buckets} periodos así. Los super tie-breaks no cuentan como juegos.",
     "rulePoints": "Un porcentaje necesita {matches} partidos y {points} puntos contados en el periodo. Una tendencia necesita {buckets} periodos así.",
-    "notCounted": "Sin introducir todavía: {list}.",
-    "countsTitle": "¿Quieres datos de saque y resto?",
-    "countsBody": "Abre un partido en Partidos y añade lo que sepas, como los primeros saques dentro o las dobles faltas. Es opcional."
+    "notCounted": "Sin contar todavía: {list}. Edita un partido para añadirlos.",
+    "progress": "Listos {done} de los {needed} periodos que necesita una tendencia."
   },
   "checkIn": {
     "menu": {
@@ -4219,5 +4202,253 @@
   "sessionFeedback": {
     "unsigned": "Sin firmar",
     "unnamedPlayer": "Un jugador"
+  },
+  "focus": {
+    "card": {
+      "title": "En qué trabajar",
+      "error": "No se pudo cargar.",
+      "tooLittle": "Aún no hay suficientes datos para decir algo fiable.",
+      "nothing": "No destaca nada en lo que has registrado.",
+      "logNext": "Registra a continuación",
+      "early": "Indicio temprano, con pocos datos.",
+      "how": "Calculado con reglas fijas a partir de lo que tú y tu entrenador registrasteis. No es IA."
+    },
+    "racket": "Raqueta",
+    "tournamentIn": "Próximo torneo en {days, plural, one {# día} other {# días}}.",
+    "confidence": {
+      "low": "Fiabilidad: baja",
+      "medium": "Fiabilidad: media",
+      "high": "Fiabilidad: alta"
+    },
+    "player": {
+      "items": {
+        "repeated_issue": {
+          "title": "{tag} se repite",
+          "evidence": "{tag} se marcó en {tagged} de tus últimas {of} derrotas.",
+          "next": "Puedes preguntar a tu entrenador cómo trabajarlo."
+        },
+        "deciding_sets_lost": {
+          "title": "Sets decisivos",
+          "evidence": "Perdiste {lost} de tus últimos {of} partidos que llegaron a un set decisivo.",
+          "next": "Puedes pedir practicar situaciones de set decisivo."
+        },
+        "low_energy": {
+          "title": "Cansancio últimamente",
+          "evidence": "En {low} de tus últimas {of} valoraciones indicaste poca energía, «Acabé sin energía» o «Demasiado difícil».",
+          "next": "Díselo a tu entrenador para que pueda tenerlo en cuenta."
+        },
+        "session_unclear": {
+          "title": "Algo que repasar",
+          "evidence": "En {count} de tus últimas {of} valoraciones elegiste «No lo tenía claro» o «Necesito practicar más».",
+          "next": "Está bien pedir a tu entrenador que lo explique otra vez."
+        },
+        "missed_sessions": {
+          "title": "Sesiones",
+          "evidence": "{absent} de {of} sesiones registradas.",
+          "next": ""
+        },
+        "restring_due": {
+          "title": "Revisa tu cordaje",
+          "evidence": "{racket}: {hours} h jugadas. Tus cordajes anteriores duraron unas {dueAt} h.",
+          "next": "Míralo y decide si toca encordar."
+        },
+        "session_gap": {
+          "title": "Última sesión",
+          "evidence": "{days, plural, one {# día} other {# días}} desde la última sesión registrada.",
+          "next": "Si has entrenado desde entonces, tu entrenador puede añadirlo."
+        }
+      },
+      "missing": {
+        "match_results": "Resultados de partidos. Llevas {have}; hacen falta tres para ver un patrón.",
+        "loss_tags": "Qué falló: {untagged} de tus últimas {of} derrotas no tienen etiqueta.",
+        "checkins": "Cómo fueron las sesiones: respondiste {done} de las últimas {of}.",
+        "sessions": "Todavía no hay ninguna sesión registrada.",
+        "string_hours": "Horas de uso del cordaje y cuándo se rompió o perdió tensión.",
+        "tournament": "Tu próximo torneo."
+      }
+    },
+    "coach": {
+      "items": {
+        "repeated_issue": {
+          "title": "{tag}: se repite",
+          "evidence": "{tag} marcado en {tagged} de las últimas {of} derrotas."
+        },
+        "deciding_sets_lost": {
+          "title": "Sets decisivos",
+          "evidence": "Perdidos {lost} de los últimos {of} partidos con set decisivo."
+        },
+        "low_energy": {
+          "title": "Poca energía",
+          "evidence": "Poca energía, «Acabé sin energía» o «Demasiado difícil» en {low} de las últimas {of} valoraciones de tus sesiones."
+        },
+        "session_unclear": {
+          "title": "Pide repasar",
+          "evidence": "«No lo tenía claro» o «Necesito practicar más» en {count} de las últimas {of} valoraciones de tus sesiones."
+        },
+        "missed_sessions": {
+          "title": "Sesiones perdidas",
+          "evidence": "Ausente en {absent} de las últimas {of} sesiones en las que pasaste lista (sin contar las justificadas)."
+        },
+        "restring_due": {
+          "title": "Toca encordar",
+          "evidence": "{racket}: {hours} h de uso, {over} h más de las {dueAt} h que duraron los anteriores (según {jobs} cordajes terminados)."
+        },
+        "session_gap": {
+          "title": "Sin sesiones recientes",
+          "evidence": "{days, plural, one {# día} other {# días}} desde la última sesión registrada."
+        }
+      },
+      "missing": {
+        "match_results": "Resultados: {have} en los últimos 180 días; hacen falta tres.",
+        "loss_tags": "{untagged} de las últimas {of} derrotas no tienen etiqueta.",
+        "checkins": "Valoraciones: {done} de tus últimas {of} sesiones.",
+        "sessions": "Ninguna sesión registrada en los últimos 120 días.",
+        "string_hours": "Faltan horas o cordajes terminados para calcular cuándo encordar.",
+        "tournament": "No hay ningún torneo próximo."
+      }
+    },
+    "briefing": {
+      "title": "Informe",
+      "description": "En qué trabajar, según reglas fijas sobre los datos registrados.",
+      "error": "No se pudo cargar el informe.",
+      "tooLittle": "Aún no hay datos suficientes de {name}.",
+      "nothing": "No destaca nada en los datos recientes de {name}.",
+      "totals": "Últimos 180 días: {wins} ganados, {losses} perdidos.",
+      "how": "Reglas, no IA.",
+      "since": "Desde tu última sesión",
+      "noSession": "No has tenido sesiones con este jugador en los últimos 120 días.",
+      "sinceDate": "Sesión del {date}.",
+      "sinceMatches": "Partidos registrados desde entonces: {logged} ({wins} ganados, {losses} perdidos).",
+      "sinceTags": "Etiquetas desde entonces: {tags}",
+      "sinceCheckIn": "Valoración de esa sesión",
+      "sinceNoCheckIn": "Sin valoración de esa sesión.",
+      "sinceRestrings": "Encordados desde entonces: {count}",
+      "notLogged": "Sin registrar"
+    },
+    "ai": {
+      "off": "Los informes redactados no están activados en este servidor. Todo lo demás funciona sin ellos.",
+      "write": "Redactar con IA",
+      "writing": "Redactando…",
+      "used": "{used} de {limit} usados hoy.",
+      "tooLittle": "Muy pocos datos para redactar.",
+      "monthly": "Se agotó el cupo de IA de este mes.",
+      "daily": "Se alcanzó el límite de hoy.",
+      "cooldown": "Disponible de nuevo para este jugador en {minutes} min.",
+      "refused": "Se alcanzó el límite. Inténtalo más tarde.",
+      "unreadable": "La IA devolvió una respuesta ilegible. No se ha redactado nada.",
+      "failed": "No se pudo redactar el informe.",
+      "label": "Redactado por IA: compruébalo con los datos",
+      "copyOne": "Copiar sugerencia {n}",
+      "copyAll": "Copiar todo",
+      "copied": "Copiado.",
+      "copyFailed": "No se pudo copiar. Selecciona el texto.",
+      "notSaved": "No se guarda ni se envía al jugador. Copia lo que apruebes en tus notas de sesión antes de salir de esta página."
+    }
+  },
+  "statsRecord": {
+    "title": "Tu balance",
+    "outOf": "{won} de {total}",
+    "wonOf": "{won} de {total} ganados",
+    "matchesWon": "Partidos ganados",
+    "setsWon": "Sets ganados",
+    "gamesWon": "Juegos ganados",
+    "lastResults": "Últimos resultados, primero el más reciente",
+    "tieBreaks": "Tie-breaks",
+    "decidingSets": "Sets decisivos",
+    "nonePlayed": "ninguno",
+    "noClose": "Todavía no hay tie-breaks ni sets decisivos.",
+    "fromScore": "{count, plural, one {# resultado leído} other {# resultados leídos}} del marcador, porque nadie eligió victoria o derrota.",
+    "fromScoreShort": "según el marcador",
+    "missing": "{count, plural, one {# partido no tiene} other {# partidos no tienen}} resultado: el marcador no dice quién ganó.",
+    "noResult": "{sample}, sin resultado",
+    "opponents": "Rivales",
+    "lastPlayed": "Último partido: {date}",
+    "counted": "Solo lo que se contó, con los partidos de los que sale",
+    "noCounts": "No se introdujeron datos de saque ni de peloteo en este partido.",
+    "form": {
+      "unfinished": "Se rellena solo cuando el marcador está terminado. Si el partido se paró antes, pon el último set tal como quedó.",
+      "fromScore": "Leído del marcador. Cámbialo si el partido terminó de otra forma. Si se paró antes, añade el set sin terminar tal como quedó."
+    },
+    "quick": {
+      "title": "¿Recuerdas tus aces y dobles faltas?",
+      "hint": "Opcional. Deja la raya si no los contaste.",
+      "less": "{label}: uno menos",
+      "more": "{label}: uno más",
+      "failed": "Ese dato no se guardó. El partido sí está guardado. Inténtalo de nuevo."
+    },
+    "next": {
+      "title": "Qué añade más aquí",
+      "winRate": "{count, plural, one {# partido más} other {# partidos más}} con resultado para tener un porcentaje de victorias.",
+      "serve": "Aces y dobles faltas: tócalos justo después de guardar tu próximo marcador.",
+      "points": "Porcentajes de primer saque y de resto: pide a alguien que cuente un partido desde fuera, luego edita ese partido y añade los datos.",
+      "racket": "Resultados por raqueta y tensión: elige la raqueta al editar un partido.",
+      "result": "{count, plural, one {# partido sigue} other {# partidos siguen}} sin resultado: edítalo y elige victoria o derrota.",
+      "open": "Abrir Partidos"
+    },
+    "issues": {
+      "title": "Lo que más ha fallado últimamente",
+      "description": "Etiquetas que el jugador y el entrenador añadieron tras los partidos",
+      "empty": "Todavía no hay etiquetas. Después de guardar un partido, toca lo que hay que trabajar y se contará aquí.",
+      "emptyCoach": "Todavía no hay etiquetas. Abre un partido y toca lo que falló. Podéis añadirlas tú y el jugador.",
+      "inMatches": "{count} de {total}",
+      "lost": "{count, plural, one {# de ellos perdido} other {# de ellos perdidos}}",
+      "mark": {
+        "recurring": "se repite",
+        "fading": "no aparece en los 2 últimos partidos",
+        "fresh": "nuevo en el último partido"
+      },
+      "sample": "Contado sobre los partidos con etiqueta: {tagged} de los últimos {total}.",
+      "build": "Crear una sesión: {tag}"
+    }
+  },
+  "accountStatus": {
+    "restore": {
+      "title": "No hemos podido comprobar tu sesión",
+      "offline": "Parece que no hay conexión con el servidor.",
+      "busy": "El servidor está recibiendo muchas peticiones desde tu red.",
+      "server": "El servidor ha tenido un problema al responder.",
+      "kept": "Tu sesión no se ha cerrado. Seguiremos intentándolo.",
+      "retry": "Intentar ahora",
+      "signOut": "Cerrar sesión"
+    },
+    "error": {
+      "too_many_attempts": "Demasiados intentos desde esta red. Espera unos minutos y vuelve a probar.",
+      "signup_mail_unavailable": "Todavía no se pueden crear cuentas en este servidor, porque no puede enviar el correo de verificación. No se ha guardado nada. Pregunta a tu entrenador.",
+      "guardian_mail_unavailable": "¿Tienes menos de {age} años? En este servidor todavía no se pueden crear cuentas para menores de {age}, porque no puede enviar el correo de aprobación a la madre, el padre o el tutor legal. Pregunta a tu entrenador.",
+      "verification_send_failed": "No hemos podido enviar tu correo de verificación, así que no se ha creado la cuenta. Revisa tu dirección y vuelve a intentarlo en unos minutos, o pregunta a tu entrenador.",
+      "guardian_send_failed": "No hemos podido enviar el correo de aprobación a tu madre, padre o tutor legal, así que no se ha creado la cuenta. Revisa su dirección y vuelve a intentarlo en unos minutos, o pregunta a tu entrenador.",
+      "guardian_consent_pending": "Esta cuenta está esperando la aprobación de tu madre, padre o tutor legal. Les hemos enviado un enlace: podrás entrar en cuanto lo confirmen.",
+      "guardian_consent_not_sent": "Esta cuenta necesita la aprobación de tu madre, padre o tutor legal, pero no se les ha enviado ningún correo. No se puede aprobar desde la aplicación. Pide a tu entrenador que contacte con quien gestiona TennisAI.",
+      "guardian_consent_expired": "Esta cuenta sigue necesitando la aprobación de tu madre, padre o tutor legal, y el enlace que les enviamos ha caducado. No se puede enviar otro desde la aplicación. Pide a tu entrenador que contacte con quien gestiona TennisAI.",
+      "email_unverified_no_mail": "Tu correo no está verificado y este servidor no puede enviar correos para verificarlo. Pide a tu entrenador que contacte con quien gestiona TennisAI."
+    },
+    "login": {
+      "lockedTitle": "Esta cuenta todavía no se puede usar"
+    },
+    "signup": {
+      "createdTitle": "Cuenta creada",
+      "canSignIn": "Ya puedes iniciar sesión.",
+      "verifyEmailed": "Te hemos enviado un enlace por correo. Ábrelo para activar la cuenta.",
+      "guardianEmailed": "Cuenta creada. Hemos escrito a tu madre, padre o tutor legal para pedir su aprobación. Podrás entrar en cuanto la confirmen.",
+      "alsoVerify": "También te hemos enviado un enlace para confirmar tu propia dirección."
+    },
+    "forgot": {
+      "unavailableBody": "Este servidor no puede enviar correos, así que no puede mandarte un enlace. Tu entrenador tampoco puede cambiar tu contraseña desde la aplicación. Quien gestiona este servidor de TennisAI puede crearte un enlace: pide a tu entrenador que contacte con esa persona."
+    },
+    "verify": {
+      "noMailTitle": "El correo no está disponible",
+      "noMailBody": "Este servidor no puede enviar correos, así que no se ha enviado ningún enlace de verificación ni se puede enviar. Prueba a iniciar sesión; si no puedes, pide a tu entrenador que contacte con quien gestiona TennisAI."
+    },
+    "finance": {
+      "ask": "Solo {name} puede compartirlo. Pídale que inicie sesión, abra {page}, elija la pestaña {tab}, escoja «{level}» junto a su nombre y pulse {button}.",
+      "notGuardian": "Las finanzas de {name} no se pueden compartir con esta cuenta. Mientras no alcance la edad de consentimiento, solo puede recibir acceso la madre, el padre o el tutor legal que aprobó su cuenta, con ese correo verificado.",
+      "yourChild": "su hijo o hija",
+      "noCosts": "No hay gastos registrados en {season}.",
+      "totalIn": "Total en {currency}",
+      "alsoSpent": "También se ha gastado, fuera de ese total: {list}"
+    },
+    "requests": {
+      "coach": "Entrenador"
+    }
   }
 }

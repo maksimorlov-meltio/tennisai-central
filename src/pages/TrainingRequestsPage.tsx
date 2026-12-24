@@ -56,8 +56,8 @@ function RequestStatusBadge({ status }: { status: TrainingRequestStatus }) {
 }
 
 // ─── Player Request Form ───
-function PlayerRequestForm({ open, onOpenChange, coachId, coachName }: {
-  open: boolean; onOpenChange: (o: boolean) => void; coachId: string; coachName: string;
+function PlayerRequestForm({ open, onOpenChange, coaches }: {
+  open: boolean; onOpenChange: (o: boolean) => void; coaches: { id: string; name: string }[];
 }) {
   const { user } = useAuth();
   const { t } = useT();
@@ -71,6 +71,9 @@ function PlayerRequestForm({ open, onOpenChange, coachId, coachName }: {
     notes: "",
     priority: "normal" as "normal" | "high",
   });
+
+  const [chosen, setChosen] = useState("");
+  const { id: coachId, name: coachName } = coaches.find((c) => c.id === chosen) ?? coaches[0];
 
   const valid = form.preferredDate && form.preferredStartTime && form.preferredEndTime;
 
@@ -93,6 +96,15 @@ function PlayerRequestForm({ open, onOpenChange, coachId, coachName }: {
           <DialogDescription>{t("requests.form.description", { coach: coachName })}</DialogDescription>
         </DialogHeader>
         <div className="space-y-4 py-2">
+          {coaches.length > 1 && (
+            <div className="space-y-1.5">
+              <Label htmlFor="request-coach">{t("accountStatus.requests.coach")}</Label>
+              <Select value={coachId} onValueChange={setChosen}>
+                <SelectTrigger id="request-coach"><SelectValue /></SelectTrigger>
+                <SelectContent>{coaches.map((c) => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}</SelectContent>
+              </Select>
+            </div>
+          )}
           <div className="space-y-1.5">
             <Label htmlFor="request-date">{t("requests.form.date")}</Label>
             <Input id="request-date" aria-required="true" type="date" value={form.preferredDate} onChange={(e) => setForm((f) => ({ ...f, preferredDate: e.target.value }))} />
@@ -347,17 +359,19 @@ export default function TrainingRequestsPage() {
   const [statusFilter, setStatusFilter] = useState<TrainingRequestStatus | "all">("all");
   const [cancelTarget, setCancelTarget] = useState<TrainingRequest | null>(null);
 
-  // For player: find connected coach
-  const connectedCoach = useMemo(() => {
-    if (!isPlayer) return null;
-    const rel = activeRelationships.find((r) => {
-      const otherRole = r.fromUserId === user?.id ? r.toUserRole : r.fromUserRole;
-      return otherRole === "coach";
-    });
-    if (!rel) return null;
-    const isFrom = rel.fromUserId === user?.id;
-    return { id: isFrom ? rel.toUserId : rel.fromUserId, name: isFrom ? rel.toUserName : rel.fromUserName };
+  // For player: every connected coach, so the request can go to any of them.
+  const coaches = useMemo(() => {
+    if (!isPlayer) return [];
+    const byId = new Map<string, { id: string; name: string }>();
+    for (const r of activeRelationships) {
+      const isFrom = r.fromUserId === user?.id;
+      if ((isFrom ? r.toUserRole : r.fromUserRole) !== "coach") continue;
+      const id = isFrom ? r.toUserId : r.fromUserId;
+      byId.set(id, { id, name: isFrom ? r.toUserName : r.fromUserName });
+    }
+    return [...byId.values()];
   }, [activeRelationships, isPlayer, user?.id]);
+  const hasCoach = coaches.length > 0;
 
   // Filter requests by role
   const filtered = useMemo(() => {
@@ -385,7 +399,7 @@ export default function TrainingRequestsPage() {
           </div>
           <p className="text-muted-foreground">{isPlayer ? t("requests.subtitle.player") : isCoach ? t("requests.subtitle.coach") : t("requests.subtitle.observer")}</p>
         </div>
-        {isPlayer && connectedCoach && (
+        {isPlayer && hasCoach && (
           <Button className="gap-2 self-start" onClick={() => setFormOpen(true)}>
             <Plus className="h-4 w-4" /> {t("requests.request")}
           </Button>
@@ -394,7 +408,7 @@ export default function TrainingRequestsPage() {
 
       {isObserver && <ReadOnlyBanner />}
 
-      {isPlayer && !connectedCoach && (
+      {isPlayer && !hasCoach && (
         <div className="rounded-lg border border-primary/25 bg-primary/10 p-4">
           <p className="text-sm text-primary dark:text-primary">
             <AlertCircle className="mr-1.5 inline h-4 w-4" />
@@ -426,7 +440,7 @@ export default function TrainingRequestsPage() {
             description={isCoach ? t("empty.trainingRequests.coach.description") : t("empty.trainingRequests.player.description")}
             action={
               isPlayer ? (
-                connectedCoach ? (
+                hasCoach ? (
                   <Button onClick={() => setFormOpen(true)} className="gap-1.5"><Plus className="h-4 w-4" /> {t("empty.trainingRequests.player.actionRequest")}</Button>
                 ) : (
                   <Button asChild className="gap-1.5"><Link to="/connections">{t("empty.trainingRequests.player.actionConnect")}</Link></Button>
@@ -483,7 +497,7 @@ export default function TrainingRequestsPage() {
         </div>
       )}
 
-      {connectedCoach && <PlayerRequestForm open={formOpen} onOpenChange={setFormOpen} coachId={connectedCoach.id} coachName={connectedCoach.name} />}
+      {hasCoach && <PlayerRequestForm open={formOpen} onOpenChange={setFormOpen} coaches={coaches} />}
       <CoachRequestDrawer request={detailRequest} open={detailOpen} onOpenChange={(o) => { setDetailOpen(o); if (!o) setDetailRequest(null); }} />
       {cancelTarget && (
         <CancelRequestDialog

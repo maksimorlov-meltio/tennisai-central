@@ -5,6 +5,7 @@
 import { Navigate, useLocation } from "react-router-dom";
 import type { UserRole } from "@/types";
 import { useAuth } from "@/auth/AuthContext";
+import { SessionRetry } from "@/auth/SessionRetry";
 import { AccessDeniedState } from "@/components/ui/shared";
 
 interface RouteGuardProps {
@@ -16,7 +17,7 @@ interface RouteGuardProps {
 
 /** Protects routes — redirects to /login if not authenticated */
 export function RouteGuard({ children, allowedRoles, showDenied }: RouteGuardProps) {
-  const { isAuthenticated, isLoading, user } = useAuth();
+  const { isAuthenticated, isLoading, user, restoreProblem } = useAuth();
   const location = useLocation();
 
   if (isLoading) {
@@ -26,6 +27,8 @@ export function RouteGuard({ children, allowedRoles, showDenied }: RouteGuardPro
       </div>
     );
   }
+
+  if (restoreProblem) return <SessionRetry />;
 
   if (!isAuthenticated) {
     return <Navigate to="/login" state={{ from: location }} replace />;
@@ -43,7 +46,7 @@ export function RouteGuard({ children, allowedRoles, showDenied }: RouteGuardPro
 
 /** Redirects authenticated users away from auth pages */
 export function GuestGuard({ children }: { children: React.ReactNode }) {
-  const { isAuthenticated, isLoading } = useAuth();
+  const { isAuthenticated, isLoading, restoreProblem } = useAuth();
 
   if (isLoading) {
     return (
@@ -52,6 +55,8 @@ export function GuestGuard({ children }: { children: React.ReactNode }) {
       </div>
     );
   }
+
+  if (restoreProblem) return <SessionRetry />;
 
   if (isAuthenticated) {
     return <Navigate to="/dashboard" replace />;

@@ -19,7 +19,7 @@ const TabsList = React.forwardRef<
       //
       // h-auto only on touch: a fixed 40px strip can't hold the 44px triggers
       // below plus its own 4px padding.
-      "inline-flex h-10 max-w-full items-center justify-center overflow-x-auto rounded-md bg-muted p-1 text-muted-foreground coarse:h-auto",
+      "inline-flex h-10 max-w-full items-center justify-[safe_center] overflow-x-auto rounded-md bg-muted p-1 text-muted-foreground coarse:h-auto",
       className,
     )}
     {...props}

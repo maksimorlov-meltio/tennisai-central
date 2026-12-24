@@ -16,6 +16,9 @@
 //      — so the UI can say "from 4 matches" instead of implying a season.
 // ============================================================
 
+import { computeRecord, gamesOf, type MatchRecord } from "./record";
+import { effectiveResult, type SetScore } from "./setRules";
+
 /** Numeric raw-count columns this module reads. */
 export type CountKey =
   | "firstServeAttempts"
@@ -47,6 +50,10 @@ export type StatsMatchRow = {
   date: Date | string;
   surface: string;
   result?: string | null;
+  /** Read for the record, and for the result when none was recorded. */
+  scoreSets?: readonly SetScore[];
+  opponentId?: string | null;
+  opponentName?: string | null;
   // ── racket + the string setup in force that day (resolved by the caller) ──
   // All optional: a match logged without a racket is still a match. The route
   // fills these from the player's EquipmentItem / StringSetup rows; this module
@@ -63,6 +70,9 @@ export interface Metric {
   value: number | null;
   /** Matches whose counts fed this value. 0 ⇒ `value` is necessarily null. */
   sample: number;
+  /** Percentages only: the two counts behind `value`, so the UI can show "34 of 55". */
+  won?: number;
+  total?: number;
 }
 
 export interface SurfaceSplit {
@@ -102,6 +112,8 @@ export interface RecentFormMatch {
   date: string | null;
   surface: string;
   result: "win" | "loss" | null;
+  /** True when nobody picked the result and the finished score says it. */
+  fromScore: boolean;
 }
 
 export interface RecentForm {
@@ -116,13 +128,17 @@ export interface RecentForm {
 
 export interface AggregateMatchStats {
   matchesPlayed: number;
-  /** Matches with an explicit win/loss. Everything W-L is scoped to these. */
+  /** Matches with a win/loss, recorded or read from the score. All W-L is scoped to these. */
   resultsRecorded: number;
   wins: number | null;
   losses: number | null;
   winRatePct: number | null;
   firstMatchDate: string | null;
   lastMatchDate: string | null;
+  /** What a figure needs before the UI may print it as a percentage. */
+  minimum: { results: number; points: number; matches: number };
+  /** Counts from the set scores: true from the first match. */
+  record: MatchRecord;
   surfaces: SurfaceSplit[];
   /** Per racket-and-tension splits, biggest sample first. */
   racquets: RacquetSplit[];
@@ -221,7 +237,7 @@ function pooledPct(rows: readonly StatsMatchRow[], numKey: CountKey, denKey: Cou
     sample += 1;
   }
   if (sample === 0 || denominator === 0) return noData();
-  return { value: round((numerator / denominator) * 100, PCT_DP), sample };
+  return { value: round((numerator / denominator) * 100, PCT_DP), sample, won: numerator, total: denominator };
 }
 
 /** Pool a ratio (e.g. winners : unforced errors) the same way. */
@@ -254,11 +270,6 @@ function pooledSum(rows: readonly StatsMatchRow[], key: CountKey): Metric {
   return sample === 0 ? noData() : { value: total, sample };
 }
 
-/** Only an explicit "win"/"loss" counts; anything else is "not recorded". */
-function normalizeResult(result: string | null | undefined): "win" | "loss" | null {
-  return result === "win" || result === "loss" ? result : null;
-}
-
 function toMillis(date: Date | string): number {
   const ms = date instanceof Date ? date.getTime() : Date.parse(date);
   return Number.isFinite(ms) ? ms : Number.NaN;
@@ -279,7 +290,7 @@ function winLoss(rows: readonly StatsMatchRow[]): {
   let wins = 0;
   let losses = 0;
   for (const row of rows) {
-    const r = normalizeResult(row.result);
+    const r = effectiveResult(row).result;
     if (r === "win") wins += 1;
     else if (r === "loss") losses += 1;
   }
@@ -440,7 +451,7 @@ export function computeAggregateStats(
       id: row.id,
       date: toIso(row.date),
       surface: row.surface,
-      result: normalizeResult(row.result),
+      ...effectiveResult(row),
     })),
   };
 
@@ -452,6 +463,8 @@ export function computeAggregateStats(
     winRatePct: overall.winRatePct,
     firstMatchDate,
     lastMatchDate,
+    minimum: { results: TREND_MIN_RESULTS, points: TREND_MIN_POINTS, matches: TREND_MIN_MATCHES },
+    record: computeRecord(rows),
     surfaces,
     racquets,
     matchesWithoutRacquet,
@@ -542,38 +555,22 @@ export interface MatchTrends {
   series: TrendSeries[];
 }
 
-export type TrendMatchRow = StatsMatchRow & {
-  scoreSets?: ReadonlyArray<{ player: number; opponent: number }>;
-};
-
-/**
- * Games won and played, from the set scores. A "set" where a side reached 10
- * is left out: it is almost always a match tie-break, whose points are not games.
- */
-function gamesOf(row: TrendMatchRow): [number, number] | null {
-  let won = 0;
-  let total = 0;
-  for (const s of row.scoreSets ?? []) {
-    if (!isCount(s.player) || !isCount(s.opponent) || Math.max(s.player, s.opponent) >= 10) continue;
-    won += s.player;
-    total += s.player + s.opponent;
-  }
-  return total > 0 ? [won, total] : null;
-}
-
-const fromCounts = (numKey: CountKey, denKey: CountKey) => (row: TrendMatchRow): [number, number] | null => {
+const fromCounts = (numKey: CountKey, denKey: CountKey) => (row: StatsMatchRow): [number, number] | null => {
   const n = row[numKey];
   const d = row[denKey];
   return isCount(n) && isCount(d) && d > 0 ? [n, d] : null;
 };
 
 /** One match's [won, total] for a metric, or null when it was not recorded. */
-const TREND_READERS: Record<TrendMetricId, (row: TrendMatchRow) => [number, number] | null> = {
+const TREND_READERS: Record<TrendMetricId, (row: StatsMatchRow) => [number, number] | null> = {
   winRatePct: (row) => {
-    const r = normalizeResult(row.result);
+    const r = effectiveResult(row).result;
     return r === null ? null : [r === "win" ? 1 : 0, 1];
   },
-  gamesWonPct: gamesOf,
+  gamesWonPct: (row) => {
+    const games = gamesOf(row);
+    return games && [games.won, games.total];
+  },
   firstServePct: fromCounts("firstServesIn", "firstServeAttempts"),
   firstServeWonPct: fromCounts("firstServePointsWon", "firstServesIn"),
   secondServeWonPct: fromCounts("secondServePointsWon", "secondServePlayed"),
@@ -619,7 +616,7 @@ function bucketize(metric: TrendMetricId, entries: readonly TrendEntry[], granul
  * Bucket a player's matches over time. Undated matches and matches dated after
  * tomorrow (a mistyped year would otherwise move the whole window) are left out.
  */
-export function computeMatchTrends(rows: readonly TrendMatchRow[], now: Date): MatchTrends {
+export function computeMatchTrends(rows: readonly StatsMatchRow[], now: Date): MatchTrends {
   const latest = now.getTime() + 24 * 60 * 60 * 1000;
   const dated = rows.filter((r) => toMillis(r.date) <= latest); // NaN compares false
 

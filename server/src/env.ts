@@ -231,14 +231,14 @@ if (env.requireEmailVerification && !emailEnabled) {
 // no account mail of any kind leaves the process. Adults are created pre-verified
 // and get neither a verification nor a welcome mail (the welcome only fires from
 // POST /verify-email, which they never reach); a minor's guardian is never
-// emailed at all, and that account is created LOCKED with no token and no way to
-// approve it later. Silent is the wrong answer here.
+// emailed at all, so under-age signup is refused (auth/routes.ts). Silent is the
+// wrong answer here.
 if (!env.requireEmailVerification && !emailEnabled) {
   console.warn(
     "⚠️  No mail transport is configured, and REQUIRE_EMAIL_VERIFICATION is off.\n" +
       "   Signup is open but NO account email is sent: no verification, no welcome,\n" +
-      "   and no guardian-approval link — so every under-age signup is created\n" +
-      "   permanently locked. Set GMAIL_USER + GMAIL_APP_PASSWORD, or SMTP_HOST +\n" +
+      "   and no guardian-approval link — so under-age signup is REFUSED.\n" +
+      "   Set GMAIL_USER + GMAIL_APP_PASSWORD, or SMTP_HOST +\n" +
       "   MAIL_FROM, then turn REQUIRE_EMAIL_VERIFICATION back on.",
   );
 }
