@@ -33,10 +33,10 @@ export const DIRECTORY: DirectoryEntry[] = [
 
 // Allowed connection directions
 const ALLOWED_CONNECTIONS: Record<UserRole, UserRole[]> = {
-  coach: ["player"],          // Coach can request players
+  coach: ["player", "coach"], // Players, and fellow coaches (academy staff)
   player: ["coach", "observer"], // Player can request coaches or fans
   observer: ["player"],       // Observer can request players
-  admin: [],                  // Admin doesn't connect
+  admin: ["player", "coach"], // An academy invites only its own connections
 };
 
 const delay = (ms = 400) => new Promise((r) => setTimeout(r, ms));

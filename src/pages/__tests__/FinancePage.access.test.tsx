@@ -5,7 +5,9 @@
 // this proves the page draws only the controls that level permits: a
 // read-only parent gets the banner and no add button, a parent with `add`
 // gets the buttons and no banner, the owner alone sees the Access tab, and a
-// coach is shown the aggregate note and never asks for the ledger.
+// coach is shown the aggregate note, is pointed at the player's file for the
+// expenses, and never asks for the ledger. The owner is told what the coach
+// can see.
 // ============================================================================
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -142,6 +144,21 @@ describe("FinancePage by access level", () => {
     expect(screen.getByRole("tab", { name: F.tabs.budget })).toBeInTheDocument();
   });
 
+  it("the player is told their coach sees expenses and not income, even with an empty ledger", () => {
+    currentUser = user("player", "p-9");
+    renderPage();
+    expect(screen.getByText(en.coachFile.playerNotice)).toBeInTheDocument();
+  });
+
+  it("the notice is the player's: a parent is not addressed as if the coach were theirs", () => {
+    currentUser = user("observer");
+    connectedPlayers = [child];
+    entries = [entry()];
+    summary = summaryWith("view");
+    renderPage();
+    expect(screen.queryByText(en.coachFile.playerNotice)).not.toBeInTheDocument();
+  });
+
   it("a coach is shown aggregates for the connected player and never asks for the ledger", () => {
     currentUser = user("coach");
     connectedPlayers = [child];
@@ -149,6 +166,7 @@ describe("FinancePage by access level", () => {
     expect(screen.getByText(F.insights.aggregateNote)).toBeInTheDocument();
     expect(screen.getByText(F.insights.costPerHour)).toBeInTheDocument();
     expect(insightsQuery).toHaveBeenCalledWith("p-9");
+    expect(screen.getByRole("link", { name: en.coachFile.spending.openFromFinance })).toHaveAttribute("href", "/players/p-9");
     // The ledger hook is called with no player, which disables the query.
     expect(entriesQuery).toHaveBeenCalledWith("");
     expect(screen.queryByRole("button", { name: new RegExp(F.addExpense) })).not.toBeInTheDocument();

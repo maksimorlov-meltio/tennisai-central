@@ -65,6 +65,7 @@ export function errorHandler(err: unknown, _req: Request, res: Response, _next: 
   }
   if (err instanceof Prisma.PrismaClientKnownRequestError) {
     if (err.code === "P2002") return res.status(409).json({ message: "That record already exists" });
+    if (err.code === "P2034") return res.status(409).json({ message: "Someone else changed this at the same time. Try again." });
     if (err.code === "P2025") return res.status(404).json({ message: "Not found" });
   }
 

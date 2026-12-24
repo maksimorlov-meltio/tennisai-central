@@ -29,7 +29,9 @@ const freeText = z.string().max(500);
 
 const baseShape = {
   firstName: z.string().min(1).max(80),
-  lastName: z.string().min(1).max(80),
+  // May be empty: after a match a player often knows one name only. Never
+  // stored as a made-up second name.
+  lastName: z.string().max(80),
   dominantHand: z.enum(HANDS).optional(),
   backhandType: z.enum(BACKHANDS).optional(),
   preferredSurface: z.enum(SURFACES).optional(),

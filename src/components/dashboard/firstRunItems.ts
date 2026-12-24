@@ -4,10 +4,8 @@
 // One builder per role. Each takes the facts a dashboard already knows and
 // returns the checklist items with `done` DERIVED from those facts. Nothing
 // here reads storage: a tick is true because the data says so, or it is
-// false. The one exception is the parent's consent step — no data that could
-// prove it ever reaches the client (guardianship consent lives server-side
-// and is not sent to the guardian's account), so the item is flagged
-// `manual` with that reason rather than quietly pretending.
+// false. A parent has no consent step: the server only lists a child once
+// whatever consent the link needs is on record.
 // ============================================================
 
 import type { UserRole } from "@/types";
@@ -36,9 +34,6 @@ export function isProfileComplete(role: UserRole, answers: OnboardingAnswers): b
     return Array.isArray(answer) ? answer.length > 0 : Boolean(answer && String(answer).trim());
   });
 }
-
-export const MANUAL_CONSENT_REASON =
-  "Guardianship consent is recorded server-side on the junior's account and never sent to the parent's session, so nothing on the client can prove this step.";
 
 export interface PlayerFacts {
   profileComplete: boolean;
@@ -126,19 +121,10 @@ export function observerItems(t: Translate, f: ObserverFacts): GetStartedItem[] 
       done: f.linkedPlayerCount > 0,
     },
     {
-      id: "review-consent",
-      label: t("firstRun.observer.reviewConsent.label"),
-      description: t("firstRun.observer.reviewConsent.description"),
-      to: "/privacy",
-      actionLabel: t("firstRun.observer.reviewConsent.action"),
-      done: false,
-      manual: { reason: MANUAL_CONSENT_REASON },
-    },
-    {
       id: "see-week",
       label: t("firstRun.observer.seeWeek.label"),
       description: t("firstRun.observer.seeWeek.description"),
-      to: "/calendar",
+      to: "/child",
       actionLabel: t("firstRun.observer.seeWeek.action"),
       done: f.eventCount > 0,
     },
@@ -146,24 +132,19 @@ export function observerItems(t: Translate, f: ObserverFacts): GetStartedItem[] 
 }
 
 export interface AdminFacts {
-  profileComplete: boolean;
+  /** The account runs an academy. */
+  hasAcademy: boolean;
 }
 
-/**
- * One item, on purpose. "Create an academy" and "assign coaches" have no UI
- * and no client-readable data yet (the admin's /connections is scoped to their
- * own rows), and a checklist step that can never be completed — or that links
- * nowhere — is worse than no step.
- */
 export function adminItems(t: Translate, f: AdminFacts): GetStartedItem[] {
   return [
     {
       id: "set-up-academy",
       label: t("firstRun.admin.setUpAcademy.label"),
       description: t("firstRun.admin.setUpAcademy.description"),
-      to: "/profile",
+      to: "/academy",
       actionLabel: t("firstRun.admin.setUpAcademy.action"),
-      done: f.profileComplete,
+      done: f.hasAcademy,
     },
   ];
 }

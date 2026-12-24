@@ -4,6 +4,7 @@ import type { Prisma, Tournament, PlayerTournament, User } from "@prisma/client"
 import { prisma } from "../db";
 import { asyncHandler, requireAuth, ok, HttpError, type AuthedRequest } from "../http";
 import { requireRole, readablePlayerIds, assertCanActOnPlayer, getRole, coachIdsOfPlayer } from "../authz";
+import { roleOf } from "../parent/access";
 import { createAndDeliverNotification } from "../notifications/deliver";
 import { importTournaments } from "./feed";
 import {
@@ -800,10 +801,14 @@ playerTournamentsRouter.get(
       orderBy: { createdAt: "desc" },
     });
     const prepared = await preparationTimes(rows ?? []);
-    return ok(
-      res,
-      (rows ?? []).map((pt) => presentPlayerTournament(pt, prepared.get(`${pt.playerId}:${pt.tournamentId}`))),
+    const presented = (rows ?? []).map((pt) =>
+      presentPlayerTournament(pt, prepared.get(`${pt.playerId}:${pt.tournamentId}`)),
     );
+    // A parent sees which events and with what status, not the notes on them.
+    if ((await roleOf(req.userId!)) === "observer") {
+      return ok(res, presented.map((p) => ({ ...p, notes: undefined, preparedAt: undefined })));
+    }
+    return ok(res, presented);
   }),
 );
 

@@ -14,8 +14,8 @@
 // than filling the gap with a guess.
 // ============================================================================
 
-/** Bumped whenever a rule changes in a way that changes output for the same input. */
-export const RECOMMENDER_VERSION = "v1";
+/** Bumped whenever a rule changes in a way that changes output for the same input. v2: venue surface rule, combined cap, interval from worn-out sets. */
+export const RECOMMENDER_VERSION = "v2";
 
 /**
  * One input the engine used, and what it concluded from it.

@@ -26,6 +26,7 @@ import { z } from "zod";
 import { prisma } from "../db";
 import { asyncHandler, requireAuth, ok, HttpError, type AuthedRequest } from "../http";
 import { assertCanActOnPlayer, assertGuardianOf } from "../authz";
+import { resolveFinanceAccess } from "../finance/access";
 import { RECOMMENDER_VERSION } from "./types";
 import { recommendStrings } from "./strings";
 import { recommendTournaments } from "./tournaments";
@@ -54,6 +55,8 @@ const boolParam = z
 const stringsQuery = z
   .object({
     racketItemId: z.string().min(1).optional(),
+    /** String for this event; omitted = the player's next entered one. */
+    tournamentId: z.string().min(1).optional(),
     breaksOften: boolParam,
     wantsArmComfort: boolParam,
     wantsMoreSpin: boolParam,
@@ -92,6 +95,7 @@ recommendRouter.get(
       { breaksOften: q.breaksOften, wantsArmComfort: q.wantsArmComfort, wantsMoreSpin: q.wantsMoreSpin, priority: q.priority },
       now,
       q.racketItemId,
+      q.tournamentId,
     );
     if (loaded.kind === "no_racket") {
       throw new HttpError(404, "Add a racket to your equipment first — string advice starts from the frame.");
@@ -99,9 +103,10 @@ recommendRouter.get(
     if (loaded.kind === "racket_not_found") {
       throw new HttpError(404, "That racket is not in this player's equipment.");
     }
+    if (loaded.kind === "tournament_not_found") throw new HttpError(404, "Tournament not found.");
 
     const out = recommendStrings(loaded.input);
-    return ok(res, envelope(now, { racketItemId: loaded.racketItemId, ...out }));
+    return ok(res, envelope(now, { racketItemId: loaded.racketItemId, racketName: loaded.racketName, ...out }));
   }),
 );
 
@@ -115,6 +120,9 @@ recommendRouter.get(
 
     const now = new Date().toISOString();
     const input = await loadTournamentsInput(prisma, req.params.playerId, q.horizonDays, now);
+    // The advice quotes the player's average spending. Whoever may not see their
+    // money gets the general estimate instead.
+    if ((await resolveFinanceAccess(req.userId!, req.params.playerId)) === null) input.finance = [];
     return ok(res, envelope(now, recommendTournaments(input)));
   }),
 );

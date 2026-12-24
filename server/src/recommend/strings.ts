@@ -18,7 +18,6 @@
 //    towards comfort; the engine never names or implies a condition.
 // ============================================================================
 
-import type { ConditionsPhysics } from "../conditions/physics";
 import type { AgeBand, PlayerLevel } from "./profileFacts";
 import {
   type Caution,
@@ -31,6 +30,8 @@ import {
   round,
   roundHalf,
 } from "./types";
+import { cadenceOf } from "./restringDue";
+import { type EventFacts, type VenueBasis, venueStep } from "./venue";
 
 // ── Inputs ──────────────────────────────────────────────────────────────────
 
@@ -76,17 +77,6 @@ export interface SetupFact {
   mainsName?: string;
 }
 
-export interface NextTournamentFacts {
-  name: string;
-  startDate: string;
-  /**
-   * From conditions/physics.ts — reused, never recomputed here. Null when the
-   * conditions service had no temperature to work from (no coordinates, or the
-   * weather lookup failed): the engine then says so and changes nothing.
-   */
-  physics: ConditionsPhysics | null;
-}
-
 /** The three-to-four plain questions the UI asks. All optional. */
 export interface StringPreferences {
   breaksOften?: boolean;
@@ -115,7 +105,8 @@ export interface StringsInput {
   profile: StringsProfileFacts;
   racket?: RacketFacts;
   history: SetupFact[];
-  nextTournament?: NextTournamentFacts;
+  /** The tournament to string for: the one the player chose, else their next entered one. */
+  event?: EventFacts;
   prefs: StringPreferences;
   catalogue: CatalogueString[];
 }
@@ -126,6 +117,32 @@ export interface MaterialPick {
   material: StringMaterial;
   label: string;
   why: string;
+}
+
+/**
+ * The answer for one event, in the form a stringer says it: "string at X
+ * instead of Y". Present only when there is a tournament to answer for.
+ */
+export interface VenueAdvice {
+  tournamentId?: string;
+  tournament: string;
+  /**
+   * `change` — string at eventKg instead of insteadOfKg.
+   * `keep`   — stay at the usual tension.
+   * `start`  — nothing logged and the event changes nothing: eventKg is simply the starting point.
+   */
+  headline: "change" | "keep" | "start";
+  /** Kilograms only; the client derives lbs. */
+  eventKg: number;
+  /** The last logged tension, or with no history the recommendation without the event. */
+  insteadOfKg: number;
+  comparedWith: "last_job" | "starting_point";
+  /** What the EVENT alone moved, after every limit. The rest is ordinary advice. */
+  deltaKg: number;
+  basis: VenueBasis | null;
+  basedOnYears?: number;
+  confidence: "low" | "medium";
+  reasons: Reason[];
 }
 
 export interface StringsRecommendation {
@@ -140,6 +157,7 @@ export interface StringsRecommendation {
     racketBandKg: [number, number] | null;
     anchoredTo: "history" | "racket_band" | "default_band";
   };
+  venue?: VenueAdvice;
   hybrid?: { mains: string; crosses: string; whenItHelps: string };
   restringCadence?: { hours: number; basis: string };
   reasons: Reason[];
@@ -156,14 +174,6 @@ export const DEFAULT_BAND_KG: [number, number] = [22, 26];
 export const BREAKER_HOURS = 10;
 /** RA at or above this → "stiff frame", soften the string. */
 export const STIFF_RA = 68;
-/** Air density vs a mild sea-level day, %. Thin/hot air → tighter; cold/heavy → looser. */
-const THIN_AIR_PCT = -3;
-const VERY_THIN_AIR_PCT = -8;
-const HEAVY_AIR_PCT = 3;
-const VERY_HEAVY_AIR_PCT = 8;
-/** Retired jobs with hours needed before a cadence is quoted. */
-const CADENCE_MIN_JOBS = 2;
-
 const MATERIAL_LABEL: Record<StringMaterial, string> = {
   polyester: "Polyester",
   co_polyester: "Co-polyester",
@@ -514,86 +524,48 @@ export function recommendStrings(input: StringsInput): StringsRecommendation {
     reasons.push(reason("tension_stiff_frame", { deltaKg: -0.5 }, "Half a kilo lower to soften a stiff frame."));
   }
 
-  // Conditions at the next tournament, from the shared physics — never recomputed here.
-  if (input.nextTournament && !input.nextTournament.physics) {
-    reasons.push(
-      reason(
-        "conditions_unavailable",
-        { tournament: input.nextTournament.name },
-        `${input.nextTournament.name}: no temperature or altitude data was available, so nothing was adjusted for conditions.`,
-      ),
-    );
-  } else if (input.nextTournament) {
-    const { physics, name } = input.nextTournament;
-    const pct = physics!.densityVsReferencePct;
-    let delta = 0;
-    if (pct <= VERY_THIN_AIR_PCT) delta = 1;
-    else if (pct <= THIN_AIR_PCT) delta = 0.5;
-    else if (pct >= VERY_HEAVY_AIR_PCT) delta = -1;
-    else if (pct >= HEAVY_AIR_PCT) delta = -0.5;
-
-    if (delta > 0) {
-      reasons.push(
-        reason(
-          "conditions_hot_thin",
-          { tournament: name, densityVsReferencePct: pct, deltaKg: delta },
-          `${name}: the air is ${Math.abs(pct)}% thinner than a mild sea-level day, so the ball flies — ${delta} kg more for control.`,
-        ),
-      );
-    } else if (delta < 0) {
-      reasons.push(
-        reason(
-          "conditions_cold_heavy",
-          { tournament: name, densityVsReferencePct: pct, deltaKg: delta },
-          `${name}: the air is ${pct}% heavier than a mild sea-level day, so the ball sits — ${Math.abs(delta)} kg less for depth and feel.`,
-        ),
-      );
-    } else {
-      reasons.push(
-        reason("conditions_neutral", { tournament: name, densityVsReferencePct: pct }, `${name}: ordinary air density, no tension change for conditions.`),
-      );
-    }
-    centre += delta;
+  // What the tournament asks for: air and surface, limited (see venue.ts).
+  // It starts from the tension as it would really be strung — inside the frame's
+  // range — so a step is never silently swallowed by a limit it did not hit.
+  const base = tensionWindow(centre, band);
+  const baseKg = round((base.lo + base.hi) / 2, 2);
+  const step = input.event
+    ? venueStep(input.event, {
+        usualSurface: profile.preferredSurface,
+        anchoredToHistory: anchoredTo === "history",
+        breaker,
+        comfort,
+        ageBand: profile.ageBand,
+        centreKg: baseKg,
+        bandMidpointKg: (band[0] + band[1]) / 2,
+      })
+    : undefined;
+  if (step) {
+    reasons.push(...step.reasons);
+    if (step.deltaKg !== 0) centre = baseKg + step.deltaKg;
   }
 
-  // A 1 kg window around the centre, kept inside the racket's band.
-  let lo = roundHalf(centre - 0.5);
-  let hi = roundHalf(centre + 0.5);
-  const width = band[1] - band[0];
-  if (width < 1) {
-    lo = band[0];
-    hi = band[1];
-  } else if (lo < band[0]) {
-    hi += band[0] - lo;
-    lo = band[0];
-  } else if (hi > band[1]) {
-    lo -= hi - band[1];
-    hi = band[1];
-  }
-  if (roundHalf(centre - 0.5) !== lo || roundHalf(centre + 0.5) !== hi) {
-    reasons.push(
-      reason("band_clamped", { minKg: band[0], maxKg: band[1] }, `Kept inside the frame's ${band[0]}–${band[1]} kg range.`),
-    );
-  }
+  const { lo, hi, clamped } = tensionWindow(centre, band);
+  const bandClamped = clamped || base.clamped
+    ? reason("band_clamped", { minKg: band[0], maxKg: band[1] }, `Kept inside the frame's ${band[0]}–${band[1]} kg range.`)
+    : undefined;
+  if (bandClamped) reasons.push(bandClamped);
   const mainsKg: [number, number] = [round(lo, 1), round(hi, 1)];
   const crossesKg: [number, number] = [...mainsKg];
   reasons.push(reason("crosses_same_as_mains", {}, "Crosses at the same tension as the mains — one number to give the stringer."));
 
   // ── Cadence ───────────────────────────────────────────────────────────────
   let restringCadence: StringsRecommendation["restringCadence"];
-  if (retiredWithHours.length >= CADENCE_MIN_JOBS) {
-    const hours = Math.round(mean(retiredWithHours.map((s) => s.hoursPlayed!))!);
+  const cadence = cadenceOf(history);
+  if (cadence) {
+    const { hours, jobs } = cadence;
     restringCadence = {
       hours,
-      basis: `based on your last ${retiredWithHours.length} finished string job${retiredWithHours.length === 1 ? "" : "s"}`,
+      basis: cadence.onlyWornOut
+        ? `based on your last ${jobs} sets that broke or went dead`
+        : `based on your last ${jobs} finished string jobs`,
     };
-    reasons.push(
-      reason(
-        "restring_cadence",
-        { hours, jobs: retiredWithHours.length },
-        `Restring about every ${hours} hours of play, ${restringCadence.basis}.`,
-      ),
-    );
+    reasons.push(reason("restring_cadence", { hours, jobs }, `Restring about every ${hours} hours of play, ${restringCadence.basis}.`));
   }
 
   // ── Catalogue picks ("Fits me") ───────────────────────────────────────────
@@ -611,6 +583,31 @@ export function recommendStrings(input: StringsInput): StringsRecommendation {
   // ── Confidence ────────────────────────────────────────────────────────────
   const confidence = confidenceFor(Boolean(racket?.bandKg), retiredWithHours.length, Boolean(profile.level));
 
+  // ── The answer for the event ──────────────────────────────────────────────
+  let venue: VenueAdvice | undefined;
+  if (input.event && step) {
+    const eventKg = round((lo + hi) / 2, 2);
+    // After the frame's own limits: at the edge of its range a step may not fit.
+    const deltaKg = round(eventKg - baseKg, 2);
+    const insteadOfKg = latest ? latest.tensionMainsKg : baseKg;
+    // Under half a kilo with no change from the event is rounding, not advice.
+    const same = eventKg === insteadOfKg || (deltaKg === 0 && Math.abs(eventKg - insteadOfKg) < 0.5);
+    const airKnown = input.event.physics !== null && input.event.basis !== "typical" && !input.event.altitudeAssumed;
+    venue = {
+      tournamentId: input.event.id,
+      tournament: input.event.name,
+      headline: !same ? "change" : latest ? "keep" : "start",
+      eventKg: same && latest ? latest.tensionMainsKg : eventKg,
+      insteadOfKg,
+      comparedWith: latest ? "last_job" : "starting_point",
+      deltaKg,
+      basis: input.event.physics ? (input.event.basis ?? null) : null,
+      basedOnYears: input.event.basedOnYears,
+      confidence: airKnown && !step.usedSurfaceRule && confidence.level !== "low" ? "medium" : "low",
+      reasons: bandClamped && clamped ? [...step.reasons, bandClamped] : step.reasons,
+    };
+  }
+
   // ── Cautions ──────────────────────────────────────────────────────────────
   const cautions: Caution[] = profile.painMentioned ? [SEEK_ASSESSMENT_CAUTION] : [];
 
@@ -619,6 +616,7 @@ export function recommendStrings(input: StringsInput): StringsRecommendation {
     alternatives: alternatives.slice(0, 2),
     gauge,
     tension: { mainsKg, crossesKg, racketBandKg: racket?.bandKg ?? null, anchoredTo },
+    venue,
     hybrid,
     restringCadence,
     reasons,
@@ -626,6 +624,25 @@ export function recommendStrings(input: StringsInput): StringsRecommendation {
     cautions,
     pickFromCatalogue: { productIds },
   };
+}
+
+/** A 1 kg window around the centre in half-kilo steps, kept inside the racket's band. */
+function tensionWindow(centre: number, band: [number, number]): { lo: number; hi: number; clamped: boolean } {
+  const wantLo = roundHalf(centre - 0.5);
+  const wantHi = roundHalf(centre + 0.5);
+  let lo = wantLo;
+  let hi = wantHi;
+  if (band[1] - band[0] < 1) {
+    lo = band[0];
+    hi = band[1];
+  } else if (lo < band[0]) {
+    hi += band[0] - lo;
+    lo = band[0];
+  } else if (hi > band[1]) {
+    lo -= hi - band[1];
+    hi = band[1];
+  }
+  return { lo, hi, clamped: lo !== wantLo || hi !== wantHi };
 }
 
 /**

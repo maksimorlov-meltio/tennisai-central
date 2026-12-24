@@ -15,7 +15,7 @@ describe("entity links", () => {
   it("points team actions at the pages that filter by ?team=", () => {
     expect(teamScheduleHref("t1")).toBe("/trainings?team=t1");
     expect(teamCalendarHref("t1")).toBe("/calendar?team=t1");
-    expect(teamManageHref("t1")).toBe("/teams?team=t1");
+    expect(teamManageHref("t1")).toBe("/teams/t1");
   });
 
   it("URL-encodes ids so an odd id cannot break the query string", () => {

@@ -15,6 +15,7 @@ import { interleave, slot, useT } from "@/lib/i18n";
 const REQUEST_DATE: Intl.DateTimeFormatOptions = { year: "numeric", month: "short", day: "numeric" };
 import { ArrowDownLeft, ArrowRight, Check, Inbox, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { LinkNotice } from "@/components/connections/LinkNotice";
 import { DashboardCard } from "@/components/dashboard/DashboardCard";
 import { PlayerAvatar } from "@/components/PlayerAvatar";
 import { RoleBadge } from "@/components/ui/shared";
@@ -73,6 +74,7 @@ function RequestRow({
           <X className="h-3.5 w-3.5" /> {t("connections.reject")}
         </Button>
       </div>
+      {request.toUserRole === "player" && <LinkNotice role={request.fromUserRole} deciding />}
     </div>
   );
 }

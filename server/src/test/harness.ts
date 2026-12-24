@@ -90,6 +90,7 @@ const DELEGATES = [
   // then the issue rows; the summaries read matches WITH their issues.
   "match",
   "matchIssue",
+  "opponent",
   "notification",
   // The delivery funnel (notifications/deliver.ts) reads both of these right
   // after writing a notification. Without them every notification spec logged
@@ -101,6 +102,7 @@ const DELEGATES = [
   "pushSubscription",
   "coachAssignment",
   "guardianship",
+  "academy",
   "academyMembership",
   "aiGeneration",
   "aiUsageCounter",

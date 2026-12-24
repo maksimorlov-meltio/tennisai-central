@@ -148,3 +148,24 @@ describe("RequestRow button enable/disable", () => {
     });
   });
 });
+
+describe("what the player is told before deciding", () => {
+  const row = (fromUserRole: Role, currentUserId = "player-1") =>
+    render(<RequestRow req={{ ...makeReq({}), fromUserRole }} perspective="received" currentUserId={currentUserId} onApprove={noop} onReject={noop} />);
+
+  it("a coach: the record, spending but not income, and that they can add to it", () => {
+    row("coach");
+    expect(screen.getByText(/this coach can see .*match notes.*spending, but not your income.*can add sessions/i)).toBeInTheDocument();
+    expect(screen.getByText(/cannot ask you again for at least 90 days/i)).toBeInTheDocument();
+  });
+
+  it("a parent: the record, and spending only if allowed", () => {
+    row("observer");
+    expect(screen.getByText(/this parent can see .*trainings, matches.*spending only if you allow it/i)).toBeInTheDocument();
+  });
+
+  it("is not said to anybody else looking at the row", () => {
+    row("coach", "coach-1");
+    expect(screen.queryByText(/once linked/i)).toBeNull();
+  });
+});

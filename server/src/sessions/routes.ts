@@ -24,6 +24,7 @@ import type { Prisma } from "@prisma/client";
 import { prisma } from "../db";
 import { asyncHandler, requireAuth, ok, HttpError, type AuthedRequest } from "../http";
 import { assertCanActOnPlayer, assertSameAcademy, getRole, requireRole } from "../authz";
+import { actableMemberIds } from "../teams/members";
 import { SKILL_SET } from "../library/vocab";
 import { createTrainingPlanWithDrills, type PlanOrigin } from "../trainingPlans/routes";
 import { assembleSession } from "./assemble";
@@ -123,12 +124,13 @@ sessionsRouter.post(
       const team = await prisma.team.findUnique({ where: { id: body.teamId }, include: { members: { select: { playerId: true } } } });
       if (!team) throw new HttpError(404, "Team not found");
       if (team.coachId !== me) throw new HttpError(403, "You do not own this team");
-      playerIds = team.members.map((m) => m.playerId);
+      // A member whose link has ended is left out, exactly as the team page does.
+      playerIds = await actableMemberIds(me, team.members);
       if (playerIds.length === 0) throw new HttpError(400, "This team has no players yet");
     } else {
       playerIds = [...new Set(body.playerIds!)];
+      for (const playerId of playerIds) await assertCanActOnPlayer(me, playerId);
     }
-    for (const playerId of playerIds) await assertCanActOnPlayer(me, playerId);
 
     const now = new Date().toISOString();
     const academyIds = await loadAcademyIds(prisma, me);
@@ -203,8 +205,11 @@ sessionsRouter.post(
     const diff = diffSessions(proposal, finalSession);
 
     // One training plan per player, the way the Session Builder saves today.
-    const playerIds = stored.playerIds?.length ? stored.playerIds : row.playerId ? [row.playerId] : [];
-    if (playerIds.length === 0) throw new HttpError(409, "This session has no players to save a plan for");
+    const proposedFor = stored.playerIds?.length ? stored.playerIds : row.playerId ? [row.playerId] : [];
+    if (proposedFor.length === 0) throw new HttpError(409, "This session has no players to save a plan for");
+    // A link can end between proposing and saving; nobody is written to after it.
+    const playerIds = await actableMemberIds(me, proposedFor.map((playerId) => ({ playerId })));
+    if (playerIds.length === 0) throw new HttpError(403, "You are no longer linked to anyone in this session");
     const drills = toPlanDrills(finalSession);
     const plans: string[] = [];
     for (const playerId of playerIds) {
@@ -237,7 +242,7 @@ sessionsRouter.get(
     if (row.coachId !== me) {
       const role = await getRole(me);
       if (role !== "admin") throw new HttpError(403, "You do not own this session");
-      await assertSameAcademy(me, row.coachId);
+      await assertSameAcademy(me, row.coachId, { aRuns: true });
     }
     return ok(res, present(row));
   }),

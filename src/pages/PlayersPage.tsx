@@ -1,12 +1,11 @@
-// TODO: Integrate with GET /api/coach/players endpoint
 import { useConnections } from "@/store/ConnectionStore";
 import { useT } from "@/lib/i18n";
 import { DashboardCard } from "@/components/dashboard/DashboardCard";
 import { EmptyState, StatusBadge } from "@/components/ui/shared";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Users, Search, UserPlus } from "lucide-react";
-import { useEffect, useState } from "react";
+import { ArrowRight, Users, Search, UserPlus } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { PlayerStatsDrawer } from "@/components/players/PlayerStatsDrawer";
 import { PlayerEquipmentDrawer } from "@/components/equipment/PlayerEquipmentDrawer";
@@ -15,11 +14,20 @@ import { cn } from "@/lib/utils";
 import { PlayerTeamChips } from "@/components/coach/PlayerTeamChips";
 import { PlayerNextUp } from "@/components/coach/NextUpLines";
 import { useTeams } from "@/hooks/api/queries";
+import { useCoachPlayers } from "@/hooks/api/coach";
+import { LastLogged } from "@/components/players/LastLogged";
+import { playerFileHref } from "@/components/coach/entityLinks";
+import { mergeRoster } from "@/lib/roster/playerFile";
 import type { ConnectedPlayer } from "@/types";
 
 export default function PlayersPage() {
   const { t, formatDate } = useT();
-  const { connectedPlayers } = useConnections();
+  const { connectedPlayers: connections } = useConnections();
+  // Connections alone miss a player an academy assigned to this coach; the
+  // server's roster has both. If it fails, the page still works from the
+  // connections and each card says it could not load the last-logged line.
+  const roster = useCoachPlayers();
+  const connectedPlayers = useMemo(() => mergeRoster(connections, roster.data), [connections, roster.data]);
   // Team chips are derived from the teams the coach already has; no extra call per player.
   const { data: teams = [] } = useTeams();
   const [search, setSearch] = useState("");
@@ -121,18 +129,27 @@ export default function PlayersPage() {
             >
               <div className="min-w-0 space-y-1.5">
                 <p className="font-mono text-xs text-muted-foreground">{player.playerPublicId}</p>
-                <p className="text-xs text-muted-foreground">{t("players.connectedSince", { date: formatDate(new Date(player.connectedSince)) })}</p>
+                {player.connectedSince && (
+                  <p className="text-xs text-muted-foreground">{t("players.connectedSince", { date: formatDate(new Date(player.connectedSince)) })}</p>
+                )}
+                {/* Who to chase. Real records only — see server/src/coach. */}
+                <LastLogged player={roster.data?.find((p) => p.id === player.id)} isLoading={roster.isLoading} isError={!!roster.error} />
                 <PlayerTeamChips teams={teams} playerId={player.id} />
                 {/* What this player has coming up, so the whole roster reads at a glance. */}
                 <PlayerNextUp playerId={player.id} className="pt-1" />
               </div>
               {/*
                 Everything a coach can do with one player sits behind one menu.
-                Schedule and Calendar leave for pages pre-filtered to this
+                The file, Schedule and Calendar leave for pages about this
                 player; Stats and Equipment open drawers over this page.
               */}
               <div className="mt-3 flex items-center gap-2">
                 <StatusBadge status="active" />
+                <Button size="sm" variant="ghost" className="ml-auto gap-1 text-xs coarse:min-h-11" asChild>
+                  <Link to={playerFileHref(player.id)} aria-label={t("coachFile.openFor", { name: `${player.firstName} ${player.lastName}` })}>
+                    {t("coachFile.open")} <ArrowRight className="h-3 w-3" />
+                  </Link>
+                </Button>
                 <PlayerActionsMenu
                   player={player}
                   // `relative z-10` keeps this button above the card-wide
@@ -140,7 +157,7 @@ export default function PlayersPage() {
                   // opens the identity trigger’s copy of the menu instead —
                   // the same items, but anchored to the name rather than to
                   // the button that was pressed.
-                  className="relative z-10 ml-auto"
+                  className="relative z-10"
                   onViewStats={setStatsPlayer}
                   onViewEquipment={setEquipmentPlayer}
                 />

@@ -55,7 +55,10 @@ function connRow(overrides: Record<string, unknown> = {}) {
 
 /** Arrange a POST that will succeed. */
 function arrangeSendableRequest() {
-  db.user.findUnique.mockResolvedValue({ id: RECIPIENT });
+  db.user.findUnique.mockImplementation(async ({ where }: { where: { id: string } }) => ({
+    id: where.id,
+    role: where.id === SENDER ? "coach" : "player",
+  }));
   db.connectionRequest.findFirst.mockResolvedValue(null);
   db.connectionRequest.upsert.mockResolvedValue(connRow());
 }
@@ -133,7 +136,10 @@ describe("POST /api/connections — notifies the recipient", () => {
   });
 
   it("emits nothing when the request is REFUSED (409 duplicate)", async () => {
-    db.user.findUnique.mockResolvedValue({ id: RECIPIENT });
+    db.user.findUnique.mockImplementation(async ({ where }: { where: { id: string } }) => ({
+      id: where.id,
+      role: where.id === SENDER ? "coach" : "player",
+    }));
     db.connectionRequest.findFirst.mockResolvedValue(connRow({ status: "active" }));
 
     const res = await request(app)

@@ -13,12 +13,13 @@ import { interleave, slot, useT } from "@/lib/i18n";
 
 // Only the role keys live here; the label and blurb are looked up during render
 // so a language switch reaches them (a module constant would freeze to "en").
-// "observer" (the parent role) is deliberately not offered. An observer account
-// links to nothing today — the guardianship table has never had a row written
-// by any route — so offering it would create accounts that see an empty app.
-// The role still exists server-side and in every dashboard; this only removes
-// it from the door. Put it back here when guardianship linking ships.
-const roles: UserRole[] = ["player", "coach"];
+// "observer" is the parent role. A parent links to their child on the
+// Connections page and reads only that child; the server requires the account
+// to belong to an adult.
+const roles: UserRole[] = ["player", "coach", "observer"];
+
+/** Mirrors PARENT_MIN_AGE in server/src/auth/routes.ts. */
+const PARENT_MIN_AGE = 18;
 
 /** One live-checked rule under the password box. */
 function Rule({ met, children }: { met: boolean; children: React.ReactNode }) {
@@ -84,7 +85,10 @@ export default function SignUpPage() {
   // being asked for a guardian they no longer need, which is the safe direction.
   const age = form.dateOfBirth ? ageFromIsoDate(form.dateOfBirth, todayUtc()) : null;
   const dateOfBirthInvalid = form.dateOfBirth !== "" && age === null;
-  const isMinor = age !== null && age < policy.minorAgeThreshold;
+  const isParent = role === "observer";
+  const parentTooYoung = isParent && age !== null && age < PARENT_MIN_AGE;
+  // A parent account has no guardian route in: it is refused instead.
+  const isMinor = !isParent && age !== null && age < policy.minorAgeThreshold;
 
   const passwordLongEnough = form.password.length >= policy.passwordMinLength;
   const passwordsMatch = form.password.length > 0 && form.password === form.confirmPassword;
@@ -96,6 +100,7 @@ export default function SignUpPage() {
     if (!role) return setError(t("auth.signUp.errors.role"));
     if (!form.dateOfBirth) return setError(t("auth.signUp.errors.dateOfBirthMissing"));
     if (age === null) return setError(t("auth.signUp.errors.dateOfBirthInvalid"));
+    if (parentTooYoung) return setError(t("parent.signup.tooYoung", { age: PARENT_MIN_AGE }));
     if (!passwordLongEnough)
       return setError(t("auth.signUp.errors.passwordLength", { count: policy.passwordMinLength }));
     if (form.password !== form.confirmPassword) return setError(t("auth.signUp.errors.passwordMismatch"));
@@ -219,7 +224,9 @@ export default function SignUpPage() {
         <p id="dob-hint" className="text-xs text-muted-foreground">
           {dateOfBirthInvalid
             ? t("auth.signUp.dateOfBirthInvalid")
-            : t("auth.signUp.dateOfBirthHint", { age: policy.minorAgeThreshold })}
+            : isParent
+              ? t("parent.signup.hint", { age: PARENT_MIN_AGE })
+              : t("auth.signUp.dateOfBirthHint", { age: policy.minorAgeThreshold })}
         </p>
       </div>
 

@@ -260,10 +260,26 @@ describe("POST /api/sessions/propose — the happy path", () => {
     expect(created.data).toMatchObject({ teamId: "team-1", playerId: null });
     expect((created.data.constraints as { playerIds: string[] }).playerIds).toEqual([PLAYER, "player-2"]);
   });
+
+  it("leaves out a team member whose link has ended instead of refusing the whole team", async () => {
+    db.team.findUnique.mockResolvedValue({ id: "team-1", coachId: COACH, members: [{ playerId: PLAYER }, { playerId: "gone" }] });
+    db.coachAssignment.findUnique.mockImplementation(async ({ where }: { where: { coachId_playerId: { playerId: string } } }) =>
+      ({ status: where.coachId_playerId.playerId === "gone" ? "ended" : "active" }),
+    );
+    const res = await request(app)
+      .post(PROPOSE)
+      .set("Authorization", bearer(COACH))
+      .send(proposeBody({ playerIds: undefined, teamId: "team-1" }));
+    expect(res.status).toBe(201);
+    const created = firstCallArg<{ data: { constraints: { playerIds: string[] } } }>(db.generatedSession.create);
+    expect(created.data.constraints.playerIds).toEqual([PLAYER]);
+  });
 });
 
 describe("POST /api/sessions/:id/save", () => {
   const SAVE = "/api/sessions/gs-1/save";
+  // Still linked to everyone the session was proposed for.
+  beforeEach(() => assignment(true));
 
   function finalFrom(proposal: SessionProposal) {
     return {
@@ -315,6 +331,17 @@ describe("POST /api/sessions/:id/save", () => {
     const res = await request(app).post(SAVE).set("Authorization", bearer(COACH)).send(body);
     expect(res.status).toBe(400);
     expect(res.body.message).toMatch(/not-a-real-drill/);
+    expect(db.trainingPlan.create).not.toHaveBeenCalled();
+    expect(db.generatedSession.update).not.toHaveBeenCalled();
+  });
+
+  it("403 once the link to the player has ended, however long ago it was proposed — and writes nothing", async () => {
+    db.generatedSession.findUnique.mockResolvedValue(sessionRow());
+    db.academyMembership.findMany.mockResolvedValue([]);
+    db.drill.findMany.mockResolvedValue(LIBRARY_ROWS);
+    assignment(false);
+    const res = await request(app).post(SAVE).set("Authorization", bearer(COACH)).send(finalFrom(storedProposal()));
+    expect(res.status).toBe(403);
     expect(db.trainingPlan.create).not.toHaveBeenCalled();
     expect(db.generatedSession.update).not.toHaveBeenCalled();
   });

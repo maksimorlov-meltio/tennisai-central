@@ -2,9 +2,12 @@ import { describe, it, expect } from "vitest";
 import {
   computeAggregateStats,
   computeMatchStats,
+  computeMatchTrends,
   emptyAggregateStats,
   DEFAULT_RECENT_COUNT,
   type StatsMatchRow,
+  type TrendMatchRow,
+  type TrendMetricId,
 } from "./compute";
 
 /** Minimal row factory — only what a test cares about is overridden. */
@@ -459,5 +462,96 @@ describe("computeMatchStats", () => {
     // Unforced errors counted, forced errors not — a "total" would imply 0 forced.
     expect(computeMatchStats(row({ id: "m", unforcedErrors: 12 })).totalErrors).toBeUndefined();
     expect(computeMatchStats(row({ id: "m", forcedErrors: 4, unforcedErrors: 12 })).totalErrors).toBe(16);
+  });
+});
+
+// ── Trends over time ─────────────────────────────────────────────────────────
+describe("computeMatchTrends", () => {
+  const NOW = new Date("2026-12-23T12:00:00.000Z");
+  let n = 0;
+  /** `count` matches in a month, the first `wins` of them won. */
+  const inMonth = (month: string, count: number, wins = 0, extra: Partial<TrendMatchRow> = {}): TrendMatchRow[] =>
+    Array.from({ length: count }, (_, i) => ({
+      ...row({ id: `t${(n += 1)}`, date: `${month}-${String(i + 1).padStart(2, "0")}T00:00:00.000Z` }),
+      result: i < wins ? "win" : "loss",
+      ...extra,
+    }));
+  const of = (rows: TrendMatchRow[], metric: TrendMetricId) =>
+    computeMatchTrends(rows, NOW).series.find((s) => s.metric === metric)!;
+
+  it("has no buckets and claims no trend when nothing was logged", () => {
+    const { series } = computeMatchTrends([], NOW);
+    expect(series).toHaveLength(6);
+    for (const s of series) expect(s).toMatchObject({ enough: false, matches: 0, buckets: [] });
+  });
+
+  it("uses months when three of them reach the minimum, and keeps an empty month as null", () => {
+    const s = of([...inMonth("2026-01", 5, 1), ...inMonth("2026-02", 5, 3), ...inMonth("2026-04", 6, 4)], "winRatePct");
+    expect(s).toMatchObject({ granularity: "month", enough: true, matches: 16 });
+    expect(s.buckets).toEqual([
+      { start: "2026-01-01", value: 20, matches: 5, won: 1, total: 5 },
+      { start: "2026-02-01", value: 60, matches: 5, won: 3, total: 5 },
+      { start: "2026-03-01", value: null, matches: 0, won: 0, total: 0 },
+      { start: "2026-04-01", value: 66.7, matches: 6, won: 4, total: 6 },
+    ]);
+  });
+
+  it("states no percentage one result short of the minimum, but keeps the counts", () => {
+    const s = of([...inMonth("2026-01", 5), ...inMonth("2026-02", 5), ...inMonth("2026-03", 5), ...inMonth("2026-04", 4, 4)], "winRatePct");
+    expect(s.buckets[3]).toEqual({ start: "2026-04-01", value: null, matches: 4, won: 4, total: 4 });
+    // A real 0% is a value, not a gap.
+    expect(s.buckets[0].value).toBe(0);
+  });
+
+  it("falls back to quarters, across a year boundary", () => {
+    const s = of(
+      ["2025-11", "2025-12", "2026-01", "2026-02", "2026-04", "2026-06"].flatMap((m) => inMonth(m, 3, 2)),
+      "winRatePct",
+    );
+    expect(s).toMatchObject({ granularity: "quarter", enough: true });
+    expect(s.buckets.map((b) => [b.start, b.value, b.total])).toEqual([
+      ["2025-10-01", 66.7, 6],
+      ["2026-01-01", 66.7, 6],
+      ["2026-04-01", 66.7, 6],
+    ]);
+  });
+
+  it("does not call two good buckets a trend", () => {
+    expect(of([...inMonth("2026-01", 9), ...inMonth("2026-04", 9)], "winRatePct").enough).toBe(false);
+  });
+
+  it("pools counts, and ignores a zero denominator or half-entered counts", () => {
+    const serve = (firstServesIn: number | null, firstServeAttempts: number | null) =>
+      inMonth("2026-05", 1, 0, { firstServesIn, firstServeAttempts });
+    const s = of([...serve(10, 20), ...serve(30, 40), ...serve(0, 0), ...serve(5, null)], "firstServePct");
+    expect(s.buckets).toEqual([{ start: "2026-04-01", value: 66.7, matches: 2, won: 40, total: 60 }]);
+  });
+
+  it("needs two matches and 40 points for a points figure", () => {
+    const one = of(inMonth("2026-05", 1, 0, { firstServesIn: 60, firstServeAttempts: 100 }), "firstServePct");
+    const few = of(inMonth("2026-05", 3, 0, { firstServesIn: 6, firstServeAttempts: 13 }), "firstServePct");
+    const just = of(inMonth("2026-05", 2, 0, { firstServesIn: 10, firstServeAttempts: 20 }), "firstServePct");
+    expect([one, few, just].map((s) => s.buckets[0].value)).toEqual([null, null, 50]);
+  });
+
+  it("counts games from the set scores and leaves a match tie-break out", () => {
+    const scoreSets = [{ player: 6, opponent: 4 }, { player: 4, opponent: 6 }, { player: 10, opponent: 8 }];
+    const s = of(inMonth("2026-05", 2, 0, { scoreSets }), "gamesWonPct");
+    expect(s.buckets[0]).toMatchObject({ value: 50, won: 20, total: 40, matches: 2 });
+    expect(of(inMonth("2026-05", 2, 0, { scoreSets: [] }), "gamesWonPct").buckets).toEqual([]);
+  });
+
+  it("leaves out undated and future-dated matches", () => {
+    const s = of([...inMonth("2026-05", 5), row({ id: "x", date: "nope", result: "win" }), ...inMonth("2062-05", 5)], "winRatePct");
+    expect(s.matches).toBe(5);
+    expect(s.buckets).toHaveLength(1);
+  });
+
+  it("returns at most a year of months, ending at the last month with data", () => {
+    const months = Array.from({ length: 15 }, (_, i) => new Date(Date.UTC(2025, 6 + i, 1)).toISOString().slice(0, 7));
+    const s = of(months.flatMap((m) => inMonth(m, 5)), "winRatePct");
+    expect(s.buckets).toHaveLength(12);
+    expect(s.buckets[11].start).toBe("2026-09-01");
+    expect(s.matches).toBe(75);
   });
 });

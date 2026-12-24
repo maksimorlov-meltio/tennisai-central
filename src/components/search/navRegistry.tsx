@@ -33,6 +33,7 @@ import {
   User,
   Link2,
   AlertTriangle,
+  Building2,
   BarChart3,
   ClipboardList,
   ListChecks,
@@ -55,6 +56,8 @@ export const navItems: NavItem[] = [
   // No /profile entry: the account menu at the bottom of the sidebar owns it,
   // where the avatar already implies "this is you".
 
+  { to: "/child", labelKey: "parent.nav", icon: <User className="h-4 w-4" />, roles: ["observer"] },
+
   // Player nav
   { to: "/calendar", labelKey: "dashboard.nav.calendar", icon: <Calendar className="h-4 w-4" />, roles: ["player", "coach", "observer"] },
   { to: "/tournaments", labelKey: "dashboard.nav.tournaments", icon: <Trophy className="h-4 w-4" />, roles: ["player", "coach", "observer", "admin"] },
@@ -73,13 +76,13 @@ export const navItems: NavItem[] = [
   // was reachable only by typing the URL.
   { to: "/training-requests", labelKey: "dashboard.nav.trainingRequests", icon: <UserPlus className="h-4 w-4" />, roles: ["coach", "player"] },
 
+  { to: "/academy", labelKey: "dashboard.nav.academy", icon: <Building2 className="h-4 w-4" />, roles: ["player", "coach", "admin"] },
+
   // Shared — a coach lives in Connections (that's how players get attached).
-  { to: "/connections", labelKey: "dashboard.nav.connections", icon: <Link2 className="h-4 w-4" />, roles: ["player", "coach", "observer"] },
+  { to: "/connections", labelKey: "dashboard.nav.connections", icon: <Link2 className="h-4 w-4" />, roles: ["player", "coach", "observer", "admin"] },
   { to: "/notifications", labelKey: "dashboard.nav.notifications", icon: <Bell className="h-4 w-4" />, roles: ["player", "coach", "observer", "admin"] },
 
   // Admin nav
-  { to: "/admin/users", labelKey: "dashboard.nav.adminUsers", icon: <Users className="h-4 w-4" />, roles: ["admin"] },
-  { to: "/admin/relationships", labelKey: "dashboard.nav.adminRelationships", icon: <Link2 className="h-4 w-4" />, roles: ["admin"] },
   { to: "/admin/alerts", labelKey: "dashboard.nav.adminAlerts", icon: <AlertTriangle className="h-4 w-4" />, roles: ["admin"] },
 
   // No Settings entry: the page is a stub for every role. The settings that do

@@ -3,6 +3,7 @@ import { z } from "zod";
 import type { TrainingRequest, User } from "@prisma/client";
 import { prisma } from "../db";
 import { asyncHandler, requireAuth, ok, HttpError, type AuthedRequest } from "../http";
+import { assertCanActOnPlayer } from "../authz";
 import { createNotification } from "../notifications/routes";
 import { calendarLink, clashSuffix, findClashes } from "../calendar/clashes";
 
@@ -78,9 +79,13 @@ async function involved(id: string, userId: string): Promise<TRWithUsers> {
   return r;
 }
 
-/** Coach-only guard for approve/reject/reschedule. */
-function assertCoach(r: TRWithUsers, userId: string) {
+/**
+ * Coach-only guard for approve/reject/reschedule. The link must still be there:
+ * each of these sends the player a notification, two with the coach's own words.
+ */
+async function assertCoach(r: TRWithUsers, userId: string) {
   if (r.coachId !== userId) throw new HttpError(403, "Only the coach can act on this request");
+  await assertCanActOnPlayer(userId, r.playerId);
 }
 
 // GET /api/training-requests — requests the user is party to.
@@ -134,7 +139,7 @@ trainingRequestsRouter.post(
   asyncHandler(async (req: AuthedRequest, res) => {
     const { coachMessage } = messageSchema.parse(req.body ?? {});
     const r = await involved(req.params.id, req.userId!);
-    assertCoach(r, req.userId!);
+    await assertCoach(r, req.userId!);
 
     const playerName = `${r.player.firstName} ${r.player.lastName}`;
     const startDate = new Date(`${r.preferredDate}T${r.preferredStartTime}:00Z`);
@@ -188,7 +193,7 @@ trainingRequestsRouter.post(
   asyncHandler(async (req: AuthedRequest, res) => {
     const { coachMessage } = messageSchema.parse(req.body ?? {});
     const r = await involved(req.params.id, req.userId!);
-    assertCoach(r, req.userId!);
+    await assertCoach(r, req.userId!);
     const updated = await prisma.trainingRequest.update({
       where: { id: r.id },
       data: { status: "rejected", coachMessage },
@@ -211,7 +216,7 @@ trainingRequestsRouter.post(
   asyncHandler(async (req: AuthedRequest, res) => {
     const d = rescheduleSchema.parse(req.body);
     const r = await involved(req.params.id, req.userId!);
-    assertCoach(r, req.userId!);
+    await assertCoach(r, req.userId!);
     const updated = await prisma.trainingRequest.update({
       where: { id: r.id },
       data: {

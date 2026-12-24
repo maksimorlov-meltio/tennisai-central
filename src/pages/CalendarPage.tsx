@@ -5,7 +5,7 @@ import { parseDeepLinkDate, resolveDeepLinkedEvent } from "@/lib/calendar/deepLi
 import { Link, useSearchParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/auth/AuthContext";
-import { useConnections } from "@/store/ConnectionStore";
+import { useLinkedPlayers } from "@/hooks/api/parent";
 import { formatDate as formatDateIntl, getDateFnsLocale, interleave, slot, t as translate, useT } from "@/lib/i18n";
 
 /**
@@ -669,7 +669,7 @@ function circuitOf(t: Tournament): TournamentCircuit | undefined {
 export default function CalendarPage() {
   const { t, formatNumber } = useT();
   const { user } = useAuth();
-  const { connectedPlayers } = useConnections();
+  const connectedPlayers = useLinkedPlayers();
   const queryClient = useQueryClient();
   const role = user?.role ?? "player";
   const isPlayer = role === "player";
@@ -844,7 +844,10 @@ export default function CalendarPage() {
         return true;
       }
 
-      if (isObserver) return e.playerId ? connectedIds.has(e.playerId) : false;
+      if (isObserver) {
+        if (!e.playerId || !connectedIds.has(e.playerId)) return false;
+        return playerScope === "all" || e.playerId === playerScope;
+      }
       return true;
     });
 
@@ -1084,7 +1087,7 @@ export default function CalendarPage() {
     (playerScope === "all" ? 0 : 1) +
     (teamScope === "__all__" ? 0 : 1);
 
-  const showPlayerLabels = isCoach && playerScope === "all";
+  const showPlayerLabels = (isCoach || (isObserver && connectedPlayers.length > 1)) && playerScope === "all";
   const playerOptions = isCoach ? connectedPlayers.map((p) => ({ id: p.id, name: `${p.firstName} ${p.lastName}` })) : undefined;
 
   // Event summary counts
@@ -1189,14 +1192,25 @@ export default function CalendarPage() {
 
       {isObserver && <ReadOnlyBanner />}
 
+      {/* A parent of two chooses whose calendar is on screen. */}
+      {isObserver && connectedPlayers.length > 1 && (
+        <div role="group" aria-label={t("parent.picker")} className="flex flex-wrap gap-2">
+          {[{ id: "all", label: t("calendar.scope.allPlayers") }, ...connectedPlayers.map((p) => ({ id: p.id, label: `${p.firstName} ${p.lastName}` }))].map((c) => (
+            <Button key={c.id} size="sm" variant={playerScope === c.id ? "default" : "outline"} aria-pressed={playerScope === c.id} onClick={() => setPlayerScope(c.id)}>
+              {c.label}
+            </Button>
+          ))}
+        </div>
+      )}
+
       {/* The next tournament on the schedule, counted down. Follows the player
           filter, so a coach scoped to one player sees that player's event.
           Renders nothing when there is none. */}
       <NextTournamentBanner
         entries={playerTournaments}
-        scope={isCoach ? playerScope : "all"}
+        scope={isCoach || isObserver ? playerScope : "all"}
         viewerId={user?.id}
-        showPlayerName={isCoach && playerScope === "all"}
+        showPlayerName={(isCoach || (isObserver && connectedPlayers.length > 1)) && playerScope === "all"}
         teamPlayerIds={isCoach ? teamPlayerIds : null}
       />
 

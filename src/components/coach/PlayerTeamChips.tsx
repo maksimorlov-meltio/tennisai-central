@@ -4,8 +4,8 @@
 // Membership is derived on the client from the teams the coach already loads
 // (`useTeams()` — every team carries its `players[]`). No endpoint, no new
 // field on ConnectedPlayer: a second source of truth for the same fact would
-// only ever disagree with the first. Each chip deep-links to the team on the
-// Teams page (`/teams?team=<id>`), the same target the team menu uses.
+// only ever disagree with the first. Each chip links to the team's own page
+// (`/teams/<id>`), the same target the team menu uses.
 // ============================================================
 import { Link } from "react-router-dom";
 import { Users } from "lucide-react";

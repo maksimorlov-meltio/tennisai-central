@@ -3,7 +3,10 @@ import { z } from "zod";
 import type { Team, TeamMember, User } from "@prisma/client";
 import { prisma } from "../db";
 import { asyncHandler, requireAuth, ok, HttpError, type AuthedRequest } from "../http";
-import { assertCanActOnPlayer, requireRole } from "../authz";
+import { assertIsPlayerOrCoach, readablePlayerIds, requireRole } from "../authz";
+import { loadLastLogged } from "../coach/loadLastLogged";
+import { REMINDER_SELECT } from "../stringSetups/restringReminder";
+import { summariseTeam, windowsAt } from "./overview";
 
 export const teamsRouter = Router();
 teamsRouter.use(requireAuth);
@@ -16,7 +19,13 @@ const createSchema = z.object({
 
 const updateSchema = z.object({ name: z.string().min(1).optional() });
 
-const addMemberSchema = z.object({ playerUserId: z.string().min(1) });
+/** One player or several; several are added together or not at all. */
+const addMembersSchema = z
+  .union([
+    z.object({ playerUserId: z.string().min(1) }).transform((b) => [b.playerUserId]),
+    z.object({ playerUserIds: z.array(z.string().min(1)).min(1).max(50) }).transform((b) => b.playerUserIds),
+  ])
+  .transform((ids) => [...new Set(ids)]);
 
 type TeamWithMembers = Team & { members: (TeamMember & { player: User })[] };
 
@@ -38,6 +47,22 @@ function present(t: TeamWithMembers) {
   };
 }
 
+/**
+ * A coach sees a member only while linked to them. When a link ends the
+ * membership row stays (so a restored link restores the team), but the player
+ * drops out of every answer this router gives, and so out of every number the
+ * client counts from it.
+ */
+async function linkedOnly(teams: TeamWithMembers[], userId: string): Promise<TeamWithMembers[]> {
+  if (teams.every((t) => t.members.length === 0)) return teams;
+  const linked = new Set(await readablePlayerIds(userId));
+  return teams.map((t) => ({ ...t, members: t.members.filter((m) => linked.has(m.playerId)) }));
+}
+
+async function presentFor(userId: string, team: TeamWithMembers) {
+  return present((await linkedOnly([team], userId))[0]);
+}
+
 const withMembers = { members: { include: { player: true } } } as const;
 
 async function ownedTeam(id: string, userId: string): Promise<TeamWithMembers> {
@@ -56,7 +81,7 @@ teamsRouter.get(
       include: withMembers,
       orderBy: { createdAt: "desc" },
     });
-    return ok(res, rows.map(present));
+    return ok(res, (await linkedOnly(rows, req.userId!)).map(present));
   }),
 );
 
@@ -64,7 +89,76 @@ teamsRouter.get(
 teamsRouter.get(
   "/:id",
   asyncHandler(async (req: AuthedRequest, res) => {
-    return ok(res, present(await ownedTeam(req.params.id, req.userId!)));
+    return ok(res, await presentFor(req.userId!, await ownedTeam(req.params.id, req.userId!)));
+  }),
+);
+
+// GET /api/teams/:id/overview — the group at a glance, for its coach.
+//
+// Every read below is scoped to the members this coach is linked to right now,
+// and sessions to the ones this coach ran. Someone whose link has ended is in
+// no count, including those for weeks when they were still linked.
+teamsRouter.get(
+  "/:id/overview",
+  requireRole("coach"),
+  asyncHandler(async (req: AuthedRequest, res) => {
+    const me = req.userId!;
+    const [team] = await linkedOnly([await ownedTeam(req.params.id, me)], me);
+    const now = new Date();
+    const windows = windowsAt(now);
+    const ids = team.members.map((m) => m.playerId);
+    const mine = { playerId: { in: ids } };
+
+    const [lastLogged, sessions, matches, setups] = ids.length
+      ? await Promise.all([
+          loadLastLogged(ids, now),
+          prisma.training.findMany({
+            where: {
+              coachId: me,
+              status: { not: "cancelled" },
+              startDate: { gte: windows.previous.from },
+              endDate: { lte: now },
+              participants: { some: mine },
+            },
+            select: {
+              startDate: true,
+              teamId: true,
+              participants: { where: mine, select: { playerId: true, attendance: true } },
+            },
+          }),
+          prisma.match.findMany({
+            where: { ...mine, date: { gte: windows.previous.from, lte: now } },
+            select: { playerId: true, date: true, result: true },
+          }),
+          prisma.stringSetup.findMany({
+            where: mine,
+            select: { ...REMINDER_SELECT, playerId: true, racketItemId: true },
+          }),
+        ])
+      : [new Map(), [], [], []];
+
+    const summary = summariseTeam({
+      teamId: team.id,
+      playerIds: ids,
+      windows,
+      sessions: sessions ?? [],
+      matches: matches ?? [],
+      setups: setups ?? [],
+    });
+
+    return ok(res, {
+      team: present(team),
+      windowDays: summary.windowDays,
+      current: summary.current,
+      previous: summary.previous,
+      members: team.members.map((m) => ({
+        id: m.player.id,
+        firstName: m.player.firstName,
+        lastName: m.player.lastName,
+        lastLogged: lastLogged.get(m.playerId) ?? null,
+        ...summary.members.get(m.playerId)!,
+      })),
+    });
   }),
 );
 
@@ -98,7 +192,7 @@ teamsRouter.patch(
       data: { name: data.name },
       include: withMembers,
     });
-    return ok(res, present(team), "Team updated");
+    return ok(res, await presentFor(req.userId!, team), "Team updated");
   }),
 );
 
@@ -112,26 +206,35 @@ teamsRouter.delete(
   }),
 );
 
-// POST /api/teams/:id/members — add a player to the team.
+// POST /api/teams/:id/members — add one player or several to the team.
 teamsRouter.post(
   "/:id/members",
   asyncHandler(async (req: AuthedRequest, res) => {
-    const { playerUserId } = addMemberSchema.parse(req.body);
+    const playerIds = addMembersSchema.parse(req.body);
     await ownedTeam(req.params.id, req.userId!);
 
-    const player = await prisma.user.findUnique({ where: { id: playerUserId } });
-    if (!player) throw new HttpError(404, "Player not found");
-    // Only actual players may be added, and only ones this coach may act on.
-    if (player.role !== "player") throw new HttpError(400, "Only players can be added to a team");
-    await assertCanActOnPlayer(req.userId!, playerUserId);
+    // Everybody is checked before anybody is written.
+    for (const playerId of playerIds) {
+      const player = await prisma.user.findUnique({ where: { id: playerId } });
+      if (!player) throw new HttpError(404, "Player not found");
+      if (player.role !== "player") throw new HttpError(400, "Only players can be added to a team");
+      // The player's coach, not merely someone who may act for them: a coach who
+      // is only this child's guardian could otherwise add a member that no read
+      // here would ever show.
+      await assertIsPlayerOrCoach(req.userId!, playerId);
+    }
 
-    await prisma.teamMember.upsert({
-      where: { teamId_playerId: { teamId: req.params.id, playerId: playerUserId } },
-      update: {},
-      create: { teamId: req.params.id, playerId: playerUserId },
-    });
+    await prisma.$transaction(
+      playerIds.map((playerId) =>
+        prisma.teamMember.upsert({
+          where: { teamId_playerId: { teamId: req.params.id, playerId } },
+          update: {},
+          create: { teamId: req.params.id, playerId },
+        }),
+      ),
+    );
     const team = await prisma.team.findUnique({ where: { id: req.params.id }, include: withMembers });
-    return ok(res, present(team as TeamWithMembers), "Player added");
+    return ok(res, await presentFor(req.userId!, team as TeamWithMembers), "Players added");
   }),
 );
 
@@ -144,6 +247,6 @@ teamsRouter.delete(
       where: { teamId: req.params.id, playerId: req.params.playerId },
     });
     const team = await prisma.team.findUnique({ where: { id: req.params.id }, include: withMembers });
-    return ok(res, present(team as TeamWithMembers), "Player removed");
+    return ok(res, await presentFor(req.userId!, team as TeamWithMembers), "Player removed");
   }),
 );

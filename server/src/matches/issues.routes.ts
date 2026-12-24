@@ -140,6 +140,8 @@ matchIssuesRouter.patch(
   asyncHandler(async (req: AuthedRequest, res) => {
     const input = updateMatchIssueSchema.parse(req.body);
     const existing = await ownIssue(req.params.id, req.userId!);
+    // The player reads this: a coach's new words need a link that still stands.
+    await matchForIssues(existing.matchId, req.userId!);
 
     const issue = await prisma.matchIssue.update({
       where: { id: existing.id },

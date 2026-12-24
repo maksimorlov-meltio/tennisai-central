@@ -14,7 +14,7 @@
 // live in src/test/vaulJsdom.ts and are installed per sheet-test file.
 // The Radix Selects are never opened here (jsdom lacks the pointer-capture
 // APIs they need); the coach form pre-selects its only target, and the player
-// form's Selects default to "not recorded" / "hard".
+// form's one Select (surface) has a default.
 // ============================================================================
 
 import { describe, it, expect, vi, beforeAll, beforeEach, afterEach } from "vitest";
@@ -29,6 +29,10 @@ const auth = { role: "coach" as UserRole };
 const createTraining = { mutateAsync: vi.fn(), isPending: false };
 const createMatch = { mutateAsync: vi.fn(), isPending: false };
 const createOpponent = { mutateAsync: vi.fn(), isPending: false };
+const matches: Array<Record<string, unknown>> = [];
+const opponents: Array<Record<string, unknown>> = [];
+const addIssue = { mutateAsync: vi.fn(), isPending: false };
+const deleteIssue = { mutateAsync: vi.fn(), isPending: false };
 const connections = { connectedPlayers: [] as Array<{ id: string; firstName: string; lastName: string }> };
 
 vi.mock("@/auth/AuthContext", () => ({
@@ -40,19 +44,31 @@ vi.mock("@/store/ConnectionStore", () => ({
 vi.mock("@/hooks/api/queries", () => ({
   useTeams: () => ({ data: [] }),
   useCreateTraining: () => createTraining,
+  useTrainings: () => ({ data: [] }),
+  usePlayerTournaments: () => ({ data: [] }),
 }));
 vi.mock("@/hooks/api/matches", () => ({
-  useOpponents: () => ({ data: [] }),
+  useOpponents: () => ({ data: opponents }),
+  useMatches: () => ({ data: matches }),
   useCreateMatch: () => createMatch,
   useCreateOpponent: () => createOpponent,
+}));
+
+vi.mock("@/hooks/api/matchIssues", () => ({
+  useAddMatchIssue: () => addIssue,
+  useDeleteMatchIssue: () => deleteIssue,
 }));
 
 import { QuickActions } from "@/components/mobile/QuickActions";
 
 beforeEach(() => {
-  createTraining.mutateAsync.mockReset().mockResolvedValue({ data: {} });
-  createMatch.mutateAsync.mockReset().mockResolvedValue({ data: {} });
-  createOpponent.mutateAsync.mockReset();
+  createTraining.mutateAsync.mockReset().mockImplementation(async (input) => ({ data: { ...input, id: "t-new" } }));
+  createMatch.mutateAsync.mockReset().mockImplementation(async (input) => ({ data: { ...input, id: "m-new" } }));
+  matches.length = 0;
+  opponents.length = 0;
+  createOpponent.mutateAsync.mockReset().mockImplementation(async (input) => ({ data: { ...input, id: "o-new" } }));
+  addIssue.mutateAsync.mockReset().mockImplementation(async ({ input }) => ({ data: { id: `i-${input.tag}`, ...input } }));
+  deleteIssue.mutateAsync.mockReset().mockResolvedValue({ data: null });
   connections.connectedPlayers = [{ id: "p1", firstName: "Alice", lastName: "Adams" }];
 });
 afterEach(cleanup);
@@ -84,13 +100,15 @@ describe("the list (tap one)", () => {
     expect(within(sheet).queryByRole("button", { name: /match score/i })).not.toBeInTheDocument();
   });
 
-  it("offers a player exactly one action: enter a match score", async () => {
+  it("offers a player four actions: check-in, score, string job, expense", async () => {
     auth.role = "player";
     render(<QuickActions />);
     const { sheet } = await openSheet();
 
-    expect(within(sheet).getAllByRole("listitem")).toHaveLength(1);
+    expect(within(sheet).getAllByRole("listitem")).toHaveLength(4);
     expect(within(sheet).getByRole("button", { name: /enter a match score/i })).toBeInTheDocument();
+    expect(within(sheet).getByRole("button", { name: /log a string job/i })).toBeInTheDocument();
+    expect(within(sheet).getByRole("button", { name: /add an expense/i })).toBeInTheDocument();
     expect(within(sheet).queryByRole("button", { name: /log a training/i })).not.toBeInTheDocument();
   });
 
@@ -138,7 +156,9 @@ describe("coach → log a training (tap two)", () => {
     expect(payload).not.toHaveProperty("teamId");
     expect(new Date(payload.endDate).getTime() - new Date(payload.startDate).getTime()).toBe(60 * 60_000);
 
-    // Success closes the sheet.
+    // The coach is told what it changed, then closes the sheet.
+    expect(await within(sheet).findByText("First session on file with Alice Adams.")).toBeInTheDocument();
+    await user.click(within(sheet).getByRole("button", { name: "Done" }));
     await waitFor(() => expect(trigger()).toHaveAttribute("data-state", "closed"));
   });
 
@@ -182,7 +202,6 @@ describe("player → enter a match score (tap two)", () => {
 
     await user.type(await within(sheet).findByLabelText("Set 1 — You"), "6");
     await user.type(within(sheet).getByLabelText("Set 1 — Opponent"), "4");
-    await user.click(within(sheet).getByRole("button", { name: "Add set" }));
     await user.type(within(sheet).getByLabelText("Set 2 — You"), "7");
     await user.type(within(sheet).getByLabelText("Set 2 — Opponent"), "5");
     await user.click(within(sheet).getByRole("button", { name: "Save score" }));
@@ -198,13 +217,133 @@ describe("player → enter a match score (tap two)", () => {
         { player: 6, opponent: 4 },
         { player: 7, opponent: 5 },
       ],
+      result: "win", // two finished sets to none: the score says so
     });
     // Not recorded ⇒ not sent. Nothing is invented on the player's behalf.
     expect(payload).not.toHaveProperty("opponentId");
-    expect(payload).not.toHaveProperty("result");
     expect(createOpponent.mutateAsync).not.toHaveBeenCalled();
 
+    expect(await within(sheet).findByText(/First match on file/)).toBeInTheDocument();
+    await user.click(within(sheet).getByRole("button", { name: "Done" }));
     await waitFor(() => expect(trigger()).toHaveAttribute("data-state", "closed"));
+  });
+
+  it("prefills the surface from the last match on file", async () => {
+    matches.push({ id: "a", date: "2026-05-01", surface: "grass" }, { id: "b", date: "2026-06-01", surface: "clay" });
+    render(<QuickActions />);
+    const { user, sheet } = await openSheet();
+    await user.click(within(sheet).getByRole("button", { name: /enter a match score/i }));
+    await user.type(await within(sheet).findByLabelText("Set 1 — You"), "6");
+    await user.type(within(sheet).getByLabelText("Set 1 — Opponent"), "4");
+    await user.click(within(sheet).getByRole("button", { name: "Save score" }));
+    await waitFor(() => expect(createMatch.mutateAsync).toHaveBeenCalled());
+    expect(createMatch.mutateAsync.mock.calls[0][0].surface).toBe("clay");
+  });
+
+  async function openScore() {
+    render(<QuickActions />);
+    const { user, sheet } = await openSheet();
+    await user.click(within(sheet).getByRole("button", { name: /enter a match score/i }));
+    return { user, sheet };
+  }
+  const chip = (sheet: HTMLElement, name: string) => within(sheet).getByRole("button", { name });
+  const save = async (user: ReturnType<typeof userEvent.setup>, sheet: HTMLElement) => {
+    await user.click(chip(sheet, "Save score"));
+    await waitFor(() => expect(createMatch.mutateAsync).toHaveBeenCalled());
+    return createMatch.mutateAsync.mock.calls.at(-1)![0];
+  };
+
+  it("takes the whole score from one tap plus digits, then opponent and save: three taps", async () => {
+    opponents.push({ id: "o1", firstName: "Marta", lastName: "Ruiz", createdAt: "2026-01-01" });
+    const { user, sheet } = await openScore();
+    await user.click(within(sheet).getByLabelText("Set 1 — You"));
+    await user.keyboard("6463"); // the cursor moves on after each digit
+    await user.click(chip(sheet, "Marta Ruiz"));
+    expect(await save(user, sheet)).toMatchObject({
+      scoreSets: [{ player: 6, opponent: 4 }, { player: 6, opponent: 3 }],
+      result: "win",
+      opponentId: "o1",
+    });
+  });
+
+  it("does not jump after a 1, which may become 10", async () => {
+    const { user, sheet } = await openScore();
+    await user.click(within(sheet).getByLabelText("Set 1 — You"));
+    await user.keyboard("10");
+    expect(within(sheet).getByLabelText("Set 1 — You")).toHaveValue(10);
+  });
+
+  it("opens a third set once two are split, and leaves the result to the player until it is filled", async () => {
+    const { user, sheet } = await openScore();
+    await user.click(within(sheet).getByLabelText("Set 1 — You"));
+    await user.keyboard("6436");
+    expect(within(sheet).getByLabelText("Set 3 — You")).toBeInTheDocument();
+    expect(chip(sheet, "Win")).toHaveAttribute("aria-pressed", "false");
+    expect(chip(sheet, "Loss")).toHaveAttribute("aria-pressed", "false");
+    expect(await save(user, sheet)).not.toHaveProperty("result");
+  });
+
+  it("lets a tap overrule the score, and says what the score reads as", async () => {
+    const { user, sheet } = await openScore();
+    await user.click(within(sheet).getByLabelText("Set 1 — You"));
+    await user.keyboard("6463");
+    await user.click(chip(sheet, "Loss"));
+    expect(within(sheet).getByText(/The score reads as a win/)).toBeInTheDocument();
+    expect((await save(user, sheet)).result).toBe("loss");
+  });
+
+  it("creates a typed opponent, once, even when the match save has to be retried", async () => {
+    createMatch.mutateAsync.mockRejectedValueOnce({ message: "Network down" });
+    const { user, sheet } = await openScore();
+    await user.type(within(sheet).getByLabelText("Set 1 — You"), "6");
+    await user.type(within(sheet).getByLabelText("Set 1 — Opponent"), "4");
+    await user.type(within(sheet).getByLabelText("Opponent"), "Lucia");
+    await user.click(chip(sheet, "Save score"));
+    await within(sheet).findByRole("alert");
+    expect((await save(user, sheet)).opponentId).toBe("o-new");
+    expect(createOpponent.mutateAsync.mock.calls).toEqual([[{ firstName: "Lucia", lastName: "" }]]);
+  });
+
+  it("reuses somebody already on file when their name is typed", async () => {
+    opponents.push({ id: "o1", firstName: "Lucía", lastName: "Gómez", createdAt: "2026-01-01" });
+    const { user, sheet } = await openScore();
+    await user.type(within(sheet).getByLabelText("Set 1 — You"), "6");
+    await user.type(within(sheet).getByLabelText("Set 1 — Opponent"), "4");
+    await user.type(within(sheet).getByLabelText("Opponent"), "lucia gomez");
+    expect((await save(user, sheet)).opponentId).toBe("o1");
+    expect(createOpponent.mutateAsync).not.toHaveBeenCalled();
+  });
+
+  async function saved() {
+    const view = await openScore();
+    await view.user.type(within(view.sheet).getByLabelText("Set 1 — You"), "4");
+    await view.user.type(within(view.sheet).getByLabelText("Set 1 — Opponent"), "6");
+    await save(view.user, view.sheet);
+    await within(view.sheet).findByText("What needs work?");
+    return view;
+  }
+
+  it("offers tags only after the save, stops at three, and takes one back", async () => {
+    const { user, sheet } = await saved();
+    expect(addIssue.mutateAsync).not.toHaveBeenCalled();
+    for (const tag of ["Serve", "Footwork", "Mental", "Tactics"]) await user.click(chip(sheet, tag));
+    expect(addIssue.mutateAsync.mock.calls.map(([v]) => v)).toEqual(
+      ["serve", "footwork", "mental"].map((tag) => ({ matchId: "m-new", input: { tag } })),
+    );
+    expect(chip(sheet, "Tactics")).toHaveAttribute("aria-pressed", "false");
+
+    await user.click(chip(sheet, "Serve"));
+    expect(deleteIssue.mutateAsync).toHaveBeenCalledWith({ id: "i-serve", matchId: "m-new" });
+    await user.click(chip(sheet, "Tactics"));
+    expect(chip(sheet, "Tactics")).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("unpicks a tag that was not saved, and says the match is safe", async () => {
+    addIssue.mutateAsync.mockRejectedValue(new Error("x"));
+    const { user, sheet } = await saved();
+    await user.click(chip(sheet, "Serve"));
+    expect(await within(sheet).findByRole("alert")).toHaveTextContent("The match itself is saved.");
+    expect(chip(sheet, "Serve")).toHaveAttribute("aria-pressed", "false");
   });
 
   it("refuses an empty score without calling the API", async () => {

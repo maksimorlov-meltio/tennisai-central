@@ -80,6 +80,9 @@ describe("GET /api/players/:playerId/equipment", () => {
 
   it("lets a coach linked by an active CONNECTION read the list", async () => {
     db.connectionRequest.findFirst.mockResolvedValue({ id: "conn-1" });
+    db.user.findUnique.mockImplementation(async ({ where }: { where: { id: string } }) => ({
+      role: where.id === COACH ? "coach" : "player",
+    }));
     const res = await request(app).get(`/api/players/${ALICE}/equipment`).set("Authorization", bearer(COACH));
     expect(res.status).toBe(200);
   });

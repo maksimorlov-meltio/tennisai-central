@@ -11,6 +11,7 @@ import type {
   AggregateMatchStats,
   ApiResponse,
   MatchCreateInput,
+  MatchTrends,
   MatchUpdateInput,
   MatchView,
 } from "@/types";
@@ -54,6 +55,15 @@ export const matchesApi = {
       return { data: emptyAggregateStats() };
     }
     return apiClient.get(`/matches/stats${qs({ playerId, recent })}`);
+  },
+
+  /** The same figures by month or quarter, each with its sample. */
+  async getMatchTrends(playerId: string): Promise<ApiResponse<MatchTrends>> {
+    if (!LIVE_API) {
+      await delay();
+      return { data: { playerId, minimum: { results: 0, points: 0, matches: 0, buckets: 0 }, series: [] } };
+    }
+    return apiClient.get(`/matches/stats/trends${qs({ playerId })}`);
   },
 
   async getMatch(id: string): Promise<ApiResponse<MatchView>> {

@@ -13,6 +13,12 @@ import { isPushConfigured, sendPushToUser } from "../push/webpush";
  */
 
 export interface DeliverInput {
+  /**
+   * Normally omitted. A caller that must never notify twice about one thing
+   * passes an id derived from that thing; the primary key then rejects the
+   * second create (Prisma P2002) before anything is delivered.
+   */
+  id?: string;
   userId: string;
   type: string;
   title: string;
@@ -74,14 +80,18 @@ export function categoryForType(type: string): CategoryFlag {
     // Connection requests live in the same bucket: the notification-settings UI
     // labels `requestApprovals` "Connection Requests", so a user who turns that
     // toggle off must stop getting connection mail/push too.
+    case "academy_invitation":
     case "connection_request_created":
     case "connection_request_approved":
     case "connection_request_rejected":
+    case "player_adult_linked":
       return "requestApprovals";
     case "finance_update":
       return "financeUpdates";
     case "ai_insight":
       return "aiInsightUpdates";
+    // Equipment has no switch of its own; the general one covers it.
+    case "restring_due":
     case "system":
     case "calendar_event_created":
     case "calendar_event_updated":
@@ -134,6 +144,7 @@ export async function createAndDeliverNotification(
 ): Promise<Notification> {
   const notification = await prisma.notification.create({
     data: {
+      ...(input.id ? { id: input.id } : {}),
       userId: input.userId,
       type: input.type,
       title: input.title,

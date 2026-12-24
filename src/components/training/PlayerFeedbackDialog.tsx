@@ -5,6 +5,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 import { Battery, Zap } from "lucide-react";
+import { feedbackBy } from "@/lib/roster/playerFile";
 import type { TrainingSession, PlayerSessionFeedback, PlayerFeeling, PlayerFeedbackTag } from "@/types";
 import { PLAYER_FEEDBACK_TAGS } from "@/types";
 import { useT } from "@/lib/i18n";
@@ -21,13 +22,15 @@ interface PlayerFeedbackDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   training: TrainingSession;
+  /** Whose check-in this is: the signed-in player. */
+  playerId: string;
   onSave: (feedback: PlayerSessionFeedback) => void;
   saving?: boolean;
 }
 
-export function PlayerFeedbackDialog({ open, onOpenChange, training, onSave, saving }: PlayerFeedbackDialogProps) {
+export function PlayerFeedbackDialog({ open, onOpenChange, training, playerId, onSave, saving }: PlayerFeedbackDialogProps) {
   const { t } = useT();
-  const existing = training.playerSessionFeedback;
+  const existing = feedbackBy(playerId, training);
   const [feeling, setFeeling] = useState<PlayerFeeling | null>(existing?.feeling ?? null);
   const [energy, setEnergy] = useState(existing?.energyLevel ?? 3);
   const [tags, setTags] = useState<PlayerFeedbackTag[]>(existing?.tags ?? []);
@@ -47,6 +50,7 @@ export function PlayerFeedbackDialog({ open, onOpenChange, training, onSave, sav
       tags,
       note: note.trim() || undefined,
       submittedAt: new Date().toISOString(),
+      submittedBy: playerId,
     });
     onOpenChange(false);
   };

@@ -24,6 +24,7 @@ import {
   HOT_THIN_PHYSICS,
   COLD_HEAVY_PHYSICS,
 } from "./__fixtures__/strings";
+import type { StringsInput } from "./strings";
 
 const codes = (r: { reasons: { code: string }[] }) => r.reasons.map((x) => x.code);
 const allText = (r: { reasons: { textEn: string }[]; cautions: { textEn: string }[]; material: { why: string }; alternatives: { why: string }[] }) =>
@@ -152,7 +153,7 @@ describe("recommendStrings — conditions at the next tournament", () => {
 
   it("adds tension for hot, thin air", () => {
     const plain = recommendStrings(base);
-    const hot = recommendStrings({ ...base, nextTournament: { name: "Denver Open", startDate: "2026-09-20T00:00:00.000Z", physics: HOT_THIN_PHYSICS } });
+    const hot = recommendStrings({ ...base, event: { name: "Denver Open", startDate: "2026-09-20T00:00:00.000Z", physics: HOT_THIN_PHYSICS } });
     expect(HOT_THIN_PHYSICS.densityVsReferencePct).toBeLessThan(-3);
     expect(codes(hot)).toContain("conditions_hot_thin");
     expect(hot.tension.mainsKg[0]).toBeGreaterThan(plain.tension.mainsKg[0]);
@@ -162,7 +163,7 @@ describe("recommendStrings — conditions at the next tournament", () => {
 
   it("removes tension for cold, heavy air", () => {
     const plain = recommendStrings(base);
-    const cold = recommendStrings({ ...base, nextTournament: { name: "Winter Indoor", startDate: "2026-12-01T00:00:00.000Z", physics: COLD_HEAVY_PHYSICS } });
+    const cold = recommendStrings({ ...base, event: { name: "Winter Indoor", startDate: "2026-12-01T00:00:00.000Z", physics: COLD_HEAVY_PHYSICS } });
     expect(COLD_HEAVY_PHYSICS.densityVsReferencePct).toBeGreaterThan(3);
     expect(codes(cold)).toContain("conditions_cold_heavy");
     expect(cold.tension.mainsKg[0]).toBeLessThanOrEqual(plain.tension.mainsKg[0]);
@@ -172,7 +173,7 @@ describe("recommendStrings — conditions at the next tournament", () => {
 
   it("says so and changes nothing when the tournament has no physics (no weather, no coordinates)", () => {
     const plain = recommendStrings(base);
-    const none = recommendStrings({ ...base, nextTournament: { name: "Somewhere", startDate: "2026-10-01T00:00:00.000Z", physics: null } });
+    const none = recommendStrings({ ...base, event: { name: "Somewhere", startDate: "2026-10-01T00:00:00.000Z", physics: null } });
     expect(codes(none)).toContain("conditions_unavailable");
     expect(none.tension.mainsKg).toEqual(plain.tension.mainsKg);
   });
@@ -180,7 +181,7 @@ describe("recommendStrings — conditions at the next tournament", () => {
   it("says so when the conditions are ordinary", () => {
     const mild = recommendStrings({
       ...base,
-      nextTournament: { name: "Home Club Open", startDate: "2026-09-20T00:00:00.000Z", physics: { airDensity: 1.2, densityVsReferencePct: 0.4, pressureHPa: 1013, speed: "neutral", bounce: "neutral", drivers: [] } },
+      event: { name: "Home Club Open", startDate: "2026-09-20T00:00:00.000Z", physics: { airDensity: 1.2, densityVsReferencePct: 0.4, pressureHPa: 1013, speed: "neutral", bounce: "neutral", drivers: [] } },
     });
     expect(codes(mild)).toContain("conditions_neutral");
   });
@@ -305,7 +306,7 @@ describe("recommendStrings — priorities and spin", () => {
 
 describe("recommendStrings — output hygiene", () => {
   it("is deterministic", () => {
-    const input = stringsInput({ history: P1_HISTORY, prefs: { wantsMoreSpin: true }, nextTournament: { name: "X", startDate: "2026-10-01T00:00:00.000Z", physics: HOT_THIN_PHYSICS } });
+    const input = stringsInput({ history: P1_HISTORY, prefs: { wantsMoreSpin: true }, event: { name: "X", startDate: "2026-10-01T00:00:00.000Z", physics: HOT_THIN_PHYSICS } });
     expect(recommendStrings(input)).toEqual(recommendStrings(input));
   });
 
@@ -335,5 +336,140 @@ describe("recommendStrings — output hygiene", () => {
   it("returns an empty pick list rather than a wrong one when the material is absent from the slice", () => {
     const r = recommendStrings(stringsInput({ prefs: { wantsArmComfort: true }, catalogue: CATALOGUE_STRINGS.filter((s) => s.material !== "multifilament") }));
     expect(r.pickFromCatalogue.productIds).toEqual([]);
+  });
+});
+
+// ── Venue: the event as a first-class answer ────────────────────────────────
+describe("recommendStrings — surface at the event", () => {
+  const MILD = { airDensity: 1.2, densityVsReferencePct: 0, pressureHPa: 1013, speed: "neutral" as const, bounce: "neutral" as const, drivers: [] };
+  const event = (o: Partial<NonNullable<StringsInput["event"]>> = {}) => ({
+    name: "Event", startDate: "2026-10-01T00:00:00.000Z", surface: "Hard", indoorOutdoor: "outdoor", physics: MILD, basis: "forecast" as const, ...o,
+  });
+  /** Last strung at 25 kg, the middle of the 23–27 band, so neither edge interferes. */
+  const AT_25 = [{ strungAt: "2026-08-01T00:00:00.000Z", tensionMainsKg: 25 }];
+  const run = (surface: string, preferredSurface: string | undefined, o: Partial<StringsInput> = {}) =>
+    recommendStrings(stringsInput({ history: AT_25, profile: { ...ADULT_ADVANCED, preferredSurface }, event: event({ surface }), ...o }));
+
+  it("hard-court player on clay: half a kilo less, said as 'X instead of Y'", () => {
+    const r = run("Clay", "hard");
+    expect(codes(r)).toContain("surface_clay_slower");
+    expect(r.venue).toMatchObject({ headline: "change", eventKg: 24.5, insteadOfKg: 25, comparedWith: "last_job", deltaKg: -0.5, confidence: "low" });
+    expect(r.tension.mainsKg).toEqual([24, 25]);
+  });
+
+  it("clay player on clay: not lowered a second time", () => {
+    const r = run("Clay", "clay");
+    expect(codes(r)).toContain("surface_same_as_usual");
+    expect(r.venue).toMatchObject({ headline: "keep", eventKg: 25, deltaKg: 0 });
+  });
+
+  it.each(["Hard", "Grass"])("clay player on %s: half a kilo more", (surface) => {
+    const r = run(surface, "clay");
+    expect(codes(r)).toContain("surface_faster_than_clay");
+    expect(r.venue).toMatchObject({ headline: "change", eventKg: 25.5, deltaKg: 0.5 });
+  });
+
+  it("clay with no preferred surface: gives the direction, changes nothing, names what is missing", () => {
+    const r = run("Clay", undefined);
+    expect(r.venue!.deltaKg).toBe(0);
+    expect(r.reasons.find((x) => x.code === "surface_usual_unknown")!.textEn).toMatch(/Your profile does not say/);
+  });
+
+  it("grass from hard: no published size, so no number", () => {
+    const r = run("Grass", "hard");
+    expect(codes(r)).toContain("surface_no_rule");
+    expect(r.venue!.deltaKg).toBe(0);
+  });
+
+  it.each(["Unknown", "Carpet", "Artificial grass", ""])("has no rule for surface %j", (surface) => {
+    const r = run(surface, "clay");
+    expect(codes(r)).toContain("surface_unknown");
+    expect(r.venue!.deltaKg).toBe(0);
+  });
+
+  it("without a history, clay lowers the starting point and says what it is compared with", () => {
+    const r = run("Clay", "clay", { history: [] });
+    expect(r.venue).toMatchObject({ headline: "change", eventKg: 25, insteadOfKg: 25.5, comparedWith: "starting_point", deltaKg: -0.5 });
+  });
+
+  it("caps air and surface together at one kilo and says so — both directions", () => {
+    const cold = run("Clay", "hard", { event: event({ surface: "Clay", physics: { ...MILD, densityVsReferencePct: 9 } }) });
+    expect(codes(cold)).toContain("venue_capped");
+    expect(cold.venue!.deltaKg).toBe(-1);
+    const thin = run("Hard", "clay", { event: event({ physics: HOT_THIN_PHYSICS }) });
+    expect(codes(thin)).toContain("venue_capped");
+    expect(thin.venue!.deltaKg).toBe(1);
+  });
+
+  it("does not claim a cap when nothing was capped, and says when the two cancel out", () => {
+    const r = run("Clay", "hard", { event: event({ surface: "Clay", physics: { ...MILD, densityVsReferencePct: -4 } }) });
+    expect(codes(r)).toContain("venue_cancel_out");
+    expect(codes(r)).not.toContain("venue_capped");
+    expect(r.venue).toMatchObject({ headline: "keep", deltaKg: 0 });
+  });
+
+  it("NEVER raises a frequent breaker for the venue — declared or from history, with or without a surface step", () => {
+    const thin = event({ physics: HOT_THIN_PHYSICS });
+    const profile = { ...ADULT_ADVANCED, preferredSurface: "clay" };
+    for (const o of [{ history: AT_25, prefs: { breaksOften: true } }, { history: BREAKER_HISTORY }, { history: [], prefs: { breaksOften: true } }]) {
+      const without = recommendStrings(stringsInput({ profile, ...o }));
+      const r = recommendStrings(stringsInput({ profile, event: thin, ...o }));
+      expect(codes(r)).toContain("venue_breaker_hold");
+      expect(codes(r)).toContain("gauge_thicker_for_breaks");
+      expect(r.venue!.deltaKg).toBe(0);
+      expect(r.tension.mainsKg).toEqual(without.tension.mainsKg);
+    }
+  });
+
+  it("still lowers a breaker for the venue", () => {
+    const r = run("Clay", "hard", { prefs: { breaksOften: true } });
+    expect(r.venue!.deltaKg).toBe(-0.5);
+    expect(codes(r)).not.toContain("venue_breaker_hold");
+  });
+
+  it("never lifts a junior, a comfort player or an unknown age above the middle of the range", () => {
+    const thin = event({ physics: HOT_THIN_PHYSICS });
+    const profiles = [JUNIOR_U14, { ...ADULT_ADVANCED, ageBand: "u16" as const }, { ...ADULT_ADVANCED, ageBand: "u18" as const }, PAIN_MENTIONED, UNKNOWN_PROFILE];
+    for (const p of profiles) {
+      for (const kg of [23, 24, 25, 26, 27]) {
+        const history = [{ strungAt: "2026-08-01T00:00:00.000Z", tensionMainsKg: kg }];
+        const profile = { ...p, preferredSurface: "clay" };
+        const base = recommendStrings(stringsInput({ profile, history }));
+        const r = recommendStrings(stringsInput({ profile, history, event: thin }));
+        expect(r.tension.mainsKg[1]).toBeLessThanOrEqual(Math.max(25.5, base.tension.mainsKg[1]));
+        if (r.venue!.deltaKg > 0) expect(codes(r)).toContain("venue_comfort_note");
+        else expect(codes(r)).toContain("venue_lower_half_hold");
+      }
+    }
+  });
+
+  it("says what the air figure is: a multi-year average is never called a forecast, and an assumed altitude is named", () => {
+    const r = run("Hard", "hard", { event: event({ physics: HOT_THIN_PHYSICS, basis: "typical", basedOnYears: 5, altitudeAssumed: true }) });
+    const text = r.reasons.find((x) => x.code === "conditions_hot_thin")!.textEn;
+    expect(text).toMatch(/too early for a forecast.*average.*5 previous years/);
+    expect(text).toMatch(/sea level is assumed/);
+    expect(r.venue).toMatchObject({ basis: "typical", basedOnYears: 5, confidence: "low" });
+  });
+
+  it("is medium at best, and only with real conditions, no surface step and a sound base", () => {
+    expect(run("Hard", "hard", { history: P1_HISTORY }).venue!.confidence).toBe("medium");
+    expect(run("Clay", "hard", { history: P1_HISTORY }).venue!.confidence).toBe("low");
+    expect(run("Hard", "hard").venue!.confidence).toBe("low");
+  });
+
+  it("without conditions data adjusts nothing for the air and claims no basis", () => {
+    const r = run("Hard", "hard", { event: event({ physics: null, basis: undefined }) });
+    expect(codes(r)).toContain("conditions_unavailable");
+    expect(r.venue).toMatchObject({ headline: "keep", eventKg: 25, deltaKg: 0, basis: null, confidence: "low" });
+  });
+
+  it("reports no venue movement when the frame's range leaves no room", () => {
+    const r = run("Clay", "hard", { history: [{ strungAt: "2026-08-01T00:00:00.000Z", tensionMainsKg: 23 }] });
+    expect(r.venue!.deltaKg).toBe(0);
+    expect(r.venue!.reasons.map((x) => x.code)).toContain("band_clamped");
+  });
+
+  it("has no venue answer without an event", () => {
+    expect(recommendStrings(stringsInput({ history: AT_25 })).venue).toBeUndefined();
   });
 });

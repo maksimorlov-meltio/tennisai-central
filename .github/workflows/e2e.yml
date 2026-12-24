@@ -1,0 +1,131 @@
+# End to end against a real PostgreSQL: migrations, seed, an API sweep, and a
+# browser pass over every role's menus and journeys. Results (report, summary,
+# screenshots) are force-pushed to the orphan branch `e2e-results`.
+# Synthetic data only. Nothing here talks to a deployed server.
+name: E2E
+
+on:
+  push:
+    branches: ["e2e/**"]
+    paths-ignore: ["e2e/FINDINGS.md"]
+  workflow_dispatch:
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  e2e:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: tennisai
+          POSTGRES_PASSWORD: tennisai
+          POSTGRES_DB: tennisai
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U tennisai" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      NODE_ENV: development
+      DATABASE_URL: postgresql://tennisai:tennisai@localhost:5432/tennisai?schema=public
+      JWT_SECRET: e2e-only-secret-never-used-anywhere-else-000000
+      APP_URL: http://localhost:5180
+      # Signup has to work without a mail server for the journeys to run.
+      # limits.mjs separately records what the production default does.
+      REQUIRE_EMAIL_VERIFICATION: "false"
+      # What deploy/hetzner/docker-compose.yml passes.
+      MINOR_AGE_THRESHOLD: "14"
+      # A commit message containing [probe] runs only the targeted probes.
+      E2E_ONLY: ${{ contains(github.event.head_commit.message, '[probe]') && 'probe' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install API
+        run: cd server && npm ci --no-audit --no-fund
+      - name: Install web
+        run: npm ci --no-audit --no-fund --legacy-peer-deps
+      - name: Install harness
+        run: cd e2e && npm install --no-audit --no-fund && npx playwright install --with-deps chromium
+      - name: Migrate a real database
+        id: migrate
+        run: |
+          mkdir -p e2e/out
+          cd server
+          npx prisma generate
+          npx prisma migrate deploy 2>&1 | tee ../e2e/out/migrate.log
+          npx prisma migrate diff --from-schema-datasource prisma/schema.prisma --to-schema-datamodel prisma/schema.prisma --script > ../e2e/out/schema-drift.sql || true
+      - name: Seed (twice, as a redeploy would)
+        id: seed
+        run: |
+          cd server
+          npx tsx prisma/seed.ts 2>&1 | tee ../e2e/out/seed.log
+          npx tsx prisma/seed.ts 2>&1 | tee ../e2e/out/seed-again.log
+      - name: Start API and web
+        id: start
+        if: always() && steps.migrate.outcome == 'success'
+        run: |
+          (cd server && nohup npx tsx src/index.ts > ../e2e/out/api.log 2>&1 &)
+          # Built exactly as deploy/hetzner/Dockerfile.web builds it.
+          echo "VITE_API_BASE_URL=/api" > .env.production.local
+          NODE_ENV=production npx vite build > e2e/out/build.log 2>&1
+          (nohup npx vite preview --port 5180 --strictPort > e2e/out/web.log 2>&1 &)
+          for i in $(seq 1 60); do
+            curl -fsS http://localhost:5180/api/health && curl -fsS http://localhost:5180/ >/dev/null && exit 0
+            sleep 2
+          done
+          cat e2e/out/api.log e2e/out/web.log; exit 1
+      - name: API sweep
+        id: sweep
+        if: always() && steps.start.outcome == 'success'
+        timeout-minutes: 8
+        run: E2E_IP_BASE=1 node e2e/sweep.mjs
+      - name: Fresh database for the browser
+        if: always() && steps.start.outcome == 'success'
+        run: |
+          cd server
+          npx prisma migrate reset --force --skip-seed --skip-generate
+          npx tsx prisma/seed.ts
+          bash ../e2e/restart-api.sh
+      - name: Browser pass
+        id: browser
+        if: always() && steps.start.outcome == 'success'
+        timeout-minutes: 35
+        run: E2E_IP_BASE=100000 node e2e/browser.mjs
+      - name: Limits and production defaults
+        id: limits
+        if: always() && steps.start.outcome == 'success'
+        timeout-minutes: 8
+        run: |
+          bash e2e/restart-api.sh
+          (cd server && PORT=4001 NODE_ENV=production REQUIRE_EMAIL_VERIFICATION=true nohup npx tsx ./src/index.ts > ../e2e/out/api-production.log 2>&1 &)
+          for i in $(seq 1 40); do curl -fsS http://localhost:4001/api/health >/dev/null && break; sleep 1; done
+          E2E_IP_BASE=200000 E2E_PROD_API=http://localhost:4001 E2E_RESTART_API="bash e2e/restart-api.sh" node e2e/limits.mjs
+      - name: Summarise
+        if: always()
+        run: |
+          mkdir -p e2e/out
+          cat > e2e/out/stages.json <<JSON
+          {"migrate":"${{ steps.migrate.outcome }}","seed":"${{ steps.seed.outcome }}","start":"${{ steps.start.outcome }}","sweep":"${{ steps.sweep.outcome }}","browser":"${{ steps.browser.outcome }}","limits":"${{ steps.limits.outcome }}"}
+          JSON
+          # Keep the server log to what matters.
+          if [ -f e2e/out/api.log ]; then grep -nE -A12 "Error|error|Unhandled|Prisma| 5[0-9][0-9] " e2e/out/api.log | head -600 > e2e/out/api-errors.log || true; tail -200 e2e/out/api.log > e2e/out/api-tail.log; rm e2e/out/api.log; fi
+          node e2e/summarize.mjs
+          cat e2e/out/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Publish results to the e2e-results branch
+        if: always() && github.event_name != 'pull_request' && github.repository == 'maksimorlov-meltio/tennisai-central'
+        run: |
+          cd e2e/out
+          git init -q -b e2e-results
+          git config user.name "e2e-bot"
+          git config user.email "e2e-bot@users.noreply.github.com"
+          git add -A
+          git commit -qm "test: e2e results for ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" e2e-results

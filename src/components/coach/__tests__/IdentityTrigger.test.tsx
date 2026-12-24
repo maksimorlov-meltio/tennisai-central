@@ -138,7 +138,7 @@ describe("IdentityTrigger on a team", () => {
     expect(await screen.findByRole("menuitem", { name: /manage team/i })).toBeInTheDocument();
     expect(screen.queryByRole("menuitem", { name: /stats/i })).toBeNull();
     await user.click(screen.getByRole("menuitem", { name: /manage team/i }));
-    expect(screen.getByTestId("loc")).toHaveTextContent("/teams?team=t1");
+    expect(screen.getByTestId("loc")).toHaveTextContent("/teams/t1");
   });
 });
 

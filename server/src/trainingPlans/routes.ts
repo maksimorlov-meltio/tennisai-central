@@ -3,7 +3,8 @@ import { z } from "zod";
 import type { Prisma, TrainingPlan, TrainingDrill } from "@prisma/client";
 import { prisma } from "../db";
 import { asyncHandler, requireAuth, ok, HttpError, type AuthedRequest } from "../http";
-import { requireRole, assertAssignedPlayer } from "../authz";
+import { requireRole, assertIsPlayerOrCoach } from "../authz";
+import { JOINED_MEMBERSHIP } from "../academies/membership";
 import { visibleDrillWhere } from "../library/visibility";
 
 export const trainingPlansRouter = Router();
@@ -100,31 +101,6 @@ async function loadReadablePlan(planId: string, userId: string): Promise<PlanWit
   return plan;
 }
 
-/**
- * A coach may save a plan for themselves, an actively-assigned player, OR a
- * player they have an active connection with (covers the current connection
- * model until CoachAssignment is populated). Falls back to a 403 otherwise.
- */
-async function assertCanPlanFor(userId: string, playerId: string): Promise<void> {
-  if (userId === playerId) return;
-  try {
-    await assertAssignedPlayer(userId, playerId);
-    return;
-  } catch {
-    const link = await prisma.connectionRequest.findFirst({
-      where: {
-        status: "active",
-        OR: [
-          { fromUserId: userId, toUserId: playerId },
-          { fromUserId: playerId, toUserId: userId },
-        ],
-      },
-      select: { id: true },
-    });
-    if (!link) throw new HttpError(403, "You are not connected to this player");
-  }
-}
-
 /** Which library statuses a plan drill may cite. Approved is the rule (see docs/library.md). */
 export interface LibraryUsableOptions {
   /**
@@ -153,7 +129,7 @@ export async function assertLibraryDrillsUsable(
   if (ids.length === 0) return;
 
   const memberships = await prisma.academyMembership.findMany({
-    where: { userId },
+    where: { userId, ...JOINED_MEMBERSHIP },
     select: { academyId: true },
   });
   const academyIds = memberships.map((m) => m.academyId);
@@ -257,7 +233,7 @@ trainingPlansRouter.post(
   asyncHandler(async (req: AuthedRequest, res) => {
     const userId = req.userId!;
     const data = createSchema.parse(req.body);
-    await assertCanPlanFor(userId, data.playerId);
+    await assertIsPlayerOrCoach(userId, data.playerId);
     await assertLibraryDrillsUsable(
       userId,
       data.drills.map((d) => d.libraryDrillId).filter((id): id is string => typeof id === "string"),

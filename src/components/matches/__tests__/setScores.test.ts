@@ -6,7 +6,7 @@
 // ============================================================================
 
 import { describe, it, expect } from "vitest";
-import { MAX_SETS, parseSetRows } from "@/components/matches/setScores";
+import { MAX_SETS, parseSetRows, resultFromSets } from "@/components/matches/setScores";
 
 describe("parseSetRows", () => {
   it("turns complete rows into numeric sets and drops rows left entirely blank", () => {
@@ -71,4 +71,30 @@ describe("parseSetRows", () => {
   it("caps at best-of-five", () => {
     expect(MAX_SETS).toBe(5);
   });
+});
+
+describe("resultFromSets", () => {
+  const read = (score: string) =>
+    resultFromSets(
+      score.split(" ").map((s) => {
+        const [player, opponent] = s.split("-").map(Number);
+        return { player, opponent };
+      }),
+    );
+
+  it.each([
+    ["6-4 6-3", "win"],
+    ["6-4 3-6 10-8", "win"],
+    ["6-4 3-6 0-1", "loss"],
+    ["6-7 5-7", "loss"],
+    ["4-1 4-2", "win"],
+    ["8-5", "win"],
+    ["7-9", "loss"],
+  ])("reads %s as a %s", (score, expected) => expect(read(score)).toBe(expected));
+
+  it.each(["6-4 4-6", "3-2", "5-4", "6-5", "5-2", "6-6", "1-0", "6-4 2-1"])("does not guess from %s", (score) =>
+    expect(read(score)).toBeNull(),
+  );
+
+  it("does not guess from nothing", () => expect(resultFromSets([])).toBeNull());
 });

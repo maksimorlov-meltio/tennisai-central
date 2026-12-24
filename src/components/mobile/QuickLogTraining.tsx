@@ -26,7 +26,7 @@ import {
 import { useConnections } from "@/store/ConnectionStore";
 import { useCreateTraining, useTeams } from "@/hooks/api/queries";
 import { useT } from "@/lib/i18n";
-import type { User } from "@/types";
+import type { TrainingSession, User } from "@/types";
 import {
   DEFAULT_DURATION_MINUTES,
   DURATION_OPTIONS,
@@ -37,7 +37,15 @@ import {
 } from "@/components/mobile/quickActionsModel";
 import { QuickFormError, QuickSheetFooter } from "@/components/mobile/QuickSheetParts";
 
-export function QuickLogTraining({ coach, onDone }: { coach: User; onDone: () => void }) {
+export function QuickLogTraining({
+  coach,
+  onDone,
+  onSaved,
+}: {
+  coach: User;
+  onDone: () => void;
+  onSaved: (training: TrainingSession, name: string) => void;
+}) {
   const { t } = useT();
   const { connectedPlayers } = useConnections();
   const { data: teams = [] } = useTeams();
@@ -92,10 +100,11 @@ export function QuickLogTraining({ coach, onDone }: { coach: User; onDone: () =>
         ? t("quick.coach.titleTeam", { name: picked.name })
         : t("quick.coach.titleIndividual", { name: picked.name });
     try {
-      await createTraining.mutateAsync(
+      const res = await createTraining.mutateAsync(
         buildTrainingPayload({ coachId: coach.id, title, target: picked, start, durationMinutes: duration, note }),
       );
-      onDone();
+      if (res?.data) onSaved(res.data, picked.name);
+      else onDone();
     } catch (err) {
       // The hook has already toasted. Keep the input; say why here too, where
       // the thumb already is.

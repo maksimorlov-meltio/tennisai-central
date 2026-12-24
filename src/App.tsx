@@ -2,7 +2,7 @@ import { Suspense, lazy } from "react";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { LocaleProvider } from "@/lib/i18n";
 import { AuthProvider } from "@/auth/AuthContext";
@@ -55,13 +55,19 @@ const TournamentsPage = lazy(() => import("./pages/TournamentsPage"));
 const TournamentDetailPage = lazy(() => import("./pages/TournamentDetailPage"));
 const ConnectionsPage = lazy(() => import("./pages/ConnectionsPage"));
 const TeamsPage = lazy(() => import("./pages/TeamsPage"));
+const TeamPage = lazy(() => import("./pages/TeamPage"));
 const FinancePage = lazy(() => import("./pages/FinancePage"));
 const EquipmentPage = lazy(() => import("./pages/EquipmentPage"));
 const NotificationsPage = lazy(() => import("./pages/NotificationsPage"));
 const NotificationSettingsPage = lazy(() => import("./pages/NotificationSettingsPage"));
+const ChildPage = lazy(() => import("./pages/ChildPage"));
 const AdminPage = lazy(() => import("./pages/AdminPage"));
+const AcademyPage = lazy(() => import("./pages/academy/AcademyPage"));
+const AcademyMembersPage = lazy(() => import("./pages/academy/MembersPage"));
+const AcademyStructurePage = lazy(() => import("./pages/academy/StructurePage"));
 const ProfilePage = lazy(() => import("./pages/ProfilePage"));
 const PlayersPage = lazy(() => import("./pages/PlayersPage"));
+const PlayerFilePage = lazy(() => import("./pages/PlayerFilePage"));
 const TrainingsPage = lazy(() => import("./pages/TrainingsPage"));
 const SessionBuilderPage = lazy(() => import("./pages/SessionBuilderPage"));
 const TrainingRequestsPage = lazy(() => import("./pages/TrainingRequestsPage"));
@@ -163,6 +169,9 @@ const App = () => (
                     role's nav. Account details live in Profile, alert preferences in
                     Notifications, and the theme switch is in the sidebar. */}
 
+                {/* Parent only */}
+                <Route path="/child" element={<RouteGuard allowedRoles={["observer"]} showDenied><Page><ChildPage /></Page></RouteGuard>} />
+
                 {/* Player only */}
                 <Route path="/stats" element={<RouteGuard allowedRoles={["player"]} showDenied><Page><StatsPage /></Page></RouteGuard>} />
                 <Route path="/matches" element={<RouteGuard allowedRoles={["player"]} showDenied><Page><MatchesPage /></Page></RouteGuard>} />
@@ -171,7 +180,9 @@ const App = () => (
 
                 {/* Coach only */}
                 <Route path="/players" element={<RouteGuard allowedRoles={["coach"]} showDenied><Page><PlayersPage /></Page></RouteGuard>} />
+                <Route path="/players/:playerId" element={<RouteGuard allowedRoles={["coach"]} showDenied><Page><PlayerFilePage /></Page></RouteGuard>} />
                 <Route path="/teams" element={<RouteGuard allowedRoles={["coach"]} showDenied><Page><TeamsPage /></Page></RouteGuard>} />
+                <Route path="/teams/:teamId" element={<RouteGuard allowedRoles={["coach"]} showDenied><Page><TeamPage /></Page></RouteGuard>} />
                 <Route path="/trainings" element={<RouteGuard allowedRoles={["coach", "player"]} showDenied><Page><TrainingsPage /></Page></RouteGuard>} />
                 <Route path="/session-builder" element={<RouteGuard allowedRoles={["coach"]} showDenied><Page><SessionBuilderPage /></Page></RouteGuard>} />
                 {/* Saved Session-Builder plans, readable by the coach who created them
@@ -183,10 +194,18 @@ const App = () => (
 
                 {/* Coach + Player */}
 
-                {/* Admin */}
-                <Route path="/admin" element={<RouteGuard allowedRoles={["admin"]} showDenied><Page><AdminPage /></Page></RouteGuard>} />
-                <Route path="/admin/users" element={<RouteGuard allowedRoles={["admin"]} showDenied><Page><AdminPage /></Page></RouteGuard>} />
-                <Route path="/admin/relationships" element={<RouteGuard allowedRoles={["admin"]} showDenied><Page><AdminPage /></Page></RouteGuard>} />
+                {/* Academy. Authority is the in-academy membership role, which the
+                    API checks; these guards only keep out roles that can never
+                    belong to one (or, for the two admin screens, never run one). */}
+                <Route path="/academy" element={<RouteGuard allowedRoles={["player", "coach", "admin"]} showDenied><Page><AcademyPage /></Page></RouteGuard>} />
+                <Route path="/academy/members" element={<RouteGuard allowedRoles={["coach", "admin"]} showDenied><Page><AcademyMembersPage /></Page></RouteGuard>} />
+                <Route path="/academy/structure" element={<RouteGuard allowedRoles={["coach", "admin"]} showDenied><Page><AcademyStructurePage /></Page></RouteGuard>} />
+                <Route path="/academy/assignments" element={<Navigate to="/academy/structure" replace />} />
+
+                {/* Admin — the old addresses lead to the academy screens. */}
+                <Route path="/admin" element={<Navigate to="/academy" replace />} />
+                <Route path="/admin/users" element={<Navigate to="/academy/members" replace />} />
+                <Route path="/admin/relationships" element={<Navigate to="/academy/structure" replace />} />
                 <Route path="/admin/alerts" element={<RouteGuard allowedRoles={["admin"]} showDenied><Page><AdminPage /></Page></RouteGuard>} />
               </Route>
 

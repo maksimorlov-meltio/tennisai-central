@@ -30,7 +30,7 @@ vi.mock("@/api/endpoints/notifications", () => ({
   notificationsApi: { updatePreferences, getPreferences: vi.fn(), getNotifications: vi.fn(), markRead: vi.fn(), markAllRead: vi.fn() },
 }));
 vi.mock("@/api/endpoints/teams", () => ({
-  teamsApi: { updateTeam, getTeams: vi.fn(), createTeam: vi.fn(), deleteTeam: vi.fn(), addTeamMember: vi.fn(), removeTeamMember: vi.fn() },
+  teamsApi: { updateTeam, getTeams: vi.fn(), createTeam: vi.fn(), deleteTeam: vi.fn(), addTeamMembers: vi.fn(), getOverview: vi.fn(), removeTeamMember: vi.fn() },
 }));
 vi.mock("@/api/endpoints/notificationPrefs", () => ({
   notificationPrefsApi: { updatePreferences: updatePreferencesFull, getPreferences: vi.fn(), getPushPublicKey: vi.fn(), subscribePush: vi.fn(), unsubscribePush: vi.fn() },

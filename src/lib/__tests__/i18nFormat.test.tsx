@@ -13,6 +13,7 @@ import {
   formatPercent,
   formatRelativeTime,
   getDateFnsLocale,
+  t,
   useT,
   type Locale,
 } from "@/lib/i18n";
@@ -156,5 +157,12 @@ describe("plain formatters outside React", () => {
     expect(formatNumber(1250)).toBe("1,250");
     expect(formatDate(MARCH_3, { month: "short", day: "numeric", timeZone: "UTC" })).toBe("Mar 3");
     expect(getDateFnsLocale().code).toBe("en-US");
+  });
+});
+
+describe("placeholders", () => {
+  it("format a number but leave a string alone, even one made of digits", () => {
+    expect(t("coachFile.glance.spending", { season: "2026" })).toBe("Spent in 2026");
+    expect(t("coachFile.spending.showAll", { count: 1250 })).toBe("Show all 1,250");
   });
 });

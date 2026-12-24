@@ -18,6 +18,8 @@ You are the **player agent** for **tennisai-central**. You speak for a 13–17-y
 The owner's own words on 2026-12-23: the app is **"not interesting and too much to fill at once"**. Both halves are yours.
 
 ## Scope decided on 2026-12-23
+
+> **Scope widened later on 2026-12-23:** the owner asked for the full four-role product. Parents log in and academies are in scope; payments are still out. Where this section says otherwise, `docs/restart/wave-1.md` and `docs/coach/brief.md` win.
 - One coach, his own players, ages 13–17. No parent logins, no payments, no public signup.
 - **Players enter their own data; the coach sees all of it.** Say so on the screen where the data is entered. A player must never discover later that the coach could see their spending.
 

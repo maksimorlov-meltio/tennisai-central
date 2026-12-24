@@ -20,6 +20,7 @@ import { useMemo, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
+import { CoachVisibilityNote } from "@/components/CoachVisibilityNote";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -477,6 +478,7 @@ export function RestringDialog({ racket, current, open, onOpenChange }: Restring
               </div>
             </div>
           )}
+          <CoachVisibilityNote what="string" />
         </div>
 
         <DialogFooter>

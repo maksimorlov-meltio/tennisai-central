@@ -14,6 +14,7 @@
 //      something to render optimistically.
 // ============================================================
 
+import { checkInOf, type CheckIn } from "../trainings/sessionFeedback";
 import { createHash } from "node:crypto";
 import { z } from "zod";
 import type { PrismaClient } from "@prisma/client";
@@ -69,10 +70,16 @@ export interface SessionEvidence {
   coachRating: number | null;
   workedOn: string | null;
   nextSteps: string | null;
-  playerFeeling: string | null;
-  playerEnergy: number | null;
-  playerTags: string[];
-  playerNote: string | null;
+  /** One per advised player who checked in, each under their positional label. */
+  playerCheckIns: PlayerCheckInEvidence[];
+}
+
+export interface PlayerCheckInEvidence {
+  player: string;
+  feeling: string | null;
+  energy: number | null;
+  tags: string[];
+  note: string | null;
 }
 
 export interface AdviceEvidence {
@@ -93,7 +100,8 @@ export interface TrainingRow {
   startDate: Date;
   endDate: Date;
   review: unknown;
-  playerSessionFeedback: unknown;
+  /** `player` is a position in the advised roster, never an id. */
+  checkIns: (Omit<CheckIn, "submittedBy" | "submittedAt"> & { player: number })[];
 }
 
 /** Reads a field off a Json column without trusting its shape. */
@@ -116,9 +124,7 @@ function asNumber(v: unknown): number | null {
  */
 export function buildEvidence(rows: TrainingRow[], playerCount: number): AdviceEvidence {
   const sessions: SessionEvidence[] = rows.map((t) => {
-    const feedback = t.playerSessionFeedback;
     const review = t.review;
-    const tags = pick(feedback, "tags");
     return {
       date: t.startDate.toISOString().slice(0, 10),
       title: t.title.slice(0, 120),
@@ -132,12 +138,13 @@ export function buildEvidence(rows: TrainingRow[], playerCount: number): AdviceE
       coachRating: asNumber(pick(review, "rating")),
       workedOn: asString(pick(review, "workedOn")),
       nextSteps: asString(pick(review, "nextSteps")),
-      playerFeeling: asString(pick(feedback, "feeling"), 20),
-      playerEnergy: asNumber(pick(feedback, "energyLevel")),
-      playerTags: Array.isArray(tags)
-        ? tags.filter((x): x is string => typeof x === "string").slice(0, 12)
-        : [],
-      playerNote: asString(pick(feedback, "note"), 240),
+      playerCheckIns: t.checkIns.map((c) => ({
+        player: `Player ${c.player + 1}`,
+        feeling: asString(c.feeling, 20),
+        energy: asNumber(c.energyLevel),
+        tags: c.tags.slice(0, 12),
+        note: asString(c.note, 240),
+      })),
     };
   });
 
@@ -146,7 +153,7 @@ export function buildEvidence(rows: TrainingRow[], playerCount: number): AdviceE
     scope: playerCount > 1 ? "group" : "player",
     sessions,
     reviewedCount: sessions.filter((s) => s.coachRating !== null || s.workedOn).length,
-    feedbackCount: sessions.filter((s) => s.playerFeeling !== null || s.playerNote).length,
+    feedbackCount: sessions.filter((s) => s.playerCheckIns.some((c) => c.feeling !== null || c.note)).length,
   };
 }
 
@@ -162,13 +169,16 @@ export function evidenceHash(evidence: AdviceEvidence, promptVersion: string): s
  * Fetches the coach's own sessions for these players. Scoped to `coachId` on
  * purpose: a coach may only reason over training they ran themselves, even for
  * a player another coach also works with.
+ *
+ * Only the advised players' check-ins are carried: what a team-mate said about a
+ * shared session is not evidence about them.
  */
 export async function loadTrainingRows(
   prisma: PrismaClient,
   coachId: string,
   playerIds: string[],
 ): Promise<TrainingRow[]> {
-  return prisma.training.findMany({
+  const rows = await prisma.training.findMany({
     where: {
       coachId,
       participants: { some: { playerId: { in: playerIds } } },
@@ -186,14 +196,26 @@ export async function loadTrainingRows(
       endDate: true,
       review: true,
       playerSessionFeedback: true,
+      participants: { select: { playerId: true } },
     },
+  });
+
+  return rows.map(({ playerSessionFeedback, participants, ...row }) => {
+    const participantIds = (participants ?? []).map((p) => p.playerId);
+    const checkIns = playerIds.flatMap((id, player) => {
+      const own = checkInOf(playerSessionFeedback, participantIds, id);
+      if (!own) return [];
+      const { submittedBy: _by, submittedAt: _at, ...said } = own;
+      return [{ ...said, player }];
+    });
+    return { ...row, checkIns };
   });
 }
 
 // ─── Prompt ──────────────────────────────────────────────────────
 
 /** Bump on any wording change — it is recorded against every generation. */
-export const PROMPT_VERSION = "training-advice/1";
+export const PROMPT_VERSION = "training-advice/2";
 
 export const SYSTEM_PROMPT = [
   "You are an experienced tennis coach advising another coach on what to train next.",

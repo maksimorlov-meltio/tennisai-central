@@ -3,13 +3,15 @@ import { mockDirectoryService, DIRECTORY } from "@/mock/directory";
 import type { UserRole } from "@/types";
 
 // Source of truth: the connection matrix as specified by product.
-// Player ↔ Coach and Player ↔ Observer are allowed (both directions).
-// Everything else (peer-to-peer, coach↔observer, admin) is forbidden.
+// Player ↔ Coach and Player ↔ Observer are allowed (both directions). Academies
+// need two more: Coach ↔ Coach (staff) and Admin → Player/Coach, because an
+// academy can only invite people it is already connected with. Nobody can look
+// an admin up, and everything else stays forbidden.
 const EXPECTED: Record<UserRole, UserRole[]> = {
   player: ["coach", "observer"],
-  coach: ["player"],
+  coach: ["player", "coach"],
   observer: ["player"],
-  admin: [],
+  admin: ["player", "coach"],
 };
 
 const ALL_ROLES: UserRole[] = ["player", "coach", "observer", "admin"];
@@ -45,13 +47,12 @@ describe("ALLOWED_CONNECTIONS — role matrix", () => {
     expect(mockDirectoryService.validateConnection("observer", "coach").valid).toBe(false);
   });
 
-  it.each(ALL_ROLES)("Peer-to-peer (%s → %s) is forbidden", (role) => {
+  it.each(["player", "observer", "admin"] as UserRole[])("Peer-to-peer (%s → %s) is forbidden", (role) => {
     expect(mockDirectoryService.validateConnection(role, role).valid).toBe(false);
   });
 
-  it.each(ALL_ROLES)("Admin is isolated (admin → %s and %s → admin both forbidden)", (other) => {
-    expect(mockDirectoryService.validateConnection("admin", other).valid).toBe(false);
-    expect(mockDirectoryService.validateConnection(other, "admin").valid).toBe(false);
+  it.each(ALL_ROLES)("Nobody can request an admin (%s → admin)", (from) => {
+    expect(mockDirectoryService.validateConnection(from, "admin").valid).toBe(false);
   });
 
   it("DIRECTORY contains at least one user per non-admin role for end-to-end lookups", () => {

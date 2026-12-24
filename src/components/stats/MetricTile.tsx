@@ -4,7 +4,6 @@
 // whole point: a 71% off two matches and a 71% off forty are not the same claim.
 // ============================================================
 
-import { Info } from "lucide-react";
 import {
   NO_VALUE,
   formatCount,
@@ -14,7 +13,6 @@ import {
 } from "@/lib/stats/format";
 import { cn } from "@/lib/utils";
 import type { StatMetric } from "@/types";
-import { useT } from "@/lib/i18n";
 
 export type MetricKind = "pct" | "count" | "ratio";
 
@@ -22,8 +20,6 @@ export interface MetricTileProps {
   label: string;
   metric: StatMetric;
   kind: MetricKind;
-  /** What the player would have to log for this metric to appear. */
-  requires?: string;
 }
 
 function formatMetric(metric: StatMetric, kind: MetricKind): string {
@@ -32,8 +28,7 @@ function formatMetric(metric: StatMetric, kind: MetricKind): string {
   return formatRatio(metric);
 }
 
-export function MetricTile({ label, metric, kind, requires }: MetricTileProps) {
-  const { t } = useT();
+export function MetricTile({ label, metric, kind }: MetricTileProps) {
   const value = formatMetric(metric, kind);
   const missing = value === NO_VALUE;
 
@@ -51,12 +46,6 @@ export function MetricTile({ label, metric, kind, requires }: MetricTileProps) {
           {formatSample(metric)}
         </span>
       </div>
-      {missing && requires && (
-        <p className="mt-0.5 flex items-center gap-1 text-[11px] text-muted-foreground">
-          <Info className="h-3 w-3 shrink-0" />
-          {t("stats.metric.countPrompt", { requires })}
-        </p>
-      )}
     </div>
   );
 }

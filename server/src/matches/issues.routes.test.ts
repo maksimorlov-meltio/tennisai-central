@@ -67,7 +67,9 @@ const asAssignedCoach = () => {
 
 const asConnectedCoach = () => {
   db.connectionRequest.findFirst.mockResolvedValue({ id: "conn-1" });
-  db.user.findUnique.mockResolvedValue({ role: "coach" });
+  db.user.findUnique.mockImplementation(async ({ where }: { where: { id: string } }) => ({
+    role: where.id === COACH ? "coach" : "player",
+  }));
 };
 
 /**
@@ -234,6 +236,19 @@ describe("PATCH and DELETE /api/match-issues/:id — author only", () => {
       .patch(`/api/match-issues/mi-1`)
       .set("Authorization", bearer(COACH))
       .send({ tag: "return" });
+    expect(res.status).toBe(403);
+    expect(db.matchIssue.update).not.toHaveBeenCalled();
+  });
+
+  it("403s a coach rewording their own entry after the link to the player ended", async () => {
+    db.coachAssignment.findUnique.mockResolvedValue({ status: "ended" });
+    db.connectionRequest.findFirst.mockResolvedValue(null);
+    db.user.findUnique.mockResolvedValue({ role: "coach" });
+    db.matchIssue.findUnique.mockResolvedValue(issueRow(COACH));
+    const res = await request(app)
+      .patch(`/api/match-issues/mi-1`)
+      .set("Authorization", bearer(COACH))
+      .send({ note: "Call me" });
     expect(res.status).toBe(403);
     expect(db.matchIssue.update).not.toHaveBeenCalled();
   });

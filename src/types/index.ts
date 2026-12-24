@@ -76,10 +76,10 @@ export const FINANCE_INCOME_CATEGORIES: FinanceIncomeCategory[] = ["prize_money"
 
 /**
  * What the current user may do with a player's finances, as the server says.
- * owner: the player. full / add / view: granted by the player. aggregate: a
- * connected coach, who sees cost per tournament and per training hour only.
+ * owner: the player. full / add / view: granted by the player. expenses: a
+ * linked coach, who reads expense entries and never income.
  */
-export type FinanceAccessLevel = "owner" | "full" | "add" | "view" | "aggregate";
+export type FinanceAccessLevel = "owner" | "full" | "add" | "view" | "expenses";
 export type FinanceGrantLevel = "view" | "add" | "full";
 
 export type EquipmentCategory = "racket" | "string" | "shoes" | "balls" | "accessories";
@@ -100,6 +100,10 @@ export type NotificationType =
   | "connection_request_created"
   | "connection_request_approved"
   | "connection_request_rejected"
+  | "player_adult_linked"
+  // server/src/academies/routes.ts
+  | "academy_invitation"
+  | "academy_assignment"
   | "training_created"
   | "training_updated"
   | "training_deleted"
@@ -113,7 +117,10 @@ export type NotificationType =
   | "match_prep_ready"
   // A player registered themselves for a tournament; their coaches are told.
   // Emitted by server/src/tournaments/routes.ts, gated by "tournamentReminders".
-  | "tournament_entry_registered";
+  | "tournament_entry_registered"
+  // The set in a racket reached the hours sets there usually last; the player
+  // and their coach are told once. Gated by "systemNotifications".
+  | "restring_due";
 
 export type TrainingRequestStatus = "pending" | "approved" | "rejected" | "reschedule_proposed" | "cancelled";
 
@@ -205,6 +212,19 @@ export interface ConnectedPlayer {
   connectedSince: string;
 }
 
+/** What a player last logged themselves. Mirrors server/src/coach/lastLogged.ts. */
+export type LoggedKind = "session_feedback" | "match" | "match_note" | "expense" | "equipment" | "stringing";
+
+/** One player as GET /coach/players lists them. */
+export interface CoachPlayer {
+  id: string;
+  playerPublicId: string;
+  firstName: string;
+  lastName: string;
+  /** Null: the player has logged nothing yet. */
+  lastLogged: { at: string; kind: LoggedKind } | null;
+}
+
 // --- Teams ---
 
 export interface Team {
@@ -214,6 +234,51 @@ export interface Team {
   players: ConnectedPlayer[];
   createdAt: string;
   updatedAt: string;
+}
+
+export interface AttendanceCount {
+  /** Present or late. */
+  attended: number;
+  /** Every mark, excused absences included. */
+  marked: number;
+}
+
+export interface MatchCount {
+  played: number;
+  won: number;
+  lost: number;
+}
+
+/** One 28-day period of a team, counted from its currently linked members. */
+export interface TeamPeriod {
+  /** Sessions created for this team. */
+  sessions: number;
+  /** Of those, how many had the register taken. */
+  registers: number;
+  attendance: AttendanceCount;
+  matches: MatchCount;
+}
+
+export interface TeamMemberOverview {
+  id: string;
+  firstName: string;
+  lastName: string;
+  lastLogged: CoachPlayer["lastLogged"];
+  /** Every session the coach ran with this player, team or not. */
+  sessions: number;
+  attendance: AttendanceCount;
+  matches: MatchCount;
+  /** Rackets with strings in them, by whether the set is due. */
+  strings: { due: number; ok: number; unknown: number };
+}
+
+/** GET /api/teams/:id/overview */
+export interface TeamOverview {
+  team: Team;
+  windowDays: number;
+  current: TeamPeriod;
+  previous: TeamPeriod;
+  members: TeamMemberOverview[];
 }
 
 // --- Calendar ---
@@ -396,6 +461,27 @@ export interface FinanceSummary {
   budget?: FinanceBudgetSummary | null;
 }
 
+/** One cost, as a linked coach reads it. */
+export interface PlayerExpense {
+  id: string;
+  category: FinanceExpenseCategory;
+  description: string;
+  amount: number;
+  currency: string;
+  /** "yyyy-MM-dd". */
+  date: string;
+  tournament?: { id: string; name: string };
+}
+
+/** GET /players/:id/finance/expenses — costs only; income is never in here. */
+export interface PlayerExpenses {
+  season: { label: string; start: string; end: string };
+  /** The season's costs, one block per currency, never converted. */
+  totals: Array<{ currency: string; entries: number; total: number; byCategory: Record<string, number> }>;
+  /** Every cost on record, newest first. */
+  entries: PlayerExpense[];
+}
+
 export interface FinanceAccessGrant {
   granteeId: string;
   name: string;
@@ -541,6 +627,8 @@ export interface StringSetup {
   notes?: string;
   /** Derived by the API: no retiredAt ⇒ this is what is in the frame now. */
   isCurrent: boolean;
+  /** On the current set only: due or not, against how long sets last in this racket. */
+  restring?: { state: "due" | "ok" | "unknown"; dueAtHours?: number; basedOnJobs?: number };
   createdAt: string;
   updatedAt: string;
 }
@@ -621,12 +709,12 @@ export interface PlayerSessionFeedback {
   energyLevel: number; // 1-5
   tags: PlayerFeedbackTag[];
   note?: string; // max 200 chars, optional
-  submittedAt: string;
+  /** Absent only on some rows saved before this was stamped. */
+  submittedAt?: string;
   /**
    * Who left it. Stamped server-side from the bearer token and never sent by
-   * the client — it exists because the feedback is one blob on the training,
-   * so on a team session the last player to submit is the one on record, and
-   * without a name there is no way to tell whose word it is.
+   * the client. Absent only on an old unsigned check-in from a group session,
+   * which the server sends to the coach and to no player.
    */
   submittedBy?: string;
 }
@@ -745,7 +833,12 @@ export interface TrainingSession {
   notes?: string;
   coachNotes?: string;
   review?: TrainingReview;
-  playerSessionFeedback?: PlayerSessionFeedback;
+  /**
+   * One check-in per player who sent one. The server sends a player only their
+   * own and the session's coach everyone's. Read it through `checkInsOf` /
+   * `feedbackBy` in `src/lib/roster/playerFile.ts`.
+   */
+  sessionCheckIns?: PlayerSessionFeedback[];
   analysis?: TrainingAnalysis;
   createdAt: string;
 }
@@ -856,4 +949,32 @@ export interface SignUpRequest {
   dominantHand?: "left" | "right";
   organization?: string;
   relationToPlayer?: string;
+}
+
+// ── Parent view ────────────────────────────────────────────
+/** A child this parent may read, as decided by the server. */
+export interface LinkedChild {
+  id: string;
+  publicId: string;
+  firstName: string;
+  lastName: string;
+}
+
+/** A training as a parent sees it: no other participants, no coach notes. */
+export interface ParentTraining {
+  id: string;
+  title: string;
+  trainingType: TrainingType;
+  status: string;
+  startDate: string;
+  endDate: string;
+  location?: string;
+  intensity?: "low" | "medium" | "high";
+  isGroup: boolean;
+  /** Present only for a one-to-one session. */
+  goal?: string;
+  description?: string;
+  /** The child's own mark; absent until the coach takes the register. */
+  attendance?: AttendanceStatus;
+  coachName?: string;
 }

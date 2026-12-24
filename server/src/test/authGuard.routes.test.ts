@@ -64,6 +64,7 @@ const PROTECTED: Array<[Method, string]> = [
   ["delete", "/api/hidden-tournaments/t-1"],
   ["get", "/api/teams"],
   ["get", "/api/teams/team-1"],
+  ["get", "/api/teams/team-1/overview"],
   ["post", "/api/teams"],
   ["patch", "/api/teams/team-1"],
   ["delete", "/api/teams/team-1"],

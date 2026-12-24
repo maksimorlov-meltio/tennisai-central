@@ -43,8 +43,8 @@ describe("PlayerTeamChips", () => {
 
     const links = screen.getAllByRole("link");
     expect(links.map((l) => l.textContent)).toEqual(["Advanced", "U14 Squad"]);
-    expect(links[0]).toHaveAttribute("href", "/teams?team=t-adv");
-    expect(links[1]).toHaveAttribute("href", "/teams?team=t-squad");
+    expect(links[0]).toHaveAttribute("href", "/teams/t-adv");
+    expect(links[1]).toHaveAttribute("href", "/teams/t-squad");
     expect(screen.queryByText("Bob's group")).toBeNull();
   });
 

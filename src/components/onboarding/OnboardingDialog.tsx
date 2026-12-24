@@ -15,7 +15,13 @@ import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { ArrowLeft, ArrowRight, Check, Sparkles } from "lucide-react";
 import { useAuth } from "@/auth/AuthContext";
-import { questionsForRole, ROLE_ONBOARDING_TITLE } from "@/lib/onboarding/questions";
+import {
+  firstRunQuestions,
+  optionText,
+  promptText,
+  questionsForRole,
+  ROLE_ONBOARDING_TITLE,
+} from "@/lib/onboarding/questions";
 import { onboardingApi, type OnboardingAnswers } from "@/api/endpoints/onboarding";
 import type { User } from "@/types";
 
@@ -30,15 +36,21 @@ export function OnboardingDialog({
   open,
   onOpenChange,
   initialAnswers,
+  mode = "first-run",
 }: {
   user: User;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   initialAnswers?: OnboardingAnswers;
+  /** "edit" (from the profile) asks everything; "first-run" only the short set. */
+  mode?: "first-run" | "edit";
 }) {
   const { refreshUser } = useAuth();
   const { t } = useT();
-  const questions = useMemo(() => questionsForRole(user.role), [user.role]);
+  const questions = useMemo(
+    () => (mode === "edit" ? questionsForRole(user.role) : firstRunQuestions(user.role)),
+    [user.role, mode],
+  );
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<OnboardingAnswers>(initialAnswers ?? {});
   const [customText, setCustomText] = useState("");
@@ -104,7 +116,7 @@ export function OnboardingDialog({
       <DialogContent className="sm:max-w-lg" onInteractOutside={(e) => e.preventDefault()}>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-primary" /> {ROLE_ONBOARDING_TITLE[user.role]}
+            <Sparkles className="h-4 w-4 text-primary" /> {user.role === "player" ? t("onboarding.player.title") : ROLE_ONBOARDING_TITLE[user.role]}
           </DialogTitle>
           <DialogDescription>{t("onboarding.intro")}</DialogDescription>
         </DialogHeader>
@@ -117,7 +129,7 @@ export function OnboardingDialog({
         <p className="text-xs text-muted-foreground">{t("onboarding.progress", { step: step + 1, total: questions.length })}</p>
 
         <div className="space-y-3">
-          <Label className="text-base text-foreground">{q.prompt}</Label>
+          <Label className="text-base text-foreground">{promptText(t, user.role, q)}</Label>
 
           {q.type === "text" ? (
             <Textarea
@@ -140,13 +152,13 @@ export function OnboardingDialog({
                       : "border-border text-muted-foreground hover:border-primary/40 hover:text-foreground"
                   }`}
                 >
-                  {opt}
+                  {optionText(t, user.role, q, opt)}
                 </button>
               ))}
               {q.allowCustom && (
                 <Input
                   className="mt-1 w-full"
-                  placeholder="…or write your own answer"
+                  placeholder={t("onboarding.ownAnswer")}
                   value={q.options!.includes(answer as string) ? "" : ((answer as string) ?? "")}
                   onChange={(e) => setSingle(e.target.value)}
                 />
@@ -169,7 +181,7 @@ export function OnboardingDialog({
                           : "border-border text-muted-foreground hover:border-primary/40 hover:text-foreground"
                       }`}
                     >
-                      {opt}
+                      {optionText(t, user.role, q, opt)}
                     </button>
                   );
                 })}

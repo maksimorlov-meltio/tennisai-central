@@ -4,6 +4,8 @@ import { Prisma, type CalendarEvent } from "@prisma/client";
 import { prisma } from "../db";
 import { asyncHandler, requireAuth, ok, HttpError, type AuthedRequest } from "../http";
 import { assertCanActOnPlayer } from "../authz";
+import { mayParentReadChild, parentReadableChildIds, roleOf } from "../parent/access";
+import { soloText } from "../parent/routes";
 import { expandRecurrence, type PresentedEvent } from "./recurrence";
 import { calendarLink, clashSuffix, findClashes } from "./clashes";
 import { createNotification } from "../notifications/routes";
@@ -42,8 +44,11 @@ const baseSchema = z.object({
 const createSchema = baseSchema;
 const updateSchema = baseSchema.partial();
 
-/** Map a DB row to the front-end CalendarEvent shape. */
-function present(e: CalendarEvent): PresentedEvent {
+/**
+ * Map a DB row to the front-end CalendarEvent shape. `coachNotes` is labelled
+ * private on the form, so only whoever created the event is sent it.
+ */
+function present(e: CalendarEvent, viewerId: string): PresentedEvent {
   return {
     id: e.id,
     title: e.title,
@@ -57,7 +62,7 @@ function present(e: CalendarEvent): PresentedEvent {
     playerName: e.playerName ?? undefined,
     teamId: e.teamId ?? undefined,
     tournamentId: e.tournamentId ?? undefined,
-    coachNotes: e.coachNotes ?? undefined,
+    coachNotes: e.createdBy === viewerId ? (e.coachNotes ?? undefined) : undefined,
     createdBy: e.createdBy ?? undefined,
     createdByRole: e.createdByRole ?? undefined,
     trainingRequestId: e.trainingRequestId ?? undefined,
@@ -129,7 +134,7 @@ function projectTraining(t: TrainingForCalendar, viewerId: string): PresentedEve
     endDate: t.endDate.toISOString(),
     location: t.location ?? undefined,
     description: t.description ?? undefined,
-    coachNotes: t.coachNotes ?? undefined,
+    coachNotes: t.coachId === viewerId ? (t.coachNotes ?? undefined) : undefined,
     createdBy: t.coachId,
     createdByRole: "coach",
   };
@@ -151,6 +156,75 @@ function projectTraining(t: TrainingForCalendar, viewerId: string): PresentedEve
     playerId: p.playerId,
     playerName: `${p.player.firstName} ${p.player.lastName}`,
   }));
+}
+
+/**
+ * A parent's calendar: their children's events and trainings, plus anything of
+ * their own. Built separately from the queries above so that no field is shown
+ * to a parent by default: coach notes never, and a group session's free text
+ * and a team event's not at all (it may name the other children).
+ */
+async function parentCalendar(parentId: string): Promise<PresentedEvent[]> {
+  const childIds = await parentReadableChildIds(parentId);
+  const children = childIds.length
+    ? await prisma.user.findMany({
+        where: { id: { in: childIds } },
+        select: { id: true, firstName: true, lastName: true },
+      })
+    : [];
+  const names = new Map((children ?? []).map((c) => [c.id, `${c.firstName} ${c.lastName}`]));
+  const [rows, trainings] = await Promise.all([
+    prisma.calendarEvent.findMany({
+      where: {
+        OR: [
+          { playerId: { in: childIds } },
+          { playerId: null, createdBy: { in: [parentId, ...childIds] } },
+          { playerId: parentId },
+        ],
+      },
+    }),
+    childIds.length
+      ? prisma.training.findMany({
+          where: { participants: { some: { playerId: { in: childIds } } } },
+          include: { participants: true },
+        })
+      : Promise.resolve([]),
+  ]);
+
+  const now = new Date();
+  const events = (rows ?? []).flatMap((row) => {
+    // An event a child made for themselves may carry no playerId; it is theirs.
+    const childId = row.playerId ?? (row.createdBy && names.has(row.createdBy) ? row.createdBy : undefined);
+    const shown: PresentedEvent = {
+      ...present(row, parentId),
+      playerId: childId,
+      playerName: childId ? names.get(childId) : undefined,
+      description: row.teamId ? undefined : (row.description ?? undefined),
+      coachNotes: undefined,
+      trainingRequestId: undefined,
+    };
+    return expandRecurrence(shown, now);
+  });
+
+  const sessions: PresentedEvent[] = (trainings ?? []).flatMap((t) =>
+    t.participants
+      .filter((p) => names.has(p.playerId))
+      .map((p) => ({
+        id: `training-${t.id}-${p.playerId}`,
+        title: t.title,
+        type: "training",
+        state: t.status === "cancelled" ? "cancelled" : "confirmed",
+        startDate: t.startDate.toISOString(),
+        endDate: t.endDate.toISOString(),
+        location: t.location ?? undefined,
+        description: soloText(t.participants.length, t.description),
+        playerId: p.playerId,
+        playerName: names.get(p.playerId),
+        createdByRole: "coach",
+      })),
+  );
+
+  return [...events, ...sessions];
 }
 
 // ── Telling the other side ──────────────────────────────────────────────────
@@ -236,8 +310,16 @@ async function announce(
   const who = name || "Someone";
 
   // Someone acted on another person's schedule — that person is the audience.
-  const audience =
-    event.playerId && event.playerId !== actorId ? [event.playerId] : await connectedTo(actorId);
+  let audience: string[];
+  if (event.playerId && event.playerId !== actorId) {
+    audience = [event.playerId];
+  } else {
+    audience = [];
+    for (const id of await connectedTo(actorId)) {
+      // A connected parent hears about it only if they may read the child.
+      if ((await roleOf(id)) !== "observer" || (await mayParentReadChild(id, actorId))) audience.push(id);
+    }
+  }
 
   for (const userId of audience) {
     if (userId === actorId) continue;
@@ -257,6 +339,7 @@ calendarRouter.get(
   "/events",
   asyncHandler(async (req: AuthedRequest, res) => {
     const userId = req.userId!;
+    if ((await roleOf(userId)) === "observer") return ok(res, await parentCalendar(userId));
     const [rows, trainings] = await Promise.all([
       prisma.calendarEvent.findMany({ where: visibleWhere(userId) }),
       prisma.training.findMany({
@@ -268,7 +351,7 @@ calendarRouter.get(
       }),
     ]);
     const now = new Date();
-    const expanded = rows.flatMap((r) => expandRecurrence(present(r), now));
+    const expanded = rows.flatMap((r) => expandRecurrence(present(r, userId), now));
     const projected = trainings.flatMap((t) => projectTraining(t, userId));
     return ok(res, [...expanded, ...projected]);
   }),
@@ -278,12 +361,17 @@ calendarRouter.get(
 calendarRouter.get(
   "/events/:id",
   asyncHandler(async (req: AuthedRequest, res) => {
+    if ((await roleOf(req.userId!)) === "observer") {
+      const found = (await parentCalendar(req.userId!)).find((e) => e.id === req.params.id);
+      if (!found) throw new HttpError(404, "Event not found");
+      return ok(res, found);
+    }
     const parentId = req.params.id.split("_occ_")[0];
     const row = await prisma.calendarEvent.findFirst({
       where: { id: parentId, ...visibleWhere(req.userId!) },
     });
     if (!row) throw new HttpError(404, "Event not found");
-    const occ = expandRecurrence(present(row), new Date()).find((e) => e.id === req.params.id);
+    const occ = expandRecurrence(present(row, req.userId!), new Date()).find((e) => e.id === req.params.id);
     if (!occ) throw new HttpError(404, "Event not found");
     return ok(res, occ);
   }),
@@ -310,7 +398,7 @@ calendarRouter.post(
       },
     });
     void announceEvent(created, req.userId!, "calendar_event_created", "added");
-    return ok(res, present(created), "Event created", 201);
+    return ok(res, present(created, req.userId!), "Event created", 201);
   }),
 );
 
@@ -320,14 +408,17 @@ calendarRouter.patch(
   asyncHandler(async (req: AuthedRequest, res) => {
     const d = updateSchema.parse(req.body);
     const parentId = req.params.id.split("_occ_")[0];
-    await assertVisible(parentId, req.userId!);
+    const { playerId } = await assertVisible(parentId, req.userId!);
+    // Having created an event does not outlive the link: the new title would be
+    // sent to the player as a notification.
+    if (playerId && playerId !== req.userId) await assertCanActOnPlayer(req.userId!, playerId);
     // Reassigning the event to another player requires a relationship with them.
     if (d.playerId && d.playerId !== req.userId) {
       await assertCanActOnPlayer(req.userId!, d.playerId);
     }
     const updated = await prisma.calendarEvent.update({ where: { id: parentId }, data: toData(d) });
     void announceEvent(updated, req.userId!, "calendar_event_updated", "changed");
-    return ok(res, present(updated), "Event updated");
+    return ok(res, present(updated, req.userId!), "Event updated");
   }),
 );
 
@@ -354,4 +445,5 @@ async function assertVisible(id: string, userId: string) {
   if (row.createdBy !== userId && row.playerId !== userId) {
     throw new HttpError(403, "You cannot modify this event");
   }
+  return row;
 }
