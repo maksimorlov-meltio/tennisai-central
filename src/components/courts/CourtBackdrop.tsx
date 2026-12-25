@@ -125,13 +125,14 @@ export function CourtBackdrop({
       className={cn("pointer-events-none absolute inset-0 overflow-hidden bg-court-apron", className)}
     >
       <CourtPlan className={cn("absolute h-auto max-w-none", PLACEMENT[layout])} />
-      {/* Under the light, grain and scrim: where the scrim is solid for text,
-          the ball is behind it. */}
+      {/* Surface grain goes under the ball, or its dots would be stuck to it. */}
+      <div className="court-grain absolute inset-0" />
+      {/* Under the light and scrim: where the scrim is solid for text, the ball
+          is behind it. */}
       {layout !== "band" && <CourtBall layout={layout} className={PLACEMENT[layout]} />}
-      {/* Floodlight from the far corner, vignette, then surface grain. */}
+      {/* Floodlight from the far corner and the vignette. */}
       <div className="court-light absolute inset-0" />
       <div className={cn("absolute inset-0", SCRIM[layout])} />
-      <div className="court-grain absolute inset-0" />
     </div>
   );
 }
