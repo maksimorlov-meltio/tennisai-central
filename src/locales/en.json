@@ -763,34 +763,34 @@
     },
     "roles": {
       "eyebrow": "Who it's for",
-      "title": "Four people, one season.",
+      "title": "What each role gets.",
       "player": {
         "title": "Player",
-        "desc": "Your week and your own record.",
-        "point1": "Quick logging for sessions, matches, string jobs and expenses",
-        "point2": "Your results over time, month by month",
-        "point3": "String tension advice for the tournament you pick"
+        "desc": "Your own record, built from what you log.",
+        "point1": "Win–loss record and results, month by month",
+        "point2": "What to work on next, from your matches and check-ins",
+        "point3": "String tension for the tournament you pick"
       },
       "coach": {
         "title": "Coach",
-        "desc": "Every player without chasing messages.",
+        "desc": "Every connected player in one view.",
         "point1": "One file per player: sessions, matches, rackets, spending",
-        "point2": "Teams with attendance and activity for the last 28 days",
-        "point3": "A session builder that starts from the focus you set"
+        "point2": "Attendance and activity per team, last 28 days",
+        "point3": "Suggested focus for each player, with the reason shown"
       },
       "parent": {
         "title": "Parent",
-        "desc": "Your child's week, read-only.",
-        "point1": "Trainings and the next seven days",
+        "desc": "Your child's week. View only.",
+        "point1": "Trainings for the next seven days",
         "point2": "Match results as they are logged",
         "point3": "Tournaments your child is entered in"
       },
       "academy": {
         "title": "Academy",
-        "desc": "Sign up as a coach, then create your academy.",
-        "point1": "Invite your coaches and players",
-        "point2": "Assign each player to a coach",
-        "point3": "Sessions and hours for each coach"
+        "desc": "Coaches and players in one structure.",
+        "point1": "Each player assigned to a coach",
+        "point2": "Sessions and hours per coach",
+        "point3": "Set up from a coach account; members join by invitation"
       }
     },
     "features": {
@@ -830,12 +830,6 @@
         "lead": "Log as you go.",
         "desc": "The calendar, the player file and the figures over time fill from what you record."
       }
-    },
-    "juniors": {
-      "eyebrow": "Juniors",
-      "title": "Made with under-18s in mind.",
-      "consent": "Below the age of digital consent, 16 by default, an account stays locked until a parent or guardian approves it from an e-mail.",
-      "money": "A coach can see a player's expenses. Income is never shown to them."
     },
     "access": {
       "eyebrow": "Access",

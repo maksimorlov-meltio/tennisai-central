@@ -763,34 +763,34 @@
     },
     "roles": {
       "eyebrow": "Para quién es",
-      "title": "Cuatro personas, una temporada.",
+      "title": "Lo que obtiene cada perfil.",
       "player": {
         "title": "Jugador",
-        "desc": "Tu semana y tu propio historial.",
-        "point1": "Registro rápido de sesiones, partidos, encordados y gastos",
-        "point2": "Tus resultados a lo largo del tiempo, mes a mes",
-        "point3": "Consejo de tensión de cuerdas para el torneo que elijas"
+        "desc": "Tu propio historial, hecho con lo que registras.",
+        "point1": "Victorias, derrotas y resultados, mes a mes",
+        "point2": "En qué trabajar, según tus partidos y valoraciones",
+        "point3": "Tensión de cuerdas para el torneo que elijas"
       },
       "coach": {
         "title": "Entrenador",
-        "desc": "Todos tus jugadores sin perseguir mensajes.",
+        "desc": "Todos tus jugadores conectados en una sola vista.",
         "point1": "Una ficha por jugador: sesiones, partidos, raquetas y gastos",
-        "point2": "Equipos con asistencia y actividad de los últimos 28 días",
-        "point3": "Un creador de sesiones que parte del objetivo que marcas"
+        "point2": "Asistencia y actividad por equipo, últimos 28 días",
+        "point3": "Enfoque sugerido para cada jugador, con el motivo a la vista"
       },
       "parent": {
         "title": "Padre o madre",
-        "desc": "La semana de tu hijo o hija, solo lectura.",
-        "point1": "Entrenamientos y los próximos siete días",
+        "desc": "La semana de tu hijo o hija. Solo lectura.",
+        "point1": "Entrenamientos de los próximos siete días",
         "point2": "Resultados de los partidos según se registran",
         "point3": "Torneos en los que está inscrito"
       },
       "academy": {
         "title": "Academia",
-        "desc": "Regístrate como entrenador y crea tu academia.",
-        "point1": "Invita a tus entrenadores y jugadores",
-        "point2": "Asigna cada jugador a un entrenador",
-        "point3": "Sesiones y horas de cada entrenador"
+        "desc": "Entrenadores y jugadores en una sola estructura.",
+        "point1": "Cada jugador asignado a un entrenador",
+        "point2": "Sesiones y horas por entrenador",
+        "point3": "Se crea desde una cuenta de entrenador; se entra por invitación"
       }
     },
     "features": {
@@ -830,12 +830,6 @@
         "lead": "Ve registrando.",
         "desc": "El calendario, la ficha del jugador y la evolución se llenan con lo que anotas."
       }
-    },
-    "juniors": {
-      "eyebrow": "Juveniles",
-      "title": "Pensado para menores de 18.",
-      "consent": "Por debajo de la edad de consentimiento digital, 16 por defecto, la cuenta queda bloqueada hasta que un padre, madre o tutor la aprueba desde un correo.",
-      "money": "Un entrenador puede ver los gastos de un jugador. Los ingresos nunca se le muestran."
     },
     "access": {
       "eyebrow": "Acceso",

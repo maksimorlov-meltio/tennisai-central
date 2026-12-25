@@ -77,7 +77,7 @@ describe("landing page — English", () => {
     expect(hero.getByRole("link", { name: en.landing.hero.ctaSecondary })).toHaveAttribute("href", "/login");
   });
 
-  it("renders every section: roles, features, how it works, juniors, access", () => {
+  it("renders every section: roles, features, how it works, access", () => {
     const { container } = renderLanding("en");
 
     expect(screen.getByRole("heading", { name: en.landing.roles.title })).toBeInTheDocument();
@@ -87,8 +87,11 @@ describe("landing page — English", () => {
     for (const step of [en.landing.how.step1, en.landing.how.step2, en.landing.how.step3]) {
       expect(screen.getByText(step.lead)).toBeInTheDocument();
     }
-    expect(screen.getByRole("heading", { name: en.landing.juniors.title })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: en.landing.access.title })).toBeInTheDocument();
+    // The landing page carries no section about junior players; the rules
+    // for under-age accounts are explained where they apply, at sign-up and
+    // in the privacy notice.
+    expect(screen.queryByText(/junior|under-18/i)).toBeNull();
     // The in-page links in the header and footer still have somewhere to land.
     for (const id of ["how-it-works", "pricing", "demo"]) {
       expect(container.querySelector(`#${id}`)).not.toBeNull();

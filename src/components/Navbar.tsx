@@ -40,7 +40,10 @@ export function Navbar() {
         <div className="flex items-center gap-1 sm:gap-2">
           <LanguageToggle />
           <ThemeToggle />
-          <Button variant="ghost" size="sm" asChild>
+          {/* Tighter side padding below `sm`: "Iniciar sesión" is wider than
+              "Sign in", and at 320 px the bar otherwise runs 4 px past the
+              screen edge in Spanish. */}
+          <Button variant="ghost" size="sm" className="px-2 sm:px-3" asChild>
             <Link to="/login">{t("navbar.signIn")}</Link>
           </Button>
           <Button size="sm" className="hidden sm:inline-flex" asChild>

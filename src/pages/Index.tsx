@@ -32,7 +32,7 @@ function SectionHead({ eyebrow, title }: { eyebrow: string; title: string }) {
   return (
     <Reveal className="max-w-2xl">
       <Eyebrow>{eyebrow}</Eyebrow>
-      <h2 className="mt-3 text-3xl font-extrabold leading-[1.05] text-foreground md:text-4xl">{title}</h2>
+      <h2 className="mt-3 text-3xl font-extrabold leading-[1.05] text-foreground md:text-4xl [text-wrap:balance]">{title}</h2>
     </Reveal>
   );
 }
@@ -82,24 +82,35 @@ const Index = () => {
       <section id="roles" className="scroll-mt-20 border-b border-foreground/15">
         <div className="container max-w-7xl px-5 py-16 sm:px-8 md:py-24">
           <SectionHead eyebrow={t("landing.roles.eyebrow")} title={t("landing.roles.title")} />
+          {/* Each card is three rows — name, one-line summary, list — and takes
+              those rows from this grid (subgrid) rather than sizing them
+              itself. A summary that wraps to two lines in one card therefore
+              moves the list down in every card beside it, and the three parts
+              line up straight across the row at any width or language. */}
           <div className="mt-10 grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-2 xl:grid-cols-4">
             {ROLES.map((role, i) => (
-              <Reveal key={role} delay={i * 60} className="bg-card">
-                <article className="flex h-full flex-col border-t-4 border-primary p-6">
+              // The card itself is always there; only its contents rise in.
+              // Fading the whole card would leave a grey slab (the grid's
+              // hairline colour) where a card has not been scrolled to yet.
+              <article
+                key={role}
+                className="row-span-3 grid grid-rows-subgrid gap-y-0 border-t-4 border-primary bg-card"
+              >
+                <Reveal delay={i * 60} className="row-span-3 grid grid-rows-subgrid gap-y-0 px-6 pb-8 pt-6">
                   <h3 className="text-2xl font-bold text-foreground">{t(`landing.roles.${role}.title`)}</h3>
-                  <p className="mt-2 text-sm font-medium leading-relaxed text-foreground">
+                  <p className="mt-2 text-base font-medium leading-snug text-foreground [text-wrap:balance]">
                     {t(`landing.roles.${role}.desc`)}
                   </p>
-                  <ul className="mt-5 space-y-3 text-sm leading-relaxed text-muted-foreground">
+                  <ul className="mt-5 space-y-3 border-t border-border pt-5 text-sm leading-relaxed text-muted-foreground">
                     {POINTS.map((point) => (
                       <li key={point} className="flex gap-3">
                         <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 bg-primary" />
-                        {t(`landing.roles.${role}.${point}`)}
+                        <span className="[text-wrap:balance]">{t(`landing.roles.${role}.${point}`)}</span>
                       </li>
                     ))}
                   </ul>
-                </article>
-              </Reveal>
+                </Reveal>
+              </article>
             ))}
           </div>
         </div>
@@ -122,28 +133,27 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ── How it works, and what junior players are owed ── */}
+      {/* ── How it works ──────────────────────────────────── */}
       <section id="how-it-works" className="scroll-mt-20 border-b border-foreground/15">
-        <div className="container grid max-w-7xl gap-14 px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
+        <div className="container max-w-7xl px-5 py-16 sm:px-8 md:py-24">
           <Reveal>
             <Eyebrow>{t("landing.how.eyebrow")}</Eyebrow>
-            <ol className="mt-6">
+            {/* A numbered list down the page on a phone; three columns side by
+                side once there is room for them. */}
+            <ol className="mt-6 grid gap-x-10 lg:grid-cols-3">
               {STEPS.map((key) => (
-                <li key={key} className="grid grid-cols-[auto_1fr] gap-5 border-t border-border py-5">
+                <li
+                  key={key}
+                  className="grid grid-cols-[auto_1fr] gap-5 border-t border-border py-5 lg:grid-cols-1 lg:content-start lg:gap-3 lg:py-6"
+                >
                   <span className="font-mono text-xl font-bold text-primary">{t(`landing.how.${key}.n`)}</span>
-                  <p className="text-base leading-relaxed text-muted-foreground md:text-lg">
+                  <p className="text-base leading-relaxed text-muted-foreground md:text-lg [text-wrap:pretty]">
                     <span className="font-semibold text-foreground">{t(`landing.how.${key}.lead`)}</span>{" "}
                     {t(`landing.how.${key}.desc`)}
                   </p>
                 </li>
               ))}
             </ol>
-          </Reveal>
-          <Reveal delay={80} className="self-start border border-border bg-card p-6 md:p-8">
-            <Eyebrow>{t("landing.juniors.eyebrow")}</Eyebrow>
-            <h2 className="mt-3 text-2xl font-bold text-foreground">{t("landing.juniors.title")}</h2>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground">{t("landing.juniors.consent")}</p>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground">{t("landing.juniors.money")}</p>
           </Reveal>
         </div>
       </section>
