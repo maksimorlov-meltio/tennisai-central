@@ -1,7 +1,18 @@
-import { useEffect, useId, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePrefersReducedMotion } from "@/lib/motion/usePrefersReducedMotion";
 import { cn } from "@/lib/utils";
-import { RALLIES, groundTransform, liftTransform, rallyKeyframes, shadowStyle } from "./rally";
+import { drawShading, spinPainter, type BallColours } from "./ball";
+import {
+  PARTS,
+  PHASES,
+  RALLIES,
+  SHADOW_DIRECTION,
+  STEPPED,
+  poseStyles,
+  rallyKeyframes,
+  rallyTimeline,
+  type RallyName,
+} from "./rally";
 
 /** True while the tab is in the background. */
 function useTabHidden() {
@@ -14,26 +25,60 @@ function useTabHidden() {
   return hidden;
 }
 
-/** A vector ball: optic yellow, the seam, shaded away from the floodlight. */
-function Ball() {
-  const shade = `ball-shade-${useId().replace(/:/g, "")}`;
-  return (
-    <svg viewBox="-50 -50 100 100" className="block h-full w-full">
-      <defs>
-        <radialGradient id={shade} cx="0.66" cy="0.3" r="0.8">
-          <stop offset="0" stopColor="hsl(var(--court-lamp))" />
-          <stop offset="0.35" stopColor="hsl(var(--tennis-ball))" />
-          <stop offset="1" stopColor="hsl(var(--tennis-ball-shade))" />
-        </radialGradient>
-      </defs>
-      <circle r="49" fill={`url(#${shade})`} />
-      <g fill="none" stroke="hsl(var(--court-text))" strokeWidth="6" strokeLinecap="round" opacity="0.92">
-        <path d="M -44 -22 C -8 -20 8 8 -10 47" />
-        <path d="M 44 22 C 8 20 -8 -8 10 -47" />
-      </g>
-    </svg>
-  );
+/** Paints the two canvases once, at the size the ball is shown. */
+function useBallPictures() {
+  const box = useRef<HTMLDivElement>(null);
+  const strip = useRef<HTMLCanvasElement>(null);
+  const light = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const ctx = strip.current?.getContext("2d");
+    const lit = light.current?.getContext("2d", { willReadFrequently: true });
+    if (!ctx || !lit || !strip.current || !light.current || !box.current) return;
+
+    // Room for the ball to grow as it rises without going soft.
+    const shown = box.current.offsetWidth * (window.devicePixelRatio || 1) * 1.35;
+    const cell = Math.min(112, Math.max(32, Math.round(shown) || 64));
+    const css = getComputedStyle(box.current);
+    const token = (name: string) => `hsl(${css.getPropertyValue(name).trim()})`;
+    const colours: BallColours = {
+      felt: token("--tennis-ball"),
+      seam: token("--tennis-ball-seam"),
+      shade: token("--tennis-ball-shade"),
+      light: token("--court-lamp"),
+    };
+
+    strip.current.width = cell * PHASES;
+    strip.current.height = cell;
+    light.current.width = light.current.height = cell;
+    drawShading(lit, cell, colours, (colour) => {
+      lit.fillStyle = colour;
+      lit.fillRect(0, 0, 1, 1);
+      const rgb = Array.from(lit.getImageData(0, 0, 1, 1).data.slice(0, 3));
+      lit.clearRect(0, 0, 1, 1);
+      return rgb;
+    });
+
+    // A few views at a time, so a slow phone is never held up by the drawing.
+    const paint = spinPainter(ctx, cell, PHASES, colours);
+    let next = 0;
+    let timer = 0;
+    const batch = () => {
+      for (const end = Math.min(PHASES, next + 4); next < end; next++) paint(next);
+      if (next < PHASES) timer = window.setTimeout(batch);
+    };
+    batch();
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  return { box, strip, light };
 }
+
+// A real ball is under 7 cm; drawn about five times that, or it is a speck.
+const SIZE =
+  "absolute left-1/2 top-1/2 aspect-square w-[3%] min-w-[15px] -translate-x-1/2 -translate-y-1/2";
+/** The lamp is opposite the way the shadows fall. */
+const LAMP_ANGLE = (Math.atan2(-SHADOW_DIRECTION[0], SHADOW_DIRECTION[1]) * 180) / Math.PI;
 
 /**
  * The ball over a court. `className` is the court's own placement, so the box
@@ -48,31 +93,38 @@ export function CourtBall({
 }) {
   const still = usePrefersReducedMotion();
   const hidden = useTabHidden();
-  const rest = RALLIES[layout].rest;
-  const phone = layout === "auth" ? RALLIES.authPhone : null;
+  const { box, strip, light } = useBallPictures();
+  const phone: RallyName | null = layout === "auth" ? "authPhone" : null;
 
   // The resting pose is plain CSS, so it is also what shows with no animation.
-  const at = (name: string, ground: [number, number], seconds: number) => {
-    const s = shadowStyle(0.45);
-    const run = (part: string) =>
-      still ? "" : `animation:ball-${name}-${part} ${seconds}s linear infinite;`;
-    const root = `[data-court-ball="${layout}"]`;
-    return (
-      `${root} [data-ball-ground]{transform:${groundTransform(...ground)};${run("ground")}}` +
-      `${root} [data-ball-lift]{transform:${liftTransform(0.45)};${run("lift")}}` +
-      `${root} [data-ball-shadow]{transform:${s.transform};opacity:${s.opacity};${run("shadow")}}`
-    );
+  const rulesFor = (name: RallyName) => {
+    const [x, y] = RALLIES[name].rest;
+    const rest = poseStyles({
+      x,
+      y,
+      z: 0,
+      heading: 0,
+      tilt: 0,
+      phase: 0,
+      speed: 0,
+      squash: 0,
+      visible: true,
+    });
+    const { loop } = rallyTimeline(RALLIES[name]);
+    return PARTS.map((part) => {
+      const run = still
+        ? ""
+        : `animation:ball-${name}-${part} ${loop}s ${STEPPED.includes(part) ? "step-end" : "linear"} infinite;`;
+      return `[data-court-ball="${layout}"] [data-ball="${part}"]{${rest[part]};${run}}`;
+    }).join("");
   };
 
-  let css = at(layout, rest, RALLIES[layout].loop);
-  if (phone) css += `@media (max-width:639px){${at("authPhone", phone.rest, phone.loop)}}`;
+  let css = rulesFor(layout);
+  if (phone) css += `@media (max-width:639px){${rulesFor(phone)}}`;
   if (!still) {
-    css += rallyKeyframes(layout) + (phone ? rallyKeyframes("authPhone") : "");
+    css += rallyKeyframes(layout) + (phone ? rallyKeyframes(phone) : "");
     if (hidden) css += `[data-court-ball] *{animation-play-state:paused!important}`;
   }
-
-  // A real ball is under 7 cm; drawn about five times that, or it is a speck.
-  const size = "absolute left-1/2 top-1/2 aspect-square w-[2.8%] min-w-[13px] -translate-x-1/2 -translate-y-1/2";
 
   return (
     <div
@@ -81,20 +133,55 @@ export function CourtBall({
       className={cn("absolute aspect-[1320/2400]", className)}
     >
       <style>{css}</style>
-      <div data-ball-ground="" className="absolute inset-0 will-change-transform">
-        {/* The shadow stays on the surface, a touch below the ball's centre. */}
-        <div className={cn(size, "mt-[0.7%]")}>
+
+      {/* The shadow, on the surface. */}
+      <div data-ball="shadow" className="absolute inset-0 will-change-transform">
+        <div className={SIZE}>
+          {/* Drawn out a little along the way the light falls. */}
           <div
-            data-ball-shadow=""
-            className="h-full w-full rounded-full bg-[radial-gradient(closest-side,hsl(var(--court-net))_72%,hsl(var(--court-net)/0))]"
-          />
+            className="h-full w-full"
+            style={{ transform: `rotate(${LAMP_ANGLE}deg) scale(0.94,1.2)` }}
+          >
+            <div data-ball="spread" className="relative h-full w-full">
+              <div
+                data-ball="soft"
+                data-ball-shadow="soft"
+                className="absolute -inset-[20%] rounded-full bg-[radial-gradient(closest-side,hsl(var(--court-net))_30%,hsl(var(--court-net)/0.6)_62%,hsl(var(--court-net)/0))]"
+              />
+              <div
+                data-ball="core"
+                data-ball-shadow="core"
+                className="absolute inset-[4%] rounded-full bg-[radial-gradient(closest-side,hsl(var(--court-net))_68%,hsl(var(--court-net)/0))]"
+              />
+            </div>
+          </div>
         </div>
-        {/* A court-wide square centred on the ground point, turned back upright
-            so that "higher" is always up the screen. */}
-        <div className="absolute left-0 top-1/2 -mt-[50%] aspect-square w-full [transform:rotate(calc(-1*var(--court-rot)))]">
-          <div data-ball-lift="" className="absolute inset-0 will-change-transform">
-            <div className={size}>
-              <Ball />
+      </div>
+
+      {/* The ball, over its ground track. */}
+      <div data-ball="ball" className="absolute inset-0 will-change-transform">
+        <div ref={box} className={SIZE}>
+          <div data-ball="body" className="relative h-full w-full">
+            {/* What the eye smears behind a fast ball. */}
+            <div
+              data-ball="trail"
+              className="absolute left-[9%] top-1/2 h-full w-[82%] origin-top bg-[radial-gradient(50%_100%_at_50%_0,hsl(var(--tennis-ball)/0.75),hsl(var(--tennis-ball)/0.3)_55%,hsl(var(--tennis-ball)/0))]"
+            />
+            <div data-ball="squash" className="absolute inset-0">
+              <div data-ball="heading" className="absolute inset-0 overflow-hidden">
+                <canvas
+                  ref={strip}
+                  data-ball="strip"
+                  data-ball-strip=""
+                  className="absolute left-0 top-0 h-full max-w-none"
+                  style={{ width: `${PHASES * 100}%` }}
+                />
+              </div>
+              <canvas
+                ref={light}
+                className="absolute inset-0 h-full w-full"
+                style={{ transform: `rotate(${LAMP_ANGLE}deg)` }}
+              />
             </div>
           </div>
         </div>

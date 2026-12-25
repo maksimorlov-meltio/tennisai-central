@@ -56,8 +56,10 @@
     --surface-sunken: 220 20% 97%;
 
     /* Tennis-themed accents */
-    --tennis-ball: 72 95% 60%;
-    --tennis-ball-shade: 76 62% 34%;
+    /* The ball on the public court, under its floodlight (courts/ball.ts). */
+    --tennis-ball: 70 76% 55%;
+    --tennis-ball-seam: 66 32% 90%;
+    --tennis-ball-shade: 128 48% 9%;
     --court-clay: 14 65% 55%;
     --court-grass: 110 40% 38%;
     --court-hard: 210 70% 45%;
@@ -155,7 +157,6 @@
     --sidebar-border: 0 0% 18%;
     --sidebar-ring: 146 22% 50%;
 
-    --tennis-ball: 72 90% 58%;
     --court-clay: 14 60% 48%;
     --court-grass: 110 35% 32%;
     --court-hard: 210 65% 40%;
